@@ -37,6 +37,13 @@ For Android:
 flutter run
 ```
 
+## APK download
+
+The Android debug APK is available from the
+[MediReminder v1.0.0 GitHub release](https://github.com/Ahmadi-Coder/MediReminder/releases/tag/v1.0.0).
+It is attached as a release asset rather than committed to Git because it
+exceeds GitHub's 100 MB per-file limit.
+
 ## Connect Firebase
 
 1. Create a Firebase project.
