@@ -25,5 +25,11 @@ void main() {
       expect(MedicineTime.onDate('08:60 AM', date), isNull);
       expect(MedicineTime.onDate('not a time', date), isNull);
     });
+
+    test('parses new HH:mm storage format', () {
+      expect(MedicineTime.onDate('08:15', date), DateTime(2026, 5, 6, 8, 15));
+      expect(MedicineTime.onDate('00:30', date), DateTime(2026, 5, 6, 0, 30));
+      expect(MedicineTime.onDate('23:59', date), DateTime(2026, 5, 6, 23, 59));
+    });
   });
 }

@@ -104,6 +104,15 @@ grant exact-alarm and notification permissions. Battery optimisation and
 manufacturer-specific background restrictions can still prevent alarms on some
 phones.
 
+## Phase 1 foundation
+
+- Reminder times are stored internally as 24-hour `HH:mm` values. Legacy
+  `h:mm AM/PM` values remain readable and are converted on the next save.
+- Dashboard greetings follow the device time of day.
+- Demo mode starts with neutral, empty profile values until the user enters
+  credentials.
+- App routes are centralized for add, edit and medicine-detail navigation.
+
 ## Validation
 
 - Web build: `flutter build web --debug`

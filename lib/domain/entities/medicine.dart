@@ -31,14 +31,20 @@ class Medicine {
   };
 
   factory Medicine.fromMap(Map<String, dynamic> map) => Medicine(
-    id: map['id'] as String,
-    name: map['name'] as String,
-    dosage: map['dosage'] as String,
-    type: map['type'] as String,
-    frequency: map['frequency'] as String,
-    stock: (map['stock'] as num).toInt(),
-    times: List<String>.from(map['times'] as List),
-    notes: map['notes'] as String? ?? '',
+    id: map['id']?.toString() ?? '',
+    name: map['name']?.toString() ?? 'Medicine',
+    dosage: map['dosage']?.toString() ?? 'As prescribed',
+    type: map['type']?.toString() ?? 'Tablet',
+    frequency: map['frequency']?.toString() ?? 'Once daily',
+    stock: (map['stock'] is num)
+        ? (map['stock'] as num).toInt().clamp(0, 1 << 31).toInt()
+        : 0,
+    times: map['times'] is List
+        ? List<String>.from(
+            (map['times'] as List).map((time) => time?.toString() ?? ''),
+          ).where((time) => time.isNotEmpty).toList()
+        : const ['08:00 AM'],
+    notes: map['notes']?.toString() ?? '',
   );
 
   Medicine copyWith({

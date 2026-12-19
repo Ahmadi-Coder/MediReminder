@@ -45,8 +45,8 @@ class AppProvider extends ChangeNotifier with WidgetsBindingObserver {
   bool _lifecycleObserverRegistered = false;
   bool _googleSignInInitialized = false;
   AlarmSoundSettings alarmSoundSettings = const AlarmSoundSettings();
-  String name = 'Moeen Ahmad';
-  String email = 'moeen@email.com';
+  String name = '';
+  String email = '';
   String? photoUrl;
   String? alarmSetupError;
   List<Medicine> medicines = [];
