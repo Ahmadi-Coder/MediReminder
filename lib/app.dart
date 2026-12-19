@@ -445,7 +445,7 @@ class _AuthScreenState extends State<_AuthScreen> {
                             : 'Sign in',
                       ),
               ),
-              if (!forgotPassword && provider.firebaseAvailable && !kIsWeb) ...[
+              if (!forgotPassword && provider.firebaseAvailable) ...[
                 const SizedBox(height: 16),
                 const Row(
                   children: [
