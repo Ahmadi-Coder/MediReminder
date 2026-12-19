@@ -1,0 +1,72 @@
+import 'dart:convert';
+
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:flutter/services.dart' show rootBundle;
+
+import 'app.dart';
+import 'core/services/notification_service.dart';
+import 'presentation/providers/app_providers.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  var firebaseAvailable = false;
+  String? firebaseSetupError;
+  try {
+    if (kIsWeb) {
+      final configJson = await rootBundle.loadString(
+        'assets/firebase/firebase_web_config.json',
+      );
+      final config = jsonDecode(configJson) as Map<String, dynamic>;
+      const requiredKeys = [
+        'apiKey',
+        'appId',
+        'messagingSenderId',
+        'projectId',
+        'authDomain',
+      ];
+      final missing = requiredKeys
+          .where((key) => (config[key] as String?)?.trim().isNotEmpty != true)
+          .toList();
+      if (missing.isNotEmpty) {
+        throw StateError('Missing Firebase web fields: ${missing.join(', ')}');
+      }
+
+      await Firebase.initializeApp(
+        options: FirebaseOptions(
+          apiKey: config['apiKey'] as String,
+          appId: config['appId'] as String,
+          messagingSenderId: config['messagingSenderId'] as String,
+          projectId: config['projectId'] as String,
+          authDomain: config['authDomain'] as String,
+          storageBucket: config['storageBucket'] as String?,
+          measurementId: config['measurementId'] as String?,
+        ),
+      );
+    } else {
+      await Firebase.initializeApp();
+    }
+    firebaseAvailable = true;
+  } catch (error) {
+    if (kIsWeb) {
+      firebaseSetupError = 'Firebase for Chrome is not ready: $error';
+    } else {
+      firebaseAvailable = false;
+    }
+  }
+
+  await NotificationService.instance.initialize();
+
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => AppProvider(
+        firebaseAvailable: firebaseAvailable,
+        firebaseSetupError: firebaseSetupError,
+      )..initialize(),
+      child: const MediReminderApp(),
+    ),
+  );
+}

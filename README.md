@@ -1,0 +1,91 @@
+# MediReminder
+
+MediReminder is a Flutter medicine reminder and management prototype built with Clean Architecture.
+
+## Included screens
+
+- Splash and onboarding
+- Sign in, create account, and forgot password
+- Dashboard
+- Medicine list
+- Add and edit medicine
+- Medicine details and delete confirmation
+- History
+- Profile
+
+## Architecture
+
+- `lib/domain`: entities and repository interfaces
+- `lib/data`: repository implementations
+- `lib/core`: theme and notification service
+- `lib/presentation`: provider state and app screens
+
+The Android app can run in demo mode with local data until Firebase is
+configured. Chrome requires Firebase Web configuration and stops on a setup
+screen rather than silently using demo data.
+
+## Run
+
+```powershell
+flutter pub get
+flutter run -d chrome
+```
+
+For Android:
+
+```powershell
+flutter run
+```
+
+## Connect Firebase
+
+1. Create a Firebase project.
+2. Enable Email/Password Authentication.
+3. Create a Cloud Firestore database.
+4. Register an Android app and download its `google-services.json`.
+5. To connect Chrome, register a separate **Web app** in the same Firebase
+   project. In its Firebase SDK setup instructions, copy the web configuration
+   values into `assets/firebase/firebase_web_config.json`. The file should
+   contain `apiKey`, `appId`, `messagingSenderId`, `projectId`, and `authDomain`;
+   `storageBucket` and `measurementId` are optional. These are Firebase client
+   configuration values, not a service-account key.
+6. Enable Google as a sign-in provider in Firebase Authentication if you want
+   Google sign-in, and add the Chrome host (for local development,
+   `localhost`) to Authentication → Settings → Authorized domains.
+7. Publish the included `firestore.rules` in Firebase Console → Firestore
+   Database → Rules. It restricts each account to its own medicine documents.
+
+For Android, install and run the FlutterFire CLI if you need to regenerate the
+native configuration:
+
+```powershell
+dart pub global activate flutterfire_cli
+flutterfire configure
+```
+
+Select Android (and iOS if needed). Chrome reads its configuration from
+`assets/firebase/firebase_web_config.json`.
+
+## Alarm and dose history
+
+On Android, the **Taken** alarm action stops the alarm and records that dose in
+History. Snoozing or dismissing the notification does not mark a dose as taken.
+Firebase accounts save records under `users/{uid}/dose_history`; demo mode saves
+them locally on the device. Existing doses dismissed before this update cannot
+be added retroactively.
+
+Deleting a medicine removes its upcoming doses from Home and reconciles its
+scheduled alarms. The app bundles Poppins Regular, Medium, SemiBold, and Bold
+locally so typography is consistent offline; its SIL Open Font License is in
+`assets/fonts/OFL.txt`.
+
+The Android alarm requires notification and exact-alarm permissions. It rings
+and vibrates, can be snoozed for 10 minutes, and schedules up to 30 days of
+alarms (capped at 450 pending alarms). Web alarm scheduling is not implemented:
+Chrome currently supports the app's Firebase-backed screens and dose history,
+but does not ring for scheduled doses or run reminders after the tab is closed.
+
+## Validation
+
+- Web build: `flutter build web --debug`
+- Static analysis: `flutter analyze`

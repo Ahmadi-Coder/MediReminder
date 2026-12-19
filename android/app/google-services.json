@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "784543740314",
+    "project_id": "medireminder-b6c20",
+    "storage_bucket": "medireminder-b6c20.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:784543740314:android:3fc955dd434c9f3643ca23",
+        "android_client_info": {
+          "package_name": "com.medireminder.medi_reminder"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "784543740314-cqig7rekjfcn168qasvhudsmebf1o8d9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.medireminder.medi_reminder",
+            "certificate_hash": "ea9c1b89438790ae7a4af7f06a64145fe1cb6c24"
+          }
+        },
+        {
+          "client_id": "784543740314-lhij5ehovjsogoaccmualadbn7qi92si.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAeK6W5U15MKndrEsFizex4dKryKkJct8w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "784543740314-lhij5ehovjsogoaccmualadbn7qi92si.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
