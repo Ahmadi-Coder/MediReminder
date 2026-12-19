@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import 'core/utils/medicine_time.dart';
 import 'core/theme/app_theme.dart';
+import 'core/services/notification_service.dart';
 import 'domain/entities/medicine.dart';
 import 'presentation/providers/app_providers.dart';
 
@@ -1343,6 +1344,126 @@ class ProfileScreen extends StatelessWidget {
               },
             ),
           ),
+          if (!kIsWeb)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const ListTile(
+                      leading: Icon(Icons.music_note_outlined),
+                      title: Text('Alarm sound'),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: DropdownButtonFormField<String>(
+                        initialValue: provider.alarmSoundSettings.toneId,
+                        decoration: const InputDecoration(labelText: 'Tone'),
+                        items: const [
+                          DropdownMenuItem(
+                            value: 'beep',
+                            child: Text('Loud beep'),
+                          ),
+                          DropdownMenuItem(
+                            value: 'classic',
+                            child: Text('Classic alarm'),
+                          ),
+                          DropdownMenuItem(
+                            value: 'gentle',
+                            child: Text('Gentle chime'),
+                          ),
+                        ],
+                        onChanged: (toneId) async {
+                          if (toneId == null) return;
+                          await provider.setAlarmSoundSettings(
+                            provider.alarmSoundSettings.copyWith(
+                              toneId: toneId,
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Row(
+                        children: [
+                          const Text('Volume'),
+                          Expanded(
+                            child: Slider(
+                              value: provider.alarmSoundSettings.volume,
+                              min: 0.5,
+                              max: 1,
+                              divisions: 10,
+                              label:
+                                  '${(provider.alarmSoundSettings.volume * 100).round()}%',
+                              onChanged: (volume) {
+                                provider.setAlarmSoundSettings(
+                                  provider.alarmSoundSettings.copyWith(
+                                    volume: volume,
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                          Text(
+                            '${(provider.alarmSoundSettings.volume * 100).round()}%',
+                          ),
+                        ],
+                      ),
+                    ),
+                    SwitchListTile(
+                      title: const Text('Fade-in'),
+                      subtitle: const Text('Increase volume over 3 seconds'),
+                      value: provider.alarmSoundSettings.fadeIn,
+                      onChanged: (enabled) => provider.setAlarmSoundSettings(
+                        provider.alarmSoundSettings.copyWith(fadeIn: enabled),
+                      ),
+                    ),
+                    SwitchListTile(
+                      title: const Text('Vibration'),
+                      value: provider.alarmSoundSettings.vibration,
+                      onChanged: (enabled) => provider.setAlarmSoundSettings(
+                        provider.alarmSoundSettings.copyWith(
+                          vibration: enabled,
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: OutlinedButton.icon(
+                        onPressed: () async {
+                          try {
+                            await NotificationService.instance.testAlarm();
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    'Alarm test scheduled for 1 second.',
+                                  ),
+                                ),
+                              );
+                            }
+                          } catch (error) {
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    'Could not play alarm test: $error',
+                                  ),
+                                ),
+                              );
+                            }
+                          }
+                        },
+                        icon: const Icon(Icons.play_arrow),
+                        label: const Text('Test alarm'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           if (!kIsWeb && !provider.alarmPermissionsGranted)
             Card(
               child: ListTile(

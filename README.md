@@ -92,6 +92,18 @@ alarms (capped at 450 pending alarms). Web alarm scheduling is not implemented:
 Chrome currently supports the app's Firebase-backed screens and dose history,
 but does not ring for scheduled doses or run reminders after the tab is closed.
 
+## Alarm sound settings
+
+Android alarms use bundled, licence-free WAV tones with full volume enforced by
+default. Open Profile to select a tone, lower the volume to no less than 50%,
+enable fade-in or vibration, and test the sound. Changing these settings
+reconciles existing alarms. The `alarm` package also declares the required boot
+and foreground service receivers in its Android manifest, so scheduled alarms
+are restored after a reboot and Android must be started from the app once to
+grant exact-alarm and notification permissions. Battery optimisation and
+manufacturer-specific background restrictions can still prevent alarms on some
+phones.
+
 ## Validation
 
 - Web build: `flutter build web --debug`

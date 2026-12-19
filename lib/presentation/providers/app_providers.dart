@@ -15,11 +15,14 @@ import '../../data/repositories/local_dose_history_repository.dart';
 import '../../data/repositories/local_medicine_repository.dart';
 import '../../domain/entities/dose_record.dart';
 import '../../domain/entities/medicine.dart';
+import '../../domain/entities/alarm_sound_settings.dart';
 import '../../domain/repositories/dose_history_repository.dart';
 import '../../domain/repositories/medicine_repository.dart';
 
 class AppProvider extends ChangeNotifier with WidgetsBindingObserver {
   static const _darkModeStorageKey = 'medireminder_dark_mode_v1';
+  static const _alarmSoundSettingsStorageKey =
+      'medireminder_alarm_sound_settings_v1';
 
   AppProvider({required this.firebaseAvailable, this.firebaseSetupError}) {
     _repository = firebaseAvailable ? null : LocalMedicineRepository();
@@ -41,6 +44,7 @@ class AppProvider extends ChangeNotifier with WidgetsBindingObserver {
   bool alarmPermissionsGranted = false;
   bool _lifecycleObserverRegistered = false;
   bool _googleSignInInitialized = false;
+  AlarmSoundSettings alarmSoundSettings = const AlarmSoundSettings();
   String name = 'Moeen Ahmad';
   String email = 'moeen@email.com';
   String? photoUrl;
@@ -54,6 +58,10 @@ class AppProvider extends ChangeNotifier with WidgetsBindingObserver {
       _lifecycleObserverRegistered = true;
     }
     isDarkMode = await _preferences.getBool(_darkModeStorageKey) ?? false;
+    alarmSoundSettings = AlarmSoundSettings.fromJson(
+      await _preferences.getString(_alarmSoundSettingsStorageKey),
+    );
+    NotificationService.instance.setAlarmSoundSettings(alarmSoundSettings);
     if (firebaseAvailable) {
       final user = FirebaseAuth.instance.currentUser;
       if (user != null) {
@@ -121,6 +129,32 @@ class AppProvider extends ChangeNotifier with WidgetsBindingObserver {
       await _preferences.setBool(_darkModeStorageKey, enabled);
     } catch (error) {
       isDarkMode = previous;
+      notifyListeners();
+      rethrow;
+    }
+  }
+
+  Future<void> setAlarmSoundSettings(AlarmSoundSettings settings) async {
+    final previous = alarmSoundSettings;
+    alarmSoundSettings = AlarmSoundSettings(
+      volume: AlarmSoundSettings.clampVolume(settings.volume),
+      fadeIn: settings.fadeIn,
+      vibration: settings.vibration,
+      toneId: settings.toneId,
+    );
+    NotificationService.instance.setAlarmSoundSettings(alarmSoundSettings);
+    notifyListeners();
+    try {
+      await _preferences.setString(
+        _alarmSoundSettingsStorageKey,
+        alarmSoundSettings.toJson(),
+      );
+      if (alarmPermissionsGranted) {
+        await NotificationService.instance.scheduleMedicines(medicines);
+      }
+    } catch (error) {
+      alarmSoundSettings = previous;
+      NotificationService.instance.setAlarmSoundSettings(previous);
       notifyListeners();
       rethrow;
     }

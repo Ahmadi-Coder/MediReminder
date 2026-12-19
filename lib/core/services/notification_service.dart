@@ -12,6 +12,7 @@ import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../core/utils/medicine_time.dart';
+import '../../domain/entities/alarm_sound_settings.dart';
 import '../../domain/entities/medicine.dart';
 
 class NotificationService {
@@ -29,6 +30,58 @@ class NotificationService {
   final _knownRinging = <int, AlarmSettings>{};
   final _ignoredStops = <int>{};
   StreamSubscription<AlarmSet>? _ringingSubscription;
+  AlarmSoundSettings _alarmSoundSettings = const AlarmSoundSettings();
+  Timer? _testAlarmTimer;
+
+  void setAlarmSoundSettings(AlarmSoundSettings settings) {
+    _alarmSoundSettings = AlarmSoundSettings(
+      volume: AlarmSoundSettings.clampVolume(settings.volume),
+      fadeIn: settings.fadeIn,
+      vibration: settings.vibration,
+      toneId: settings.toneId,
+    );
+  }
+
+  Future<void> testAlarm() async {
+    if (kIsWeb || !Alarm.android) return;
+    await Alarm.stop(0x7ffffffe);
+    final settings = AlarmSoundSettings(
+      volume: _alarmSoundSettings.volume,
+      fadeIn: _alarmSoundSettings.fadeIn,
+      vibration: _alarmSoundSettings.vibration,
+      toneId: _alarmSoundSettings.toneId,
+    );
+    await Alarm.set(
+      alarmSettings: AlarmSettings(
+        id: 0x7ffffffe,
+        dateTime: DateTime.now().add(const Duration(seconds: 1)),
+        assetAudioPath: settings.assetPath,
+        loopAudio: true,
+        vibrate: settings.vibration,
+        warningNotificationOnKill: false,
+        androidFullScreenIntent: true,
+        volumeSettings: settings.fadeIn
+            ? VolumeSettings.fade(
+                volume: settings.volume,
+                volumeEnforced: true,
+                fadeDuration: const Duration(seconds: 3),
+              )
+            : VolumeSettings.fixed(
+                volume: settings.volume,
+                volumeEnforced: true,
+              ),
+        notificationSettings: const NotificationSettings(
+          title: 'MediReminder alarm test',
+          body: 'This is your configured alarm sound.',
+          stopButton: 'Stop',
+        ),
+      ),
+    );
+    _testAlarmTimer?.cancel();
+    _testAlarmTimer = Timer(const Duration(seconds: 4), () {
+      Alarm.stop(0x7ffffffe);
+    });
+  }
 
   Stream<DoseAlarmCompletion> get completedAlarms => _completedAlarms.stream;
 
@@ -179,7 +232,7 @@ class NotificationService {
             '${date.day.toString().padLeft(2, '0')}';
         final payload =
             '$_alarmPayloadPrefix'
-            '${jsonEncode({'medicineId': dose.medicine.id, 'medicineName': dose.medicine.name, 'dosage': dose.medicine.dosage, 'scheduledAt': dateTime.toIso8601String(), 'date': dateKey})}';
+            '${jsonEncode({'medicineId': dose.medicine.id, 'medicineName': dose.medicine.name, 'dosage': dose.medicine.dosage, 'scheduledAt': dateTime.toIso8601String(), 'date': dateKey, 'sound': _alarmSoundSettings.fingerprint})}';
         final id = _alarmId(payload);
         if (expected.containsKey(id)) {
           throw StateError(
@@ -191,16 +244,26 @@ class NotificationService {
         expected[id] = AlarmSettings(
           id: id,
           dateTime: dateTime,
-          assetAudioPath: null,
+          assetAudioPath: _alarmSoundSettings.assetPath,
           loopAudio: true,
-          vibrate: true,
+          vibrate: _alarmSoundSettings.vibration,
           warningNotificationOnKill: false,
           androidFullScreenIntent: true,
           androidStopAlarmOnTermination: false,
           allowSameSecondScheduling: true,
           androidSnoozeDuration: const Duration(minutes: 10),
           payload: payload,
-          volumeSettings: const VolumeSettings.fixed(),
+          volumeSettings: _alarmSoundSettings.fadeIn
+              ? VolumeSettings.fade(
+                  volume: _alarmSoundSettings.volume,
+                  volumeEnforced: true,
+                  fadeDuration: const Duration(seconds: 3),
+                )
+              : VolumeSettings.fixed(
+                  volume: _alarmSoundSettings.volume,
+                  volumeEnforced: true,
+                  showSystemUI: false,
+                ),
           notificationSettings: NotificationSettings(
             title: 'Time for ${dose.medicine.name}',
             body:
