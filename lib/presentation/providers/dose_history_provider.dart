@@ -10,6 +10,7 @@ import '../../data/repositories/local_dose_history_repository.dart';
 import '../../domain/entities/dose_record.dart';
 import '../../domain/entities/medicine.dart';
 import '../../domain/repositories/dose_history_repository.dart';
+import '../../domain/repositories/repository_snapshot.dart';
 import '../../domain/services/missed_dose_detector.dart';
 import 'auth_provider.dart';
 import 'medicine_provider.dart';
@@ -25,10 +26,12 @@ class DoseHistoryProvider extends ChangeNotifier with WidgetsBindingObserver {
   bool _connected = false;
   bool _observingLifecycle = false;
   StreamSubscription<DoseAlarmCompletion>? _completionSubscription;
-  StreamSubscription<List<DoseRecord>>? _repositorySubscription;
+  StreamSubscription<RepositorySnapshot<List<DoseRecord>>>?
+  _repositorySubscription;
   List<DoseRecord> records = [];
   String? alarmSetupError;
   bool isSyncing = false;
+  bool isOffline = false;
 
   void connect(AuthProvider auth, MedicineProvider medicines) {
     _medicineProvider = medicines;
@@ -36,6 +39,7 @@ class DoseHistoryProvider extends ChangeNotifier with WidgetsBindingObserver {
     if (_connected && _connectedUserId == nextUserId) return;
     _connected = true;
     _connectedUserId = nextUserId;
+    isOffline = false;
     _repositorySubscription?.cancel();
     if (firebaseAvailable) {
       _repository = nextUserId == null
@@ -47,8 +51,9 @@ class DoseHistoryProvider extends ChangeNotifier with WidgetsBindingObserver {
     } else {
       _repository = LocalDoseHistoryRepository();
     }
-    _repositorySubscription = _repository?.watchRecords().listen((items) {
-      records = items;
+    _repositorySubscription = _repository?.watchRecords().listen((snapshot) {
+      records = snapshot.data;
+      isOffline = firebaseAvailable && snapshot.isFromCache;
       notifyListeners();
     });
     if (!_observingLifecycle) {

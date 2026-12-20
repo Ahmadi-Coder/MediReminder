@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import 'l10n/generated/app_localizations.dart';
 
 import 'core/theme/app_theme.dart';
@@ -29,39 +30,60 @@ class MediReminderApp extends StatelessWidget {
       onGenerateRoute: AppRoutes.onGenerateRoute,
       builder: (context, child) {
         AppStrings.bind(AppLocalizations.of(context)!);
-        return LayoutBuilder(
-        builder: (context, constraints) {
-          if (constraints.maxWidth <= 600 || child == null) {
-            return child ?? const SizedBox.shrink();
-          }
-          final phoneWidth = math.min(390.0, constraints.maxWidth - 64);
-          final phoneHeight = math.min(844.0, constraints.maxHeight - 48);
-          return ColoredBox(
-            color: const Color(0xFFE7EAF0),
-            child: Center(
-              child: Container(
-                width: phoneWidth,
-                height: phoneHeight,
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF17191F),
-                  borderRadius: BorderRadius.circular(42),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.25),
-                      blurRadius: 28,
-                      offset: const Offset(0, 14),
-                    ),
-                  ],
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(34),
-                  child: child,
-                ),
+        final languageCode = Localizations.localeOf(context).languageCode;
+        final fontFallback = switch (languageCode) {
+          'ur' => const [
+            'NotoNastaliqUrdu',
+            'NotoSansArabic',
+            'Poppins',
+            'sans-serif',
+          ],
+          'ar' => const ['NotoSansArabic', 'Poppins', 'sans-serif'],
+          'hi' => const ['NotoSansDevanagari', 'Poppins', 'sans-serif'],
+          _ => const ['Poppins', 'sans-serif'],
+        };
+        return Theme(
+          data: (isDarkMode ? AppTheme.darkTheme : AppTheme.lightTheme)
+              .copyWith(
+                textTheme:
+                    (isDarkMode ? AppTheme.darkTheme : AppTheme.lightTheme)
+                        .textTheme
+                        .apply(fontFamilyFallback: fontFallback),
               ),
-            ),
-          );
-        },
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              if (constraints.maxWidth <= 600 || child == null) {
+                return child ?? const SizedBox.shrink();
+              }
+              final phoneWidth = math.min(390.0, constraints.maxWidth - 64);
+              final phoneHeight = math.min(844.0, constraints.maxHeight - 48);
+              return ColoredBox(
+                color: const Color(0xFFE7EAF0),
+                child: Center(
+                  child: Container(
+                    width: phoneWidth,
+                    height: phoneHeight,
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF17191F),
+                      borderRadius: BorderRadius.circular(42),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.25),
+                          blurRadius: 28,
+                          offset: const Offset(0, 14),
+                        ),
+                      ],
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(34),
+                      child: child,
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
         );
       },
     );

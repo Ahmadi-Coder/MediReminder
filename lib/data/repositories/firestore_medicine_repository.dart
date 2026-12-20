@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../domain/entities/medicine.dart';
 import '../../domain/repositories/medicine_repository.dart';
+import '../../domain/repositories/repository_snapshot.dart';
 
 class FirestoreMedicineRepository implements MedicineRepository {
   FirestoreMedicineRepository({
@@ -32,17 +33,25 @@ class FirestoreMedicineRepository implements MedicineRepository {
   }
 
   @override
-  Stream<List<Medicine>> watchMedicines() => _collection.snapshots().map((snapshot) {
-    final medicines = <Medicine>[];
-    for (final document in snapshot.docs) {
-      try {
-        medicines.add(Medicine.fromMap({...document.data(), 'id': document.id}));
-      } on FormatException catch (error) {
-        debugPrint('Skipping invalid medicine record ${document.id}: $error');
-      }
-    }
-    return medicines;
-  });
+  Stream<RepositorySnapshot<List<Medicine>>> watchMedicines() =>
+      _collection.snapshots(includeMetadataChanges: true).map((snapshot) {
+        final medicines = <Medicine>[];
+        for (final document in snapshot.docs) {
+          try {
+            medicines.add(
+              Medicine.fromMap({...document.data(), 'id': document.id}),
+            );
+          } on FormatException catch (error) {
+            debugPrint(
+              'Skipping invalid medicine record ${document.id}: $error',
+            );
+          }
+        }
+        return RepositorySnapshot(
+          data: medicines,
+          isFromCache: snapshot.metadata.isFromCache,
+        );
+      });
 
   @override
   Future<void> addMedicine(Medicine medicine) async {

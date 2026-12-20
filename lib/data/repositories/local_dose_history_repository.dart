@@ -1,6 +1,7 @@
 import '../../domain/entities/dose_record.dart';
 import '../../domain/entities/medicine.dart';
 import '../../domain/repositories/dose_history_repository.dart';
+import '../../domain/repositories/repository_snapshot.dart';
 import '../../domain/services/stock_calculator.dart';
 import 'local_data_store.dart';
 
@@ -25,8 +26,9 @@ class LocalDoseHistoryRepository implements DoseHistoryRepository {
   }
 
   @override
-  Stream<List<DoseRecord>> watchRecords() =>
-      LocalDataStore.changes.asyncMap((_) => getRecords());
+  Stream<RepositorySnapshot<List<DoseRecord>>> watchRecords() => LocalDataStore
+      .changes
+      .asyncMap((_) async => RepositorySnapshot(data: await getRecords()));
 
   @override
   Future<void> recordDose(DoseRecord record, {int? unitsPerDose}) async {

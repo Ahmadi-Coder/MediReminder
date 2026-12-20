@@ -1,204 +1,240 @@
 {
   "@@locale": "fr",
-  "appName": "MediReminder",
+  "appName": "M\u00e9diRappel",
   "profile": "Profil",
-  "addMedicine": "Add medicine",
-  "editMedicine": "Edit medicine",
-  "medicineName": "Medicine name",
+  "addMedicine": "Ajouter un m\u00e9dicament",
+  "editMedicine": "Modifier le m\u00e9dicament",
+  "medicineName": "Nom du m\u00e9dicament",
   "darkMode": "Mode sombre",
-  "alarmSound": "Alarm sound",
-  "testAlarm": "Test alarm",
-  "welcomeBack": "Bon retour",
-  "welcomeSubtitle": "Pick up right where you left off",
-  "createSomethingNew": "Create Something New",
-  "resetPassword": "Reset Password",
+  "alarmSound": "Son d'alarme",
+  "testAlarm": "Tester l'alarme",
+  "welcomeBack": "Bienvenue \u00e0 nouveau",
+  "welcomeSubtitle": "Reprenez l\u00e0 o\u00f9 vous vous \u00e9tiez arr\u00eat\u00e9",
+  "createSomethingNew": "Cr\u00e9er quelque chose de nouveau",
+  "resetPassword": "R\u00e9initialiser le mot de passe",
   "fullName": "Nom complet",
-  "email": "Adresse e-mail",
+  "email": "Courriel",
   "password": "Mot de passe",
   "confirmPassword": "Confirmer le mot de passe",
-  "forgotPassword": "Mot de passe oubli? ?",
-  "logIn": "Se connecter",
-  "createAccount": "Create account",
-  "sendResetLink": "Send reset link",
-  "orContinueWith": "or continue with",
-  "newHereSignUp": "New here? Sign up",
-  "alreadyHaveAccountLogIn": "Already have an account? Log in",
-  "continueWithGoogle": "Continue with Google",
-  "forgotPasswordSuccess": "Check your email for the reset link.",
+  "forgotPassword": "Mot de passe oubli\u00e9 ?",
+  "logIn": "Connectez-vous",
+  "createAccount": "Cr\u00e9er un compte",
+  "sendResetLink": "Envoyer le lien de r\u00e9initialisation",
+  "orContinueWith": "ou continuez avec",
+  "newHereSignUp": "Nouveau ici ? Inscrivez-vous",
+  "alreadyHaveAccountLogIn": "Vous avez d\u00e9j\u00e0 un compte ? Connectez-vous",
+  "continueWithGoogle": "Continuer avec Google",
+  "forgotPasswordSuccess": "V\u00e9rifiez votre courrier \u00e9lectronique pour le lien de r\u00e9initialisation.",
   "resend": "Renvoyer",
-  "backToLogin": "Back to log in",
-  "passwordShow": "Show password",
-  "passwordHide": "Hide password",
+  "backToLogin": "Retour pour me connecter",
+  "passwordShow": "Afficher le mot de passe",
+  "passwordHide": "Masquer le mot de passe",
   "google": "Google",
-  "resetLinkSent": "Password reset link sent.",
-  "invalidEmail": "Saisissez une adresse e-mail valide.",
-  "nameRequired": "Saisissez votre nom.",
-  "passwordTooShort": "Password must be at least 6 characters.",
+  "resetLinkSent": "Lien de r\u00e9initialisation du mot de passe envoy\u00e9.",
+  "invalidEmail": "Entrez une adresse e-mail valide.",
+  "nameRequired": "Entrez votre nom.",
+  "passwordTooShort": "Le mot de passe doit comporter au moins 6 caract\u00e8res.",
   "passwordsDoNotMatch": "Les mots de passe ne correspondent pas.",
-  "signInSubtitle": "Sign in to manage your medicines and reminders.",
-  "resetEmailPrompt": "Enter your email to receive a password reset link.",
-  "demoModeMessage": "Demo mode: Firebase configuration is not added yet.",
-  "skip": "Skip",
-  "next": "Next",
-  "getStarted": "Get started",
-  "onboardingReminderTitle": "Smart medicine reminders",
-  "onboardingReminderBody": "Set your medicine schedule once and get notified on time, every day.",
-  "onboardingTrackingTitle": "Keep track of every dose",
-  "onboardingTrackingBody": "See what you have taken and stay consistent with your treatment.",
-  "onboardingSafeTitle": "Your health, organized",
-  "onboardingSafeBody": "Manage your medicines and reminders in one simple place.",
-  "noAccount": "Don't have an account? Create account",
-  "requestFailed": "Could not complete the request.",
-  "googleFailed": "Google sign-in failed.",
-  "setupTitle": "MediReminder setup",
-  "firebaseSetupTitle": "Connect Firebase to use the real Chrome app",
-  "firebaseSetupInstructions": "Add a Firebase Web app and place its web configuration in assets/firebase/firebase_web_config.json. Then restart Chrome.",
+  "signInSubtitle": "Connectez-vous pour g\u00e9rer vos m\u00e9dicaments et vos rappels.",
+  "resetEmailPrompt": "Entrez votre e-mail pour recevoir un lien de r\u00e9initialisation du mot de passe.",
+  "demoModeMessage": "Mode d\u00e9mo\u00a0: la configuration Firebase n'est pas encore ajout\u00e9e.",
+  "skip": "Sauter",
+  "next": "Suivant",
+  "getStarted": "Commencez",
+  "onboardingReminderTitle": "Rappels de m\u00e9decine intelligente",
+  "onboardingReminderBody": "D\u00e9finissez votre programme de m\u00e9dicaments une fois et soyez averti \u00e0 temps, chaque jour.",
+  "onboardingTrackingTitle": "Gardez une trace de chaque dose",
+  "onboardingTrackingBody": "V\u00e9rifiez ce que vous avez pris et restez coh\u00e9rent avec votre traitement.",
+  "onboardingSafeTitle": "Votre sant\u00e9, organis\u00e9e",
+  "onboardingSafeBody": "G\u00e9rez vos m\u00e9dicaments et rappels en un seul endroit simple.",
+  "noAccount": "Vous n'avez pas de compte ? Cr\u00e9er un compte",
+  "requestFailed": "Impossible de finaliser la demande.",
+  "googleFailed": "La connexion \u00e0 Google a \u00e9chou\u00e9.",
+  "setupTitle": "Configuration de MediReminder",
+  "firebaseSetupTitle": "Connectez Firebase pour utiliser la vraie application Chrome",
+  "firebaseSetupInstructions": "Ajoutez une application Web Firebase et placez sa configuration Web dans Assets/firebase/firebase_web_config.json. Red\u00e9marrez ensuite Chrome.",
   "home": "Accueil",
-  "medicines": "Medicines",
-  "history": "Historique",
-  "myMedicines": "My medicines",
-  "searchMedicine": "Search medicine...",
+  "medicines": "M\u00e9dicaments",
+  "history": "Histoire",
+  "myMedicines": "Mes m\u00e9dicaments",
+  "searchMedicine": "Rechercher un m\u00e9dicament...",
   "dailyReminders": "Rappels quotidiens",
   "nextDose": "Prochaine dose",
-  "noUpcomingDose": "No upcoming dose",
-  "yourSchedule": "Votre programme",
-  "upcomingReminders": "Upcoming reminders",
-  "noMedicinesAdded": "No medicines added yet",
-  "noUpcomingReminders": "No upcoming reminders",
-  "addMedicineReminderHint": "Add a medicine and set its reminder time to see it here.",
-  "today": "Today",
+  "noUpcomingDose": "Aucune dose \u00e0 venir",
+  "yourSchedule": "Votre emploi du temps",
+  "upcomingReminders": "Rappels \u00e0 venir",
+  "noMedicinesAdded": "Aucun m\u00e9dicament ajout\u00e9 pour l'instant",
+  "noUpcomingReminders": "Aucun rappel \u00e0 venir",
+  "addMedicineReminderHint": "Ajoutez un m\u00e9dicament et d\u00e9finissez son heure de rappel pour le voir ici.",
+  "today": "Aujourd'hui",
   "tomorrow": "Demain",
   "yesterday": "Hier",
   "goodMorning": "Bonjour",
-  "goodAfternoon": "Good afternoon",
+  "goodAfternoon": "Bonjour",
   "goodEvening": "Bonsoir",
   "goodNight": "Bonne nuit",
-  "dashboardSubtitle": "Here is your medicine plan for today.",
-  "noDoseHistory": "No dose history yet",
-  "doseHistoryHint": "When you take a dose, tap Taken on its alarm and it will be saved here.",
-  "type": "Type",
-  "dosage": "Dose",
-  "stock": "Stock",
-  "notes": "Notes",
-  "frequency": "Frequency",
-  "schedule": "Programme",
+  "dashboardSubtitle": "Voici votre plan de m\u00e9dicaments pour aujourd\u2019hui.",
+  "noDoseHistory": "Aucun historique de dose pour l'instant",
+  "doseHistoryHint": "Lorsque vous prenez une dose, appuyez sur Prise sur son alarme et elle sera enregistr\u00e9e ici.",
+  "type": "Tapez",
+  "dosage": "Posologie",
+  "stock": "Actions",
+  "notes": "Remarques",
+  "frequency": "Fr\u00e9quence",
+  "schedule": "Calendrier",
   "daily": "Chaque jour",
   "everyNDays": "Tous les N jours",
-  "selectedWeekdays": "Jours de la semaine choisis",
-  "fixedCourse": "Fixed course",
+  "selectedWeekdays": "Jours de la semaine s\u00e9lectionn\u00e9s",
+  "fixedCourse": "Cours fixe",
   "intervalDays": "Intervalle en jours",
-  "selectWeekdays": "Choisir les jours",
-  "startDate": "Start date",
+  "selectWeekdays": "S\u00e9lectionnez les jours de la semaine",
+  "startDate": "Date de d\u00e9but",
   "endDate": "Date de fin",
-  "courseLength": "Course length in days",
-  "unitsPerDose": "Units per dose",
-  "refillThresholdDays": "Seuil de stock faible (jours)",
-  "mondayShort": "Lun",
-  "tuesdayShort": "Mar",
-  "wednesdayShort": "Mer",
-  "thursdayShort": "Jeu",
-  "fridayShort": "Ven",
-  "saturdayShort": "Sam",
-  "sundayShort": "Dim",
-  "scheduleInvalidDateRange": "End date must be on or after the start date.",
-  "scheduleSelectWeekdayError": "Select at least one weekday.",
-  "scheduleIntervalError": "Interval must be at least 2 days.",
-  "refillStock": "Refill / add stock",
-  "refillAmount": "Amount to add",
+  "courseLength": "Dur\u00e9e du cours en jours",
+  "unitsPerDose": "Unit\u00e9s par dose",
+  "refillThresholdDays": "Seuil de stock bas (jours)",
+  "mondayShort": "lundi",
+  "tuesdayShort": "mar.",
+  "wednesdayShort": "mer",
+  "thursdayShort": "jeu.",
+  "fridayShort": "vendredi",
+  "saturdayShort": "Samedi",
+  "sundayShort": "Soleil",
+  "scheduleInvalidDateRange": "La date de fin doit \u00eatre identique ou post\u00e9rieure \u00e0 la date de d\u00e9but.",
+  "scheduleSelectWeekdayError": "S\u00e9lectionnez au moins un jour de la semaine.",
+  "scheduleIntervalError": "L'intervalle doit \u00eatre d'au moins 2 jours.",
+  "refillStock": "Recharger/ajouter du stock",
+  "refillAmount": "Montant \u00e0 ajouter",
   "refill": "Ajouter du stock",
   "lowStock": "Stock faible",
-  "markTaken": "Marquer comme prise",
-  "markSkipped": "Ignorer la dose",
-  "markMissed": "Mark missed",
-  "skipReason": "Motif (facultatif)",
+  "markTaken": "Marque prise",
+  "markSkipped": "Sauter une dose",
+  "markMissed": "Marc a rat\u00e9",
+  "skipReason": "Raison (facultatif)",
   "reasonSideEffects": "Effets secondaires",
-  "reasonRanOut": "Ran out",
-  "reasonDoctorAdvised": "Doctor advised",
+  "reasonRanOut": "S'est enfui",
+  "reasonDoctorAdvised": "M\u00e9decin conseill\u00e9",
   "statusAll": "Tout",
-  "statusMissed": "Missed",
-  "statusSkipped": "Skipped",
-  "statusTaken": "Prises",
-  "markTakenConfirmation": "Mark this dose as taken?",
-  "doseActions": "Dose actions",
-  "noReason": "No reason",
-  "noMatchingDoseHistory": "No doses match this filter.",
+  "statusMissed": "Manqu\u00e9",
+  "statusSkipped": "Saut\u00e9",
+  "statusTaken": "Pris",
+  "markTakenConfirmation": "Marquer cette dose comme prise\u00a0?",
+  "doseActions": "Actions dos\u00e9es",
+  "noReason": "Aucune raison",
+  "noMatchingDoseHistory": "Aucune dose ne correspond \u00e0 ce filtre.",
   "statistics": "Statistiques",
   "lastSevenDays": "7 jours",
   "lastThirtyDays": "30 jours",
-  "adherence": "Observance",
-  "currentStreak": "Current streak",
-  "bestStreak": "Best streak",
-  "dailyAdherence": "Observance quotidienne",
-  "adherenceFormula": "Adherence = taken \u00f7 (taken + missed). Skipped doses are excluded.",
-  "perMedicine": "Per medicine",
-  "perWeekday": "Par jour de la semaine",
-  "statsEmpty": "Add a medicine and record doses to see statistics.",
-  "monday": "Monday",
-  "tuesday": "Tuesday",
-  "wednesday": "Wednesday",
-  "thursday": "Thursday",
-  "friday": "Friday",
-  "saturday": "Saturday",
-  "sunday": "Sunday",
+  "adherence": "Adh\u00e9sion",
+  "currentStreak": "S\u00e9rie actuelle",
+  "bestStreak": "Meilleure s\u00e9quence",
+  "dailyAdherence": "Adh\u00e9sion quotidienne",
+  "adherenceFormula": "Adh\u00e9rence = prise \u00f7 (prise + manqu\u00e9e). Les doses saut\u00e9es sont exclues.",
+  "perMedicine": "Par m\u00e9dicament",
+  "perWeekday": "Par jour de semaine",
+  "statsEmpty": "Ajoutez un m\u00e9dicament et enregistrez les doses pour voir les statistiques.",
+  "monday": "lundi",
+  "tuesday": "mardi",
+  "wednesday": "mercredi",
+  "thursday": "jeudi",
+  "friday": "vendredi",
+  "saturday": "samedi",
+  "sunday": "dimanche",
   "syncing": "Synchronisation des modifications",
-  "synced": "Changes synced",
-  "notesOptional": "Notes (facultatif)",
-  "addTime": "Ajouter une heure",
-  "saveMedicine": "Save medicine",
-  "updateMedicine": "Update medicine",
-  "enterMedicineNameError": "Enter a medicine name.",
-  "medicineDetails": "Medicine details",
-  "reminderTimes": "Heures de rappel",
-  "stockRemaining": "remaining",
+  "synced": "Modifications synchronis\u00e9es",
+  "notesOptional": "Remarques (facultatif)",
+  "addTime": "Ajouter du temps",
+  "saveMedicine": "Sauver les m\u00e9dicaments",
+  "updateMedicine": "Mettre \u00e0 jour le m\u00e9dicament",
+  "enterMedicineNameError": "Entrez un nom de m\u00e9dicament.",
+  "medicineDetails": "D\u00e9tails du m\u00e9dicament",
+  "reminderTimes": "Horaires de rappel",
+  "stockRemaining": "restant",
   "none": "Aucun",
-  "deleteMedicineQuestion": "Supprimer le m?dicament ?",
+  "deleteMedicineQuestion": "Supprimer le m\u00e9dicament\u00a0?",
   "cancel": "Annuler",
   "delete": "Supprimer",
-  "deleteMedicine": "Delete medicine",
-  "medicineDeleteConfirmationTail": "and all its reminders will be removed.",
-  "darkAppearance": "Apparence sombre",
-  "lightAppearance": "Apparence claire",
-  "tone": "Sonnerie",
-  "loudBeep": "Loud beep",
-  "classicAlarm": "Classic alarm",
-  "gentleChime": "Gentle chime",
+  "deleteMedicine": "Supprimer le m\u00e9dicament",
+  "medicineDeleteConfirmationTail": "et tous ses rappels seront supprim\u00e9s.",
+  "darkAppearance": "Aspect sombre",
+  "lightAppearance": "Apparence l\u00e9g\u00e8re",
+  "tone": "Ton",
+  "loudBeep": "Bip fort",
+  "classicAlarm": "Alarme classique",
+  "gentleChime": "Carillon doux",
   "volume": "Volume",
-  "fadeIn": "Fade-in",
-  "fadeInDescription": "Increase volume over 3 seconds",
-  "vibration": "Vibration",
-  "alarmTestScheduled": "Alarm test scheduled for 1 second.",
-  "alarmPermissionNeeded": "Alarm permission needed",
-  "alarmPermissionDescription": "Allow notifications and exact alarms for dose reminders.",
-  "alarmSetupIssue": "Alarm setup issue",
+  "fadeIn": "Fondu entrant",
+  "fadeInDescription": "Augmenter le volume sur 3 secondes",
+  "vibration": "Vibrations",
+  "alarmTestScheduled": "Test d'alarme programm\u00e9 pendant 1 seconde.",
+  "alarmPermissionNeeded": "Autorisation d'alarme n\u00e9cessaire",
+  "alarmPermissionDescription": "Autorisez les notifications et les alarmes exactes pour les rappels de dose.",
+  "alarmSetupIssue": "Probl\u00e8me de configuration de l'alarme",
   "enable": "Activer",
-  "medicineAlarmsEnabled": "Medicine alarms are enabled.",
-  "alarmPermissionsNotGranted": "Alarm permissions were not granted.",
-  "signOut": "Sign out",
-  "replayIntro": "Replay intro",
-  "taken": "Prise",
-  "tablet": "Tablet",
+  "medicineAlarmsEnabled": "Les alarmes de m\u00e9dicaments sont activ\u00e9es.",
+  "alarmPermissionsNotGranted": "Les autorisations d'alarme n'ont pas \u00e9t\u00e9 accord\u00e9es.",
+  "signOut": "Se d\u00e9connecter",
+  "replayIntro": "Rejouer l'introduction",
+  "taken": "Pris",
+  "tablet": "Tablette",
   "capsule": "Capsule",
   "syrup": "Sirop",
   "injection": "Injection",
   "onceDaily": "Une fois par jour",
   "twiceDaily": "Deux fois par jour",
-  "threeTimesDaily": "Three times daily",
+  "threeTimesDaily": "Trois fois par jour",
   "morning": "Matin",
-  "night": "Soir",
-  "asPrescribed": "Selon prescription",
-  "alarmPermissionDenied": "Allow notifications and exact alarms to schedule medicine alarms.",
-  "signInToManageMedicines": "Sign in to manage medicines.",
-  "signInAgainForHistory": "Sign in again to save this dose to history.",
-  "invalidMedicineRecord": "Medicine record is missing required fields.",
-  "authInvalidCredentials": "Email or password is incorrect.",
-  "authEmailInUse": "An account already exists for this email.",
-  "authWeakPassword": "Choose a stronger password (at least 6 characters).",
-  "networkError": "Network error. Check your internet connection.",
-  "googleSignInCancelled": "Google sign-in was cancelled.",
-  "signInUnavailable": "This sign-in option is not currently available.",
-  "firebaseNotConfigured": "This feature is available after Firebase is configured.",
-  "authenticationFailed": "Authentication failed. Please try again.",
-  "medicinesRemaining": "{count} left",
+  "night": "Nuit",
+  "asPrescribed": "Comme prescrit",
+  "alarmPermissionDenied": "Autorisez les notifications et les alarmes exactes pour planifier des alarmes de m\u00e9dicaments.",
+  "signInToManageMedicines": "Connectez-vous pour g\u00e9rer les m\u00e9dicaments.",
+  "signInAgainForHistory": "Connectez-vous \u00e0 nouveau pour enregistrer cette dose dans l'historique.",
+  "invalidMedicineRecord": "Le dossier m\u00e9dical ne contient pas de champs obligatoires.",
+  "authInvalidCredentials": "L'e-mail ou le mot de passe est incorrect.",
+  "authEmailInUse": "Un compte existe d\u00e9j\u00e0 pour cet email.",
+  "authWeakPassword": "Choisissez un mot de passe plus fort (au moins 6 caract\u00e8res).",
+  "networkError": "Erreur r\u00e9seau. V\u00e9rifiez votre connexion Internet.",
+  "googleSignInCancelled": "La connexion \u00e0 Google a \u00e9t\u00e9 annul\u00e9e.",
+  "signInUnavailable": "Cette option de connexion n'est pas disponible actuellement.",
+  "firebaseNotConfigured": "Cette fonctionnalit\u00e9 est disponible une fois Firebase configur\u00e9.",
+  "authenticationFailed": "L'authentification a \u00e9chou\u00e9. Veuillez r\u00e9essayer.",
+  "medicinesRemaining": "{count, plural, =0{aucun restant} one{# restant} other{# restants}}",
+  "stockCount": "{count} restant",
+  "scheduleEveryDays": "Tous les jours {days}",
+  "courseDaysSummary": "{days, plural, =0{cure de 0 jours} one{cure de # jour} other{cure de # jours}}",
+  "unitsAdded": "{units, plural, =0{0 unit?s ajout?es} one{# unit? ajout?e} other{# unit?s ajout?es}}",
+  "streakDays": "{days, plural, =0{0 jours} one{# jour} other{# jours}}",
+  "volumePercent": "{percent}%",
+  "saveMedicineFailed": "Impossible de sauvegarder le m\u00e9dicament\u00a0: {error}",
+  "saveMedicineAlarmFailed": "M\u00e9dicament enregistr\u00e9, mais son alarme n'a pas pu \u00eatre programm\u00e9e\u00a0: {error}",
+  "updateMedicineAlarmFailed": "M\u00e9dicament mis \u00e0 jour, mais son alarme n'a pas pu \u00eatre programm\u00e9e\u00a0: {error}",
+  "deleteMedicineAlarmFailed": "M\u00e9dicament supprim\u00e9, mais les autres alarmes de m\u00e9dicaments n'ont pas pu \u00eatre actualis\u00e9es\u00a0: {error}",
+  "restoreAlarmsFailed": "Impossible de restaurer les alarmes de m\u00e9dicaments\u00a0: {error}",
+  "refreshAlarmsFailed": "Impossible d'actualiser les alarmes de m\u00e9dicaments\u00a0: {error}",
+  "scheduleAlarmsFailed": "Impossible de programmer les alarmes de m\u00e9dicaments\u00a0: {error}",
+  "saveDoseFailed": "Impossible d'enregistrer la dose dans l'historique\u00a0: {error}",
+  "authRequestFailed": "Impossible de finaliser la demande. {error}",
+  "googleSignInFailed": "La connexion \u00e0 Google a \u00e9chou\u00e9. {error}",
+  "saveThemeFailed": "Impossible d'enregistrer le th\u00e8me\u00a0: {error}",
+  "playAlarmTestFailed": "Impossible de lire le test d'alarme\u00a0: {error}",
+  "enableAlarmsFailed": "Impossible d'activer les alarmes\u00a0: {error}",
+  "deleteMedicineConfirmation": "{name} et tous ses rappels seront supprim\u00e9s.",
+  "systemDefault": "Valeur par d\u00e9faut du syst\u00e8me",
+  "languageEnglish": "English",
+  "languageUrdu": "\u0627\u0631\u062f\u0648",
+  "languageArabic": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
+  "languageHindi": "\u0939\u093f\u0928\u094d\u0926\u0940",
+  "languageSpanish": "Espa\u00f1ol",
+  "languageFrench": "Fran\u00e7ais",
+  "language": "Langue",
+  "alarmTestTitle": "Test d'alarme MediReminder",
+  "alarmTestBody": "Il s'agit du son d'alarme configur\u00e9.",
+  "alarmTimeForMedicine": "Il est temps pour {name}",
+  "alarmDoseBody": "{dosage}{notes}",
+  "alarmStop": "Pris",
+  "alarmSnooze": "R\u00e9p\u00e9ter 10 minutes",
+  "offline": "Hors ligne",
+  "localOnly": "Local uniquement",
   "@medicinesRemaining": {
     "placeholders": {
       "count": {
@@ -206,7 +242,6 @@
       }
     }
   },
-  "stockCount": "{count} remaining",
   "@stockCount": {
     "placeholders": {
       "count": {
@@ -214,7 +249,6 @@
       }
     }
   },
-  "scheduleEveryDays": "Every {days} days",
   "@scheduleEveryDays": {
     "placeholders": {
       "days": {
@@ -222,7 +256,6 @@
       }
     }
   },
-  "courseDaysSummary": "{days}-day course",
   "@courseDaysSummary": {
     "placeholders": {
       "days": {
@@ -230,7 +263,6 @@
       }
     }
   },
-  "unitsAdded": "{units} units added",
   "@unitsAdded": {
     "placeholders": {
       "units": {
@@ -238,7 +270,6 @@
       }
     }
   },
-  "streakDays": "{days} days",
   "@streakDays": {
     "placeholders": {
       "days": {
@@ -246,7 +277,6 @@
       }
     }
   },
-  "volumePercent": "{percent}%",
   "@volumePercent": {
     "placeholders": {
       "percent": {
@@ -254,7 +284,6 @@
       }
     }
   },
-  "saveMedicineFailed": "Could not save medicine: {error}",
   "@saveMedicineFailed": {
     "placeholders": {
       "error": {
@@ -262,7 +291,6 @@
       }
     }
   },
-  "saveMedicineAlarmFailed": "Medicine saved, but its alarm could not be scheduled: {error}",
   "@saveMedicineAlarmFailed": {
     "placeholders": {
       "error": {
@@ -270,7 +298,6 @@
       }
     }
   },
-  "updateMedicineAlarmFailed": "Medicine updated, but its alarm could not be scheduled: {error}",
   "@updateMedicineAlarmFailed": {
     "placeholders": {
       "error": {
@@ -278,7 +305,6 @@
       }
     }
   },
-  "deleteMedicineAlarmFailed": "Medicine deleted, but other medicine alarms could not be refreshed: {error}",
   "@deleteMedicineAlarmFailed": {
     "placeholders": {
       "error": {
@@ -286,7 +312,6 @@
       }
     }
   },
-  "restoreAlarmsFailed": "Could not restore medicine alarms: {error}",
   "@restoreAlarmsFailed": {
     "placeholders": {
       "error": {
@@ -294,7 +319,6 @@
       }
     }
   },
-  "refreshAlarmsFailed": "Could not refresh medicine alarms: {error}",
   "@refreshAlarmsFailed": {
     "placeholders": {
       "error": {
@@ -302,7 +326,6 @@
       }
     }
   },
-  "scheduleAlarmsFailed": "Could not schedule medicine alarms: {error}",
   "@scheduleAlarmsFailed": {
     "placeholders": {
       "error": {
@@ -310,7 +333,6 @@
       }
     }
   },
-  "saveDoseFailed": "Could not save the dose to history: {error}",
   "@saveDoseFailed": {
     "placeholders": {
       "error": {
@@ -318,7 +340,6 @@
       }
     }
   },
-  "authRequestFailed": "Could not complete the request. {error}",
   "@authRequestFailed": {
     "placeholders": {
       "error": {
@@ -326,7 +347,6 @@
       }
     }
   },
-  "googleSignInFailed": "Google sign-in failed. {error}",
   "@googleSignInFailed": {
     "placeholders": {
       "error": {
@@ -334,7 +354,6 @@
       }
     }
   },
-  "saveThemeFailed": "Could not save theme: {error}",
   "@saveThemeFailed": {
     "placeholders": {
       "error": {
@@ -342,7 +361,6 @@
       }
     }
   },
-  "playAlarmTestFailed": "Could not play alarm test: {error}",
   "@playAlarmTestFailed": {
     "placeholders": {
       "error": {
@@ -350,7 +368,6 @@
       }
     }
   },
-  "enableAlarmsFailed": "Could not enable alarms: {error}",
   "@enableAlarmsFailed": {
     "placeholders": {
       "error": {
@@ -358,7 +375,6 @@
       }
     }
   },
-  "deleteMedicineConfirmation": "{name} and all its reminders will be removed.",
   "@deleteMedicineConfirmation": {
     "placeholders": {
       "name": {
@@ -366,20 +382,6 @@
       }
     }
   },
-  "systemDefault": "System default",
-  "languageEnglish": "Anglais",
-  "languageUrdu": "Ourdou",
-  "languageArabic": "Arabe",
-  "languageHindi": "Hindi",
-  "languageSpanish": "Espagnol",
-  "languageFrench": "Fran?ais",
-  "language": "Langue",
-  "alarmTestTitle": "MediReminder alarm test",
-  "alarmTestBody": "This is your configured alarm sound.",
-  "alarmTimeForMedicine": "Time for {name}",
-  "alarmDoseBody": "{dosage}{notes}",
-  "alarmStop": "Taken",
-  "alarmSnooze": "Snooze 10 min",
   "@alarmTimeForMedicine": {
     "placeholders": {
       "name": {

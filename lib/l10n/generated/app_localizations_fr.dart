@@ -10,46 +10,46 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get appName => 'MediReminder';
+  String get appName => 'MédiRappel';
 
   @override
   String get profile => 'Profil';
 
   @override
-  String get addMedicine => 'Add medicine';
+  String get addMedicine => 'Ajouter un médicament';
 
   @override
-  String get editMedicine => 'Edit medicine';
+  String get editMedicine => 'Modifier le médicament';
 
   @override
-  String get medicineName => 'Medicine name';
+  String get medicineName => 'Nom du médicament';
 
   @override
   String get darkMode => 'Mode sombre';
 
   @override
-  String get alarmSound => 'Alarm sound';
+  String get alarmSound => 'Son d\'alarme';
 
   @override
-  String get testAlarm => 'Test alarm';
+  String get testAlarm => 'Tester l\'alarme';
 
   @override
-  String get welcomeBack => 'Bon retour';
+  String get welcomeBack => 'Bienvenue à nouveau';
 
   @override
-  String get welcomeSubtitle => 'Pick up right where you left off';
+  String get welcomeSubtitle => 'Reprenez là où vous vous étiez arrêté';
 
   @override
-  String get createSomethingNew => 'Create Something New';
+  String get createSomethingNew => 'Créer quelque chose de nouveau';
 
   @override
-  String get resetPassword => 'Reset Password';
+  String get resetPassword => 'Réinitialiser le mot de passe';
 
   @override
   String get fullName => 'Nom complet';
 
   @override
-  String get email => 'Adresse e-mail';
+  String get email => 'Courriel';
 
   @override
   String get password => 'Mot de passe';
@@ -58,138 +58,142 @@ class AppLocalizationsFr extends AppLocalizations {
   String get confirmPassword => 'Confirmer le mot de passe';
 
   @override
-  String get forgotPassword => 'Mot de passe oubli? ?';
+  String get forgotPassword => 'Mot de passe oublié ?';
 
   @override
-  String get logIn => 'Se connecter';
+  String get logIn => 'Connectez-vous';
 
   @override
-  String get createAccount => 'Create account';
+  String get createAccount => 'Créer un compte';
 
   @override
-  String get sendResetLink => 'Send reset link';
+  String get sendResetLink => 'Envoyer le lien de réinitialisation';
 
   @override
-  String get orContinueWith => 'or continue with';
+  String get orContinueWith => 'ou continuez avec';
 
   @override
-  String get newHereSignUp => 'New here? Sign up';
+  String get newHereSignUp => 'Nouveau ici ? Inscrivez-vous';
 
   @override
-  String get alreadyHaveAccountLogIn => 'Already have an account? Log in';
+  String get alreadyHaveAccountLogIn =>
+      'Vous avez déjà un compte ? Connectez-vous';
 
   @override
-  String get continueWithGoogle => 'Continue with Google';
+  String get continueWithGoogle => 'Continuer avec Google';
 
   @override
-  String get forgotPasswordSuccess => 'Check your email for the reset link.';
+  String get forgotPasswordSuccess =>
+      'Vérifiez votre courrier électronique pour le lien de réinitialisation.';
 
   @override
   String get resend => 'Renvoyer';
 
   @override
-  String get backToLogin => 'Back to log in';
+  String get backToLogin => 'Retour pour me connecter';
 
   @override
-  String get passwordShow => 'Show password';
+  String get passwordShow => 'Afficher le mot de passe';
 
   @override
-  String get passwordHide => 'Hide password';
+  String get passwordHide => 'Masquer le mot de passe';
 
   @override
   String get google => 'Google';
 
   @override
-  String get resetLinkSent => 'Password reset link sent.';
+  String get resetLinkSent =>
+      'Lien de réinitialisation du mot de passe envoyé.';
 
   @override
-  String get invalidEmail => 'Saisissez une adresse e-mail valide.';
+  String get invalidEmail => 'Entrez une adresse e-mail valide.';
 
   @override
-  String get nameRequired => 'Saisissez votre nom.';
+  String get nameRequired => 'Entrez votre nom.';
 
   @override
-  String get passwordTooShort => 'Password must be at least 6 characters.';
+  String get passwordTooShort =>
+      'Le mot de passe doit comporter au moins 6 caractères.';
 
   @override
   String get passwordsDoNotMatch => 'Les mots de passe ne correspondent pas.';
 
   @override
   String get signInSubtitle =>
-      'Sign in to manage your medicines and reminders.';
+      'Connectez-vous pour gérer vos médicaments et vos rappels.';
 
   @override
   String get resetEmailPrompt =>
-      'Enter your email to receive a password reset link.';
+      'Entrez votre e-mail pour recevoir un lien de réinitialisation du mot de passe.';
 
   @override
   String get demoModeMessage =>
-      'Demo mode: Firebase configuration is not added yet.';
+      'Mode démo : la configuration Firebase n\'est pas encore ajoutée.';
 
   @override
-  String get skip => 'Skip';
+  String get skip => 'Sauter';
 
   @override
-  String get next => 'Next';
+  String get next => 'Suivant';
 
   @override
-  String get getStarted => 'Get started';
+  String get getStarted => 'Commencez';
 
   @override
-  String get onboardingReminderTitle => 'Smart medicine reminders';
+  String get onboardingReminderTitle => 'Rappels de médecine intelligente';
 
   @override
   String get onboardingReminderBody =>
-      'Set your medicine schedule once and get notified on time, every day.';
+      'Définissez votre programme de médicaments une fois et soyez averti à temps, chaque jour.';
 
   @override
-  String get onboardingTrackingTitle => 'Keep track of every dose';
+  String get onboardingTrackingTitle => 'Gardez une trace de chaque dose';
 
   @override
   String get onboardingTrackingBody =>
-      'See what you have taken and stay consistent with your treatment.';
+      'Vérifiez ce que vous avez pris et restez cohérent avec votre traitement.';
 
   @override
-  String get onboardingSafeTitle => 'Your health, organized';
+  String get onboardingSafeTitle => 'Votre santé, organisée';
 
   @override
   String get onboardingSafeBody =>
-      'Manage your medicines and reminders in one simple place.';
+      'Gérez vos médicaments et rappels en un seul endroit simple.';
 
   @override
-  String get noAccount => 'Don\'t have an account? Create account';
+  String get noAccount => 'Vous n\'avez pas de compte ? Créer un compte';
 
   @override
-  String get requestFailed => 'Could not complete the request.';
+  String get requestFailed => 'Impossible de finaliser la demande.';
 
   @override
-  String get googleFailed => 'Google sign-in failed.';
+  String get googleFailed => 'La connexion à Google a échoué.';
 
   @override
-  String get setupTitle => 'MediReminder setup';
+  String get setupTitle => 'Configuration de MediReminder';
 
   @override
   String get firebaseSetupTitle =>
-      'Connect Firebase to use the real Chrome app';
+      'Connectez Firebase pour utiliser la vraie application Chrome';
 
   @override
   String get firebaseSetupInstructions =>
-      'Add a Firebase Web app and place its web configuration in assets/firebase/firebase_web_config.json. Then restart Chrome.';
+      'Ajoutez une application Web Firebase et placez sa configuration Web dans Assets/firebase/firebase_web_config.json. Redémarrez ensuite Chrome.';
 
   @override
   String get home => 'Accueil';
 
   @override
-  String get medicines => 'Medicines';
+  String get medicines => 'Médicaments';
 
   @override
-  String get history => 'Historique';
+  String get history => 'Histoire';
 
   @override
-  String get myMedicines => 'My medicines';
+  String get myMedicines => 'Mes médicaments';
 
   @override
-  String get searchMedicine => 'Search medicine...';
+  String get searchMedicine => 'Rechercher un médicament...';
 
   @override
   String get dailyReminders => 'Rappels quotidiens';
@@ -198,26 +202,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get nextDose => 'Prochaine dose';
 
   @override
-  String get noUpcomingDose => 'No upcoming dose';
+  String get noUpcomingDose => 'Aucune dose à venir';
 
   @override
-  String get yourSchedule => 'Votre programme';
+  String get yourSchedule => 'Votre emploi du temps';
 
   @override
-  String get upcomingReminders => 'Upcoming reminders';
+  String get upcomingReminders => 'Rappels à venir';
 
   @override
-  String get noMedicinesAdded => 'No medicines added yet';
+  String get noMedicinesAdded => 'Aucun médicament ajouté pour l\'instant';
 
   @override
-  String get noUpcomingReminders => 'No upcoming reminders';
+  String get noUpcomingReminders => 'Aucun rappel à venir';
 
   @override
   String get addMedicineReminderHint =>
-      'Add a medicine and set its reminder time to see it here.';
+      'Ajoutez un médicament et définissez son heure de rappel pour le voir ici.';
 
   @override
-  String get today => 'Today';
+  String get today => 'Aujourd\'hui';
 
   @override
   String get tomorrow => 'Demain';
@@ -229,7 +233,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get goodMorning => 'Bonjour';
 
   @override
-  String get goodAfternoon => 'Good afternoon';
+  String get goodAfternoon => 'Bonjour';
 
   @override
   String get goodEvening => 'Bonsoir';
@@ -238,32 +242,33 @@ class AppLocalizationsFr extends AppLocalizations {
   String get goodNight => 'Bonne nuit';
 
   @override
-  String get dashboardSubtitle => 'Here is your medicine plan for today.';
+  String get dashboardSubtitle =>
+      'Voici votre plan de médicaments pour aujourd’hui.';
 
   @override
-  String get noDoseHistory => 'No dose history yet';
+  String get noDoseHistory => 'Aucun historique de dose pour l\'instant';
 
   @override
   String get doseHistoryHint =>
-      'When you take a dose, tap Taken on its alarm and it will be saved here.';
+      'Lorsque vous prenez une dose, appuyez sur Prise sur son alarme et elle sera enregistrée ici.';
 
   @override
-  String get type => 'Type';
+  String get type => 'Tapez';
 
   @override
-  String get dosage => 'Dose';
+  String get dosage => 'Posologie';
 
   @override
-  String get stock => 'Stock';
+  String get stock => 'Actions';
 
   @override
-  String get notes => 'Notes';
+  String get notes => 'Remarques';
 
   @override
-  String get frequency => 'Frequency';
+  String get frequency => 'Fréquence';
 
   @override
-  String get schedule => 'Programme';
+  String get schedule => 'Calendrier';
 
   @override
   String get daily => 'Chaque jour';
@@ -272,68 +277,70 @@ class AppLocalizationsFr extends AppLocalizations {
   String get everyNDays => 'Tous les N jours';
 
   @override
-  String get selectedWeekdays => 'Jours de la semaine choisis';
+  String get selectedWeekdays => 'Jours de la semaine sélectionnés';
 
   @override
-  String get fixedCourse => 'Fixed course';
+  String get fixedCourse => 'Cours fixe';
 
   @override
   String get intervalDays => 'Intervalle en jours';
 
   @override
-  String get selectWeekdays => 'Choisir les jours';
+  String get selectWeekdays => 'Sélectionnez les jours de la semaine';
 
   @override
-  String get startDate => 'Start date';
+  String get startDate => 'Date de début';
 
   @override
   String get endDate => 'Date de fin';
 
   @override
-  String get courseLength => 'Course length in days';
+  String get courseLength => 'Durée du cours en jours';
 
   @override
-  String get unitsPerDose => 'Units per dose';
+  String get unitsPerDose => 'Unités par dose';
 
   @override
-  String get refillThresholdDays => 'Seuil de stock faible (jours)';
+  String get refillThresholdDays => 'Seuil de stock bas (jours)';
 
   @override
-  String get mondayShort => 'Lun';
+  String get mondayShort => 'lundi';
 
   @override
-  String get tuesdayShort => 'Mar';
+  String get tuesdayShort => 'mar.';
 
   @override
-  String get wednesdayShort => 'Mer';
+  String get wednesdayShort => 'mer';
 
   @override
-  String get thursdayShort => 'Jeu';
+  String get thursdayShort => 'jeu.';
 
   @override
-  String get fridayShort => 'Ven';
+  String get fridayShort => 'vendredi';
 
   @override
-  String get saturdayShort => 'Sam';
+  String get saturdayShort => 'Samedi';
 
   @override
-  String get sundayShort => 'Dim';
+  String get sundayShort => 'Soleil';
 
   @override
   String get scheduleInvalidDateRange =>
-      'End date must be on or after the start date.';
+      'La date de fin doit être identique ou postérieure à la date de début.';
 
   @override
-  String get scheduleSelectWeekdayError => 'Select at least one weekday.';
+  String get scheduleSelectWeekdayError =>
+      'Sélectionnez au moins un jour de la semaine.';
 
   @override
-  String get scheduleIntervalError => 'Interval must be at least 2 days.';
+  String get scheduleIntervalError =>
+      'L\'intervalle doit être d\'au moins 2 jours.';
 
   @override
-  String get refillStock => 'Refill / add stock';
+  String get refillStock => 'Recharger/ajouter du stock';
 
   @override
-  String get refillAmount => 'Amount to add';
+  String get refillAmount => 'Montant à ajouter';
 
   @override
   String get refill => 'Ajouter du stock';
@@ -342,49 +349,49 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lowStock => 'Stock faible';
 
   @override
-  String get markTaken => 'Marquer comme prise';
+  String get markTaken => 'Marque prise';
 
   @override
-  String get markSkipped => 'Ignorer la dose';
+  String get markSkipped => 'Sauter une dose';
 
   @override
-  String get markMissed => 'Mark missed';
+  String get markMissed => 'Marc a raté';
 
   @override
-  String get skipReason => 'Motif (facultatif)';
+  String get skipReason => 'Raison (facultatif)';
 
   @override
   String get reasonSideEffects => 'Effets secondaires';
 
   @override
-  String get reasonRanOut => 'Ran out';
+  String get reasonRanOut => 'S\'est enfui';
 
   @override
-  String get reasonDoctorAdvised => 'Doctor advised';
+  String get reasonDoctorAdvised => 'Médecin conseillé';
 
   @override
   String get statusAll => 'Tout';
 
   @override
-  String get statusMissed => 'Missed';
+  String get statusMissed => 'Manqué';
 
   @override
-  String get statusSkipped => 'Skipped';
+  String get statusSkipped => 'Sauté';
 
   @override
-  String get statusTaken => 'Prises';
+  String get statusTaken => 'Pris';
 
   @override
-  String get markTakenConfirmation => 'Mark this dose as taken?';
+  String get markTakenConfirmation => 'Marquer cette dose comme prise ?';
 
   @override
-  String get doseActions => 'Dose actions';
+  String get doseActions => 'Actions dosées';
 
   @override
-  String get noReason => 'No reason';
+  String get noReason => 'Aucune raison';
 
   @override
-  String get noMatchingDoseHistory => 'No doses match this filter.';
+  String get noMatchingDoseHistory => 'Aucune dose ne correspond à ce filtre.';
 
   @override
   String get statistics => 'Statistiques';
@@ -396,86 +403,87 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lastThirtyDays => '30 jours';
 
   @override
-  String get adherence => 'Observance';
+  String get adherence => 'Adhésion';
 
   @override
-  String get currentStreak => 'Current streak';
+  String get currentStreak => 'Série actuelle';
 
   @override
-  String get bestStreak => 'Best streak';
+  String get bestStreak => 'Meilleure séquence';
 
   @override
-  String get dailyAdherence => 'Observance quotidienne';
+  String get dailyAdherence => 'Adhésion quotidienne';
 
   @override
   String get adherenceFormula =>
-      'Adherence = taken ÷ (taken + missed). Skipped doses are excluded.';
+      'Adhérence = prise ÷ (prise + manquée). Les doses sautées sont exclues.';
 
   @override
-  String get perMedicine => 'Per medicine';
+  String get perMedicine => 'Par médicament';
 
   @override
-  String get perWeekday => 'Par jour de la semaine';
+  String get perWeekday => 'Par jour de semaine';
 
   @override
-  String get statsEmpty => 'Add a medicine and record doses to see statistics.';
+  String get statsEmpty =>
+      'Ajoutez un médicament et enregistrez les doses pour voir les statistiques.';
 
   @override
-  String get monday => 'Monday';
+  String get monday => 'lundi';
 
   @override
-  String get tuesday => 'Tuesday';
+  String get tuesday => 'mardi';
 
   @override
-  String get wednesday => 'Wednesday';
+  String get wednesday => 'mercredi';
 
   @override
-  String get thursday => 'Thursday';
+  String get thursday => 'jeudi';
 
   @override
-  String get friday => 'Friday';
+  String get friday => 'vendredi';
 
   @override
-  String get saturday => 'Saturday';
+  String get saturday => 'samedi';
 
   @override
-  String get sunday => 'Sunday';
+  String get sunday => 'dimanche';
 
   @override
   String get syncing => 'Synchronisation des modifications';
 
   @override
-  String get synced => 'Changes synced';
+  String get synced => 'Modifications synchronisées';
 
   @override
-  String get notesOptional => 'Notes (facultatif)';
+  String get notesOptional => 'Remarques (facultatif)';
 
   @override
-  String get addTime => 'Ajouter une heure';
+  String get addTime => 'Ajouter du temps';
 
   @override
-  String get saveMedicine => 'Save medicine';
+  String get saveMedicine => 'Sauver les médicaments';
 
   @override
-  String get updateMedicine => 'Update medicine';
+  String get updateMedicine => 'Mettre à jour le médicament';
 
   @override
-  String get enterMedicineNameError => 'Enter a medicine name.';
+  String get enterMedicineNameError => 'Entrez un nom de médicament.';
 
   @override
-  String get medicineDetails => 'Medicine details';
+  String get medicineDetails => 'Détails du médicament';
 
   @override
-  String get reminderTimes => 'Heures de rappel';
+  String get reminderTimes => 'Horaires de rappel';
 
   @override
-  String get stockRemaining => 'remaining';
+  String get stockRemaining => 'restant';
 
   @override
   String get none => 'Aucun';
 
   @override
-  String get deleteMedicineQuestion => 'Supprimer le m?dicament ?';
+  String get deleteMedicineQuestion => 'Supprimer le médicament ?';
 
   @override
   String get cancel => 'Annuler';
@@ -484,76 +492,78 @@ class AppLocalizationsFr extends AppLocalizations {
   String get delete => 'Supprimer';
 
   @override
-  String get deleteMedicine => 'Delete medicine';
+  String get deleteMedicine => 'Supprimer le médicament';
 
   @override
   String get medicineDeleteConfirmationTail =>
-      'and all its reminders will be removed.';
+      'et tous ses rappels seront supprimés.';
 
   @override
-  String get darkAppearance => 'Apparence sombre';
+  String get darkAppearance => 'Aspect sombre';
 
   @override
-  String get lightAppearance => 'Apparence claire';
+  String get lightAppearance => 'Apparence légère';
 
   @override
-  String get tone => 'Sonnerie';
+  String get tone => 'Ton';
 
   @override
-  String get loudBeep => 'Loud beep';
+  String get loudBeep => 'Bip fort';
 
   @override
-  String get classicAlarm => 'Classic alarm';
+  String get classicAlarm => 'Alarme classique';
 
   @override
-  String get gentleChime => 'Gentle chime';
+  String get gentleChime => 'Carillon doux';
 
   @override
   String get volume => 'Volume';
 
   @override
-  String get fadeIn => 'Fade-in';
+  String get fadeIn => 'Fondu entrant';
 
   @override
-  String get fadeInDescription => 'Increase volume over 3 seconds';
+  String get fadeInDescription => 'Augmenter le volume sur 3 secondes';
 
   @override
-  String get vibration => 'Vibration';
+  String get vibration => 'Vibrations';
 
   @override
-  String get alarmTestScheduled => 'Alarm test scheduled for 1 second.';
+  String get alarmTestScheduled =>
+      'Test d\'alarme programmé pendant 1 seconde.';
 
   @override
-  String get alarmPermissionNeeded => 'Alarm permission needed';
+  String get alarmPermissionNeeded => 'Autorisation d\'alarme nécessaire';
 
   @override
   String get alarmPermissionDescription =>
-      'Allow notifications and exact alarms for dose reminders.';
+      'Autorisez les notifications et les alarmes exactes pour les rappels de dose.';
 
   @override
-  String get alarmSetupIssue => 'Alarm setup issue';
+  String get alarmSetupIssue => 'Problème de configuration de l\'alarme';
 
   @override
   String get enable => 'Activer';
 
   @override
-  String get medicineAlarmsEnabled => 'Medicine alarms are enabled.';
+  String get medicineAlarmsEnabled =>
+      'Les alarmes de médicaments sont activées.';
 
   @override
   String get alarmPermissionsNotGranted =>
-      'Alarm permissions were not granted.';
+      'Les autorisations d\'alarme n\'ont pas été accordées.';
 
   @override
-  String get signOut => 'Sign out';
+  String get signOut => 'Se déconnecter';
 
   @override
-  String get replayIntro => 'Replay intro';
+  String get replayIntro => 'Rejouer l\'introduction';
 
   @override
-  String get taken => 'Prise';
+  String get taken => 'Pris';
 
   @override
-  String get tablet => 'Tablet';
+  String get tablet => 'Tablette';
 
   @override
   String get capsule => 'Capsule';
@@ -571,87 +581,119 @@ class AppLocalizationsFr extends AppLocalizations {
   String get twiceDaily => 'Deux fois par jour';
 
   @override
-  String get threeTimesDaily => 'Three times daily';
+  String get threeTimesDaily => 'Trois fois par jour';
 
   @override
   String get morning => 'Matin';
 
   @override
-  String get night => 'Soir';
+  String get night => 'Nuit';
 
   @override
-  String get asPrescribed => 'Selon prescription';
+  String get asPrescribed => 'Comme prescrit';
 
   @override
   String get alarmPermissionDenied =>
-      'Allow notifications and exact alarms to schedule medicine alarms.';
+      'Autorisez les notifications et les alarmes exactes pour planifier des alarmes de médicaments.';
 
   @override
-  String get signInToManageMedicines => 'Sign in to manage medicines.';
+  String get signInToManageMedicines =>
+      'Connectez-vous pour gérer les médicaments.';
 
   @override
   String get signInAgainForHistory =>
-      'Sign in again to save this dose to history.';
+      'Connectez-vous à nouveau pour enregistrer cette dose dans l\'historique.';
 
   @override
   String get invalidMedicineRecord =>
-      'Medicine record is missing required fields.';
+      'Le dossier médical ne contient pas de champs obligatoires.';
 
   @override
-  String get authInvalidCredentials => 'Email or password is incorrect.';
+  String get authInvalidCredentials =>
+      'L\'e-mail ou le mot de passe est incorrect.';
 
   @override
-  String get authEmailInUse => 'An account already exists for this email.';
+  String get authEmailInUse => 'Un compte existe déjà pour cet email.';
 
   @override
   String get authWeakPassword =>
-      'Choose a stronger password (at least 6 characters).';
+      'Choisissez un mot de passe plus fort (au moins 6 caractères).';
 
   @override
-  String get networkError => 'Network error. Check your internet connection.';
+  String get networkError =>
+      'Erreur réseau. Vérifiez votre connexion Internet.';
 
   @override
-  String get googleSignInCancelled => 'Google sign-in was cancelled.';
+  String get googleSignInCancelled => 'La connexion à Google a été annulée.';
 
   @override
   String get signInUnavailable =>
-      'This sign-in option is not currently available.';
+      'Cette option de connexion n\'est pas disponible actuellement.';
 
   @override
   String get firebaseNotConfigured =>
-      'This feature is available after Firebase is configured.';
+      'Cette fonctionnalité est disponible une fois Firebase configuré.';
 
   @override
-  String get authenticationFailed => 'Authentication failed. Please try again.';
+  String get authenticationFailed =>
+      'L\'authentification a échoué. Veuillez réessayer.';
 
   @override
   String medicinesRemaining(int count) {
-    return '$count left';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# restants',
+      one: '# restant',
+      zero: 'aucun restant',
+    );
+    return '$_temp0';
   }
 
   @override
   String stockCount(int count) {
-    return '$count remaining';
+    return '$count restant';
   }
 
   @override
   String scheduleEveryDays(int days) {
-    return 'Every $days days';
+    return 'Tous les jours $days';
   }
 
   @override
   String courseDaysSummary(int days) {
-    return '$days-day course';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'cure de # jours',
+      one: 'cure de # jour',
+      zero: 'cure de 0 jours',
+    );
+    return '$_temp0';
   }
 
   @override
   String unitsAdded(int units) {
-    return '$units units added';
+    String _temp0 = intl.Intl.pluralLogic(
+      units,
+      locale: localeName,
+      other: '# unit?s ajout?es',
+      one: '# unit? ajout?e',
+      zero: '0 unit?s ajout?es',
+    );
+    return '$_temp0';
   }
 
   @override
   String streakDays(int days) {
-    return '$days days';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '# jours',
+      one: '# jour',
+      zero: '0 jours',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -661,107 +703,107 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String saveMedicineFailed(String error) {
-    return 'Could not save medicine: $error';
+    return 'Impossible de sauvegarder le médicament : $error';
   }
 
   @override
   String saveMedicineAlarmFailed(String error) {
-    return 'Medicine saved, but its alarm could not be scheduled: $error';
+    return 'Médicament enregistré, mais son alarme n\'a pas pu être programmée : $error';
   }
 
   @override
   String updateMedicineAlarmFailed(String error) {
-    return 'Medicine updated, but its alarm could not be scheduled: $error';
+    return 'Médicament mis à jour, mais son alarme n\'a pas pu être programmée : $error';
   }
 
   @override
   String deleteMedicineAlarmFailed(String error) {
-    return 'Medicine deleted, but other medicine alarms could not be refreshed: $error';
+    return 'Médicament supprimé, mais les autres alarmes de médicaments n\'ont pas pu être actualisées : $error';
   }
 
   @override
   String restoreAlarmsFailed(String error) {
-    return 'Could not restore medicine alarms: $error';
+    return 'Impossible de restaurer les alarmes de médicaments : $error';
   }
 
   @override
   String refreshAlarmsFailed(String error) {
-    return 'Could not refresh medicine alarms: $error';
+    return 'Impossible d\'actualiser les alarmes de médicaments : $error';
   }
 
   @override
   String scheduleAlarmsFailed(String error) {
-    return 'Could not schedule medicine alarms: $error';
+    return 'Impossible de programmer les alarmes de médicaments : $error';
   }
 
   @override
   String saveDoseFailed(String error) {
-    return 'Could not save the dose to history: $error';
+    return 'Impossible d\'enregistrer la dose dans l\'historique : $error';
   }
 
   @override
   String authRequestFailed(String error) {
-    return 'Could not complete the request. $error';
+    return 'Impossible de finaliser la demande. $error';
   }
 
   @override
   String googleSignInFailed(String error) {
-    return 'Google sign-in failed. $error';
+    return 'La connexion à Google a échoué. $error';
   }
 
   @override
   String saveThemeFailed(String error) {
-    return 'Could not save theme: $error';
+    return 'Impossible d\'enregistrer le thème : $error';
   }
 
   @override
   String playAlarmTestFailed(String error) {
-    return 'Could not play alarm test: $error';
+    return 'Impossible de lire le test d\'alarme : $error';
   }
 
   @override
   String enableAlarmsFailed(String error) {
-    return 'Could not enable alarms: $error';
+    return 'Impossible d\'activer les alarmes : $error';
   }
 
   @override
   String deleteMedicineConfirmation(String name) {
-    return '$name and all its reminders will be removed.';
+    return '$name et tous ses rappels seront supprimés.';
   }
 
   @override
-  String get systemDefault => 'System default';
+  String get systemDefault => 'Valeur par défaut du système';
 
   @override
-  String get languageEnglish => 'Anglais';
+  String get languageEnglish => 'English';
 
   @override
-  String get languageUrdu => 'Ourdou';
+  String get languageUrdu => 'اردو';
 
   @override
-  String get languageArabic => 'Arabe';
+  String get languageArabic => 'العربية';
 
   @override
-  String get languageHindi => 'Hindi';
+  String get languageHindi => 'हिन्दी';
 
   @override
-  String get languageSpanish => 'Espagnol';
+  String get languageSpanish => 'Español';
 
   @override
-  String get languageFrench => 'Fran?ais';
+  String get languageFrench => 'Français';
 
   @override
   String get language => 'Langue';
 
   @override
-  String get alarmTestTitle => 'MediReminder alarm test';
+  String get alarmTestTitle => 'Test d\'alarme MediReminder';
 
   @override
-  String get alarmTestBody => 'This is your configured alarm sound.';
+  String get alarmTestBody => 'Il s\'agit du son d\'alarme configuré.';
 
   @override
   String alarmTimeForMedicine(String name) {
-    return 'Time for $name';
+    return 'Il est temps pour $name';
   }
 
   @override
@@ -770,8 +812,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get alarmStop => 'Taken';
+  String get alarmStop => 'Pris';
 
   @override
-  String get alarmSnooze => 'Snooze 10 min';
+  String get alarmSnooze => 'Répéter 10 minutes';
+
+  @override
+  String get offline => 'Hors ligne';
+
+  @override
+  String get localOnly => 'Local uniquement';
 }
