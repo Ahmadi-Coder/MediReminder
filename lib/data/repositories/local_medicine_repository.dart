@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../domain/entities/medicine.dart';
@@ -19,10 +20,19 @@ class LocalMedicineRepository implements MedicineRepository {
       await _save();
     } else {
       final values = jsonDecode(json) as List<dynamic>;
-      _items = values
-          .map((value) => Medicine.fromMap(value as Map<String, dynamic>))
-          .where((medicine) => !_sampleIds.contains(medicine.id))
-          .toList();
+      _items = [];
+      for (final value in values) {
+        if (value is! Map<String, dynamic>) {
+          debugPrint('Skipping invalid medicine record with an unsupported shape.');
+          continue;
+        }
+        try {
+          final medicine = Medicine.fromMap(value);
+          if (!_sampleIds.contains(medicine.id)) _items!.add(medicine);
+        } on FormatException catch (error) {
+          debugPrint('Skipping invalid medicine record: $error');
+        }
+      }
       if (_items!.length != values.length) await _save();
     }
     return _items!;

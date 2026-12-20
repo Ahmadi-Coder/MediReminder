@@ -74,4 +74,34 @@ void main() {
       expect(await repository.getMedicines(), isEmpty);
     },
   );
+
+  test('skips and removes broken records without scheduling a default time', () async {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.withData({
+          'medireminder_medicines_v1': jsonEncode([
+            {
+              'id': 'no-times',
+              'name': 'Broken medicine',
+              'dosage': '1 tablet',
+            },
+            {
+              'id': '',
+              'name': 'Broken medicine',
+              'dosage': '1 tablet',
+              'times': ['08:00 AM'],
+            },
+            {
+              'id': 'valid',
+              'name': 'Existing medicine',
+              'dosage': '1 tablet',
+              'times': ['08:30 AM'],
+            },
+          ]),
+        });
+
+    final medicines = await LocalMedicineRepository().getMedicines();
+
+    expect(medicines.map((medicine) => medicine.id), ['valid']);
+    expect(medicines.single.times, ['08:30 AM']);
+  });
 }

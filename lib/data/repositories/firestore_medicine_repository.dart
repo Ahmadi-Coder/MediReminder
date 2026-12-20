@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../domain/entities/medicine.dart';
 import '../../domain/repositories/medicine_repository.dart';
@@ -17,12 +18,17 @@ class FirestoreMedicineRepository implements MedicineRepository {
   @override
   Future<List<Medicine>> getMedicines() async {
     final snapshot = await _collection.get();
-    return snapshot.docs
-        .map(
-          (document) =>
-              Medicine.fromMap({...document.data(), 'id': document.id}),
-        )
-        .toList();
+    final medicines = <Medicine>[];
+    for (final document in snapshot.docs) {
+      try {
+        medicines.add(
+          Medicine.fromMap({...document.data(), 'id': document.id}),
+        );
+      } on FormatException catch (error) {
+        debugPrint('Skipping invalid medicine record ${document.id}: $error');
+      }
+    }
+    return medicines;
   }
 
   @override
