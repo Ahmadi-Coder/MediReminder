@@ -40,7 +40,6 @@ class _HelpStep extends StatelessWidget {
       child: ListTile(
         leading: CircleAvatar(child: Text(number)),
         title: Text(text),
-        isThreeLine: true,
       ),
     ),
   );

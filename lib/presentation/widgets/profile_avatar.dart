@@ -46,7 +46,10 @@ class ProfileAvatarState extends State<ProfileAvatar> {
       backgroundImage: showPhoto ? NetworkImage(photoUrl) : null,
       onBackgroundImageError: showPhoto
           ? (error, stackTrace) {
-              if (mounted) setState(() => _imageFailed = true);
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (!mounted || widget.photoUrl != photoUrl) return;
+                setState(() => _imageFailed = true);
+              });
             }
           : null,
       child: showPhoto
