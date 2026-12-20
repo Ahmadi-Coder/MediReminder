@@ -5,12 +5,9 @@ import 'package:provider/provider.dart';
 
 import 'core/theme/app_theme.dart';
 import 'core/app_strings.dart';
-import 'domain/entities/medicine.dart';
 import 'presentation/providers/settings_provider.dart';
 import 'presentation/routes.dart';
 import 'presentation/screens/startup/startup_flow.dart';
-import 'presentation/screens/medicines/add_medicine_screen.dart';
-import 'presentation/screens/medicines/medicine_details_screen.dart';
 
 class MediReminderApp extends StatelessWidget {
   const MediReminderApp({super.key});
@@ -25,32 +22,7 @@ class MediReminderApp extends StatelessWidget {
       darkTheme: AppTheme.darkTheme,
       themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
       home: const StartupFlow(),
-      onGenerateRoute: (settings) {
-        switch (settings.name) {
-          case AppRoutes.addMedicine:
-            return MaterialPageRoute<void>(
-              settings: settings,
-              builder: (_) => const AddMedicineScreen(),
-            );
-          case AppRoutes.editMedicine:
-            final medicine = settings.arguments;
-            if (medicine is Medicine) {
-              return MaterialPageRoute<void>(
-                settings: settings,
-                builder: (_) => AddMedicineScreen(medicine: medicine),
-              );
-            }
-          case AppRoutes.medicineDetails:
-            final medicine = settings.arguments;
-            if (medicine is Medicine) {
-              return MaterialPageRoute<void>(
-                settings: settings,
-                builder: (_) => MedicineDetailsScreen(medicine: medicine),
-              );
-            }
-        }
-        return null;
-      },
+      onGenerateRoute: AppRoutes.onGenerateRoute,
       builder: (context, child) => LayoutBuilder(
         builder: (context, constraints) {
           if (constraints.maxWidth <= 600 || child == null) {
