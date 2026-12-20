@@ -12,6 +12,7 @@ MediReminder is a Flutter medicine reminder and management prototype built with 
 - Medicine details and delete confirmation
 - History
 - Profile
+- Statistics
 
 ## Architecture
 
@@ -49,6 +50,12 @@ The Android debug APK is available from the
 [MediReminder v1.0.0 GitHub release](https://github.com/Ahmadi-Coder/MediReminder/releases/tag/v1.0.0).
 It is attached as a release asset rather than committed to Git because it
 exceeds GitHub's 100 MB per-file limit.
+
+The next Android release is version `1.1.0+2`. See [docs/RELEASE.md](docs/RELEASE.md)
+for the signing and artifact process, and [docs/MANUAL_TESTS.md](docs/MANUAL_TESTS.md)
+for device acceptance checks.
+
+The source currently targets Flutter 3.47 or newer (Dart 3.13 or newer).
 
 ## Connect Firebase
 
