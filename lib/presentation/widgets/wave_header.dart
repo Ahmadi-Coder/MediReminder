@@ -92,7 +92,7 @@ class _WaveHeaderState extends State<WaveHeader> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final colors = dark
-        ? const [Color(0xFF12164F), Color(0xFF28388C), Color(0xFF7545A7)]
+        ? const [Color(0xFF24123F), Color(0xFF4C1D95), Color(0xFF7E22CE)]
         : AppColors.authGradient;
     return SizedBox(
       height: widget.height,
@@ -146,9 +146,9 @@ class _WavePainter extends CustomPainter {
     canvas.drawRect(Offset.zero & size, background);
 
     final waveColors = [
-      const Color(0xFF6C9BFF).withValues(alpha: 0.46),
-      const Color(0xFFA66BF0).withValues(alpha: 0.4),
-      const Color(0xFFD58BE8).withValues(alpha: 0.32),
+      const Color(0xFFA78BFA).withValues(alpha: 0.46),
+      const Color(0xFFC4B5FD).withValues(alpha: 0.4),
+      const Color(0xFFE9D5FF).withValues(alpha: 0.32),
     ];
     for (var index = 0; index < waveColors.length; index++) {
       final rise = (1 - reveal) * size.height * 0.55;

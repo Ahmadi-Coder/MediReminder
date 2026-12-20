@@ -6,7 +6,7 @@ import '../../presentation/theme/app_typography.dart';
 
 class AppTheme {
   static const navy = AppColors.deepNavy;
-  static const lime = AppColors.lime;
+  static const lavender = AppColors.lavender;
   static const blue = AppColors.royalBlue;
   static const muted = AppColors.muted;
   static const surface = AppColors.lightBackground;
@@ -16,7 +16,7 @@ class AppTheme {
 
   static ThemeData _buildTheme(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
-    final background = isDark ? const Color(0xFF111827) : surface;
+    final background = isDark ? const Color(0xFF1B1327) : surface;
     final scheme = ColorScheme.fromSeed(
       seedColor: AppColors.indigo,
       brightness: brightness,
@@ -57,13 +57,13 @@ class AppTheme {
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
           borderSide: BorderSide(
-            color: isDark ? const Color(0xFF39445A) : const Color(0xFFE5E9F2),
+            color: isDark ? const Color(0xFF463854) : const Color(0xFFE7E0F2),
           ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
           borderSide: BorderSide(
-            color: isDark ? const Color(0xFF39445A) : const Color(0xFFE5E9F2),
+            color: isDark ? const Color(0xFF463854) : const Color(0xFFE7E0F2),
           ),
         ),
       ),

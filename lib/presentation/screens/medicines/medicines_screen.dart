@@ -16,7 +16,7 @@ class MedicinesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(AppStrings.myMedicines)),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: AppTheme.lime,
+        backgroundColor: AppTheme.lavender,
         foregroundColor: AppTheme.navy,
         onPressed: () => Navigator.of(context).pushNamed(AppRoutes.addMedicine),
         child: const Icon(Icons.add),

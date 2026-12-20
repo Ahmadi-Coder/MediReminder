@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_colors.dart';
+
 class AppLogo extends StatelessWidget {
   const AppLogo({
     this.size = 48,
@@ -69,5 +71,5 @@ class _AppLogoPainter extends CustomPainter {
 }
 
 class AppLogoAccent {
-  static const color = Color(0xFF4F46E5);
+  static const color = AppColors.indigo;
 }

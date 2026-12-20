@@ -15,7 +15,7 @@ Never commit the keystore or `android/key.properties`. Record the Flutter versio
 
 ## Install an APK on Android
 
-Download the APK that matches the phone. For most current Android phones, choose `MediReminder-1.1.0-arm64-v8a.apk`; use the universal APK if the device architecture is unknown. In Android Settings, allow the browser or file manager to install unknown apps, open the downloaded APK, and accept Android's installation prompts. Install a newer build over the existing app only when it is signed with the same release keystore.
+Download the APK that matches the phone. For most current Android phones, choose `MediReminder-1.1.1-arm64-v8a.apk`; use the universal APK if the device architecture is unknown. In Android Settings, allow the browser or file manager to install unknown apps, open the downloaded APK, and accept Android's installation prompts. Install a newer build over the existing app only when it is signed with the same release keystore.
 
 ## Signing and version updates
 

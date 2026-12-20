@@ -47,10 +47,10 @@ flutter run
 ## APK download
 
 The Android release APKs are available from the
-[MediReminder v1.1.0 GitHub release](https://github.com/Ahmadi-Coder/MediReminder/releases/tag/v1.1.0).
+[MediReminder v1.1.1 GitHub release](https://github.com/Ahmadi-Coder/MediReminder/releases/tag/v1.1.1).
 APK files are attached as release assets rather than committed to Git.
 
-The next Android release is version `1.1.0+2`. See [docs/RELEASE.md](docs/RELEASE.md)
+The current Android release is version `1.1.1+3`. See [docs/RELEASE.md](docs/RELEASE.md)
 for the signing and artifact process, and [docs/MANUAL_TESTS.md](docs/MANUAL_TESTS.md)
 for device acceptance checks.
 

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../../core/app_strings.dart';
 import '../../../domain/entities/dose_record.dart';
+import '../../theme/app_colors.dart';
 import '../../providers/dose_history_provider.dart';
 
 enum _HistoryFilter { all, taken, missed, skipped }
@@ -124,7 +125,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
     final (icon, color) = switch (record.status) {
       DoseStatus.taken => (Icons.check_circle, const Color(0xFF1F9D55)),
       DoseStatus.missed => (Icons.error_outline, const Color(0xFFD63939)),
-      DoseStatus.skipped => (Icons.skip_next, const Color(0xFF7048E8)),
+      DoseStatus.skipped => (Icons.skip_next, AppColors.indigo),
       DoseStatus.unknown => (
         Icons.help_outline,
         Theme.of(context).colorScheme.outline,

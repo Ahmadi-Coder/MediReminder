@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../theme/app_colors.dart';
 import '../../../core/utils/greeting.dart';
 import '../../../domain/entities/medicine.dart';
 import '../../../domain/entities/dose_record.dart';
@@ -112,7 +113,7 @@ class DashboardScreen extends StatelessWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: AppTheme.lime,
+                    color: AppTheme.lavender,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: nextDose == null
@@ -196,7 +197,7 @@ class DashboardScreen extends StatelessWidget {
                 margin: const EdgeInsets.only(bottom: 8),
                 child: ListTile(
                   leading: const CircleAvatar(
-                    backgroundColor: Color(0xFFE6EDFF),
+                    backgroundColor: AppColors.lavender,
                     child: Icon(Icons.alarm, color: AppTheme.blue),
                   ),
                   title: Text(

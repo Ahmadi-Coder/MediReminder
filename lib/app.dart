@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'l10n/generated/app_localizations.dart';
 
 import 'core/theme/app_theme.dart';
+import 'presentation/theme/app_colors.dart';
 import 'core/app_strings.dart';
 import 'presentation/providers/settings_provider.dart';
 import 'presentation/routes.dart';
@@ -22,7 +23,10 @@ class MediReminderApp extends StatelessWidget {
       title: AppStrings.appName,
       locale: context.watch<SettingsProvider>().locale,
       supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
@@ -58,14 +62,14 @@ class MediReminderApp extends StatelessWidget {
               final phoneWidth = math.min(390.0, constraints.maxWidth - 64);
               final phoneHeight = math.min(844.0, constraints.maxHeight - 48);
               return ColoredBox(
-                color: const Color(0xFFE7EAF0),
+                color: AppColors.lightBackground,
                 child: Center(
                   child: Container(
                     width: phoneWidth,
                     height: phoneHeight,
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF17191F),
+                      color: AppColors.darkSurface,
                       borderRadius: BorderRadius.circular(42),
                       boxShadow: [
                         BoxShadow(

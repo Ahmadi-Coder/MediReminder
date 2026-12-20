@@ -4,6 +4,7 @@ import '../../core/theme/app_theme.dart';
 import '../../domain/entities/medicine.dart';
 import '../../domain/services/stock_calculator.dart';
 import '../../core/app_strings.dart';
+import '../theme/app_colors.dart';
 
 class MedicineTile extends StatelessWidget {
   const MedicineTile({required this.medicine, this.onTap, super.key});
@@ -20,10 +21,10 @@ class MedicineTile extends StatelessWidget {
           width: 42,
           height: 42,
           decoration: BoxDecoration(
-            color: const Color(0xFFEFE8FF),
+            color: AppColors.lavender,
             borderRadius: BorderRadius.circular(12),
           ),
-          child: const Icon(Icons.medication, color: Color(0xFF7048E8)),
+          child: const Icon(Icons.medication, color: AppColors.indigo),
         ),
         title: Text(
           medicine.name,

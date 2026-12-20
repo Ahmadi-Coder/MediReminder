@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../core/utils/dose_time.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/app_strings.dart';
+import '../../theme/app_colors.dart';
 import '../../../domain/entities/medicine.dart';
 import '../../../domain/services/stock_calculator.dart';
 import '../../providers/medicine_provider.dart';
@@ -35,11 +36,11 @@ class MedicineDetailsScreen extends StatelessWidget {
                 children: [
                   const CircleAvatar(
                     radius: 32,
-                    backgroundColor: Color(0xFFEFE8FF),
+                    backgroundColor: AppColors.lavender,
                     child: Icon(
                       Icons.medication,
                       size: 34,
-                      color: Color(0xFF7048E8),
+                      color: AppColors.indigo,
                     ),
                   ),
                   const SizedBox(height: 12),
