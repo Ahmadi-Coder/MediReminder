@@ -14,7 +14,7 @@ class MedicinesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<MedicineProvider>();
     return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.myMedicines)),
+      appBar: AppBar(title: Text(AppStrings.myMedicines)),
       floatingActionButton: FloatingActionButton(
         backgroundColor: AppTheme.lime,
         foregroundColor: AppTheme.navy,

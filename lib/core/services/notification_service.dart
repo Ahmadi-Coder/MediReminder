@@ -6,15 +6,18 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:alarm/utils/alarm_set.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../app_strings.dart';
 import '../../core/utils/medicine_time.dart';
 import '../../domain/entities/alarm_sound_settings.dart';
 import '../../domain/entities/medicine.dart';
 import '../../domain/services/missed_dose_detector.dart';
 import '../../domain/scheduling/dose_schedule.dart';
+import '../../domain/services/time_zone_tracker.dart';
 
 class NotificationService {
   NotificationService._();
@@ -24,6 +27,7 @@ class NotificationService {
   static const _doseNotificationPayloadPrefix = 'medireminder-dose|';
   static const _maxPendingAlarms = 450;
   static const _maxHorizonDays = 30;
+  static const _timezoneStorageKey = 'medireminder_timezone_v1';
 
   final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
@@ -34,6 +38,7 @@ class NotificationService {
   StreamSubscription<AlarmSet>? _ringingSubscription;
   AlarmSoundSettings _alarmSoundSettings = const AlarmSoundSettings();
   Timer? _testAlarmTimer;
+  final TimeZoneChangeTracker _timezoneTracker = TimeZoneChangeTracker();
 
   void setAlarmSoundSettings(AlarmSoundSettings settings) {
     _alarmSoundSettings = AlarmSoundSettings(
@@ -72,10 +77,10 @@ class NotificationService {
                 volume: settings.volume,
                 volumeEnforced: true,
               ),
-        notificationSettings: const NotificationSettings(
-          title: 'MediReminder alarm test',
-          body: 'This is your configured alarm sound.',
-          stopButton: 'Stop',
+        notificationSettings: NotificationSettings(
+          title: AppStrings.alarmTestTitle,
+          body: AppStrings.alarmTestBody,
+          stopButton: AppStrings.alarmStop,
         ),
       ),
     );
@@ -96,6 +101,12 @@ class NotificationService {
   Future<void> initialize() async {
     if (kIsWeb) return;
     tz_data.initializeTimeZones();
+    final preferences = SharedPreferencesAsync();
+    final previousTimezone = await preferences.getString(_timezoneStorageKey);
+    final timezone = await FlutterTimezone.getLocalTimezone();
+    tz.setLocalLocation(tz.getLocation(timezone));
+    _timezoneTracker.update(timezone);
+    await preferences.setString(_timezoneStorageKey, timezone);
 
     const settings = InitializationSettings(
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
@@ -110,8 +121,18 @@ class NotificationService {
       return;
     }
 
+    if (previousTimezone != null && previousTimezone != timezone) {
+      debugPrint('Device timezone changed since the last app run.');
+    }
+  }
+
+  Future<bool> refreshTimeZone() async {
+    if (kIsWeb) return false;
     final timezone = await FlutterTimezone.getLocalTimezone();
-    tz.setLocalLocation(tz.getLocation(timezone));
+    final changed = _timezoneTracker.update(timezone);
+    if (changed) tz.setLocalLocation(tz.getLocation(timezone));
+    await SharedPreferencesAsync().setString(_timezoneStorageKey, timezone);
+    return changed;
   }
 
   Future<bool> hasRequiredPermissions() async {
@@ -297,12 +318,13 @@ class NotificationService {
                 showSystemUI: false,
               ),
         notificationSettings: NotificationSettings(
-          title: 'Time for ${dose.medicine.name}',
-          body:
-              '${dose.medicine.dosage}'
-              '${dose.medicine.notes.isEmpty ? '' : ' · ${dose.medicine.notes}'}',
-          stopButton: 'Taken',
-          androidSnoozeButton: 'Snooze 10 min',
+          title: AppStrings.alarmTimeForMedicine(dose.medicine.name),
+          body: AppStrings.alarmDoseBody(
+            dose.medicine.dosage,
+            dose.medicine.notes.isEmpty ? '' : ' - ${dose.medicine.notes}',
+          ),
+          stopButton: AppStrings.alarmStop,
+          androidSnoozeButton: AppStrings.alarmSnooze,
           androidStopAlarmOnDismiss: false,
         ),
       );

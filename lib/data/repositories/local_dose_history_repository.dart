@@ -25,6 +25,10 @@ class LocalDoseHistoryRepository implements DoseHistoryRepository {
   }
 
   @override
+  Stream<List<DoseRecord>> watchRecords() =>
+      LocalDataStore.changes.asyncMap((_) => getRecords());
+
+  @override
   Future<void> recordDose(DoseRecord record, {int? unitsPerDose}) async {
     await _store.transaction((data) {
       final records = _decode(data['doseHistory']);

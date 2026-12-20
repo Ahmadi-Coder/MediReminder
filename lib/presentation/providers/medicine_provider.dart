@@ -22,14 +22,18 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
   bool alarmPermissionsGranted = false;
   String? alarmSetupError;
   List<Medicine> medicines = [];
+  StreamSubscription<List<Medicine>>? _repositorySubscription;
+  Timer? _syncDebounce;
   final StockCalculator _stockCalculator = const StockCalculator();
   bool _reconcilingRefills = false;
+  bool isSyncing = false;
 
   void connect(AuthProvider auth) {
     final nextUserId = auth.isSignedIn ? auth.userId : null;
     if (_connected && _connectedUserId == nextUserId) return;
     _connected = true;
     _connectedUserId = nextUserId;
+    _repositorySubscription?.cancel();
     if (firebaseAvailable) {
       _repository = nextUserId == null
           ? null
@@ -40,6 +44,15 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
     } else {
       _repository = LocalMedicineRepository();
     }
+    _repositorySubscription = _repository?.watchMedicines().listen((items) {
+      medicines = items;
+      notifyListeners();
+      _syncDebounce?.cancel();
+      _syncDebounce = Timer(const Duration(milliseconds: 300), () {
+        unawaited(NotificationService.instance.scheduleMedicines(medicines));
+        unawaited(_reconcileRefillAlerts());
+      });
+    });
     if (auth.isSignedIn) {
       unawaited(_loadAndSchedule());
     } else {
@@ -115,8 +128,13 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed && medicines.isNotEmpty) {
-      unawaited(refreshAlarms());
+      unawaited(_resumeAndRefresh());
     }
+  }
+
+  Future<void> _resumeAndRefresh() async {
+    await NotificationService.instance.refreshTimeZone();
+    await refreshAlarms();
   }
 
   Future<void> refreshAlarms() async {
@@ -167,7 +185,14 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
     if (repository == null) {
       throw StateError(AppStrings.signInToManageMedicines);
     }
-    await repository.addMedicine(medicine);
+    isSyncing = true;
+    notifyListeners();
+    try {
+      await repository.addMedicine(medicine);
+    } finally {
+      isSyncing = false;
+      notifyListeners();
+    }
     await refreshData();
     String? warning;
     try {
@@ -187,7 +212,14 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
     if (repository == null) {
       throw StateError(AppStrings.signInToManageMedicines);
     }
-    await repository.updateMedicine(medicine);
+    isSyncing = true;
+    notifyListeners();
+    try {
+      await repository.updateMedicine(medicine);
+    } finally {
+      isSyncing = false;
+      notifyListeners();
+    }
     await refreshData();
     String? warning;
     try {
@@ -206,7 +238,14 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
     if (repository == null) {
       throw StateError(AppStrings.signInToManageMedicines);
     }
-    await repository.deleteMedicine(id);
+    isSyncing = true;
+    notifyListeners();
+    try {
+      await repository.deleteMedicine(id);
+    } finally {
+      isSyncing = false;
+      notifyListeners();
+    }
     await NotificationService.instance.cancelRefillReminder(id);
     await refreshData();
     notifyListeners();
@@ -230,15 +269,24 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
         .where((item) => item.id == medicineId)
         .firstOrNull;
     if (medicine == null) return;
-    await repository.updateMedicine(
-      medicine.copyWith(stock: medicine.stock + units, refillNotified: false),
-    );
+    isSyncing = true;
+    notifyListeners();
+    try {
+      await repository.updateMedicine(
+        medicine.copyWith(stock: medicine.stock + units, refillNotified: false),
+      );
+    } finally {
+      isSyncing = false;
+      notifyListeners();
+    }
     await NotificationService.instance.cancelRefillReminder(medicineId);
     await refreshData();
   }
 
   @override
   void dispose() {
+    _repositorySubscription?.cancel();
+    _syncDebounce?.cancel();
     if (_observingLifecycle) WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

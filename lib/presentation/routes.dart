@@ -10,6 +10,7 @@ import 'screens/medicines/add_medicine_screen.dart';
 import 'screens/medicines/medicine_details_screen.dart';
 import 'screens/medicines/medicines_screen.dart';
 import 'screens/profile/profile_screen.dart';
+import 'screens/stats/stats_screen.dart';
 import 'screens/startup/firebase_setup_screen.dart';
 import 'screens/startup/onboarding_screen.dart';
 import 'screens/startup/splash_screen.dart';
@@ -29,6 +30,7 @@ class AppRoutes {
   static const medicineDetails = '/medicines/details';
   static const history = '/history';
   static const profile = '/profile';
+  static const statistics = '/statistics';
 
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -110,6 +112,11 @@ class AppRoutes {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => const ProfileScreen(),
+        );
+      case statistics:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const StatsScreen(),
         );
       default:
         return null;

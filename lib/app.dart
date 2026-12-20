@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'l10n/generated/app_localizations.dart';
 
 import 'core/theme/app_theme.dart';
 import 'core/app_strings.dart';
@@ -18,12 +19,17 @@ class MediReminderApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: AppStrings.appName,
+      locale: context.watch<SettingsProvider>().locale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
       home: const StartupFlow(),
       onGenerateRoute: AppRoutes.onGenerateRoute,
-      builder: (context, child) => LayoutBuilder(
+      builder: (context, child) {
+        AppStrings.bind(AppLocalizations.of(context)!);
+        return LayoutBuilder(
         builder: (context, constraints) {
           if (constraints.maxWidth <= 600 || child == null) {
             return child ?? const SizedBox.shrink();
@@ -56,7 +62,8 @@ class MediReminderApp extends StatelessWidget {
             ),
           );
         },
-      ),
+        );
+      },
     );
   }
 }

@@ -90,7 +90,7 @@ class SplashScreenState extends State<SplashScreen>
               opacity: _nameOpacity,
               child: SlideTransition(
                 position: _nameOffset,
-                child: const Text(
+                child: Text(
                   AppStrings.appName,
                   style: TextStyle(
                     color: Colors.white,

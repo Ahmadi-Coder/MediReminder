@@ -32,6 +32,19 @@ class FirestoreMedicineRepository implements MedicineRepository {
   }
 
   @override
+  Stream<List<Medicine>> watchMedicines() => _collection.snapshots().map((snapshot) {
+    final medicines = <Medicine>[];
+    for (final document in snapshot.docs) {
+      try {
+        medicines.add(Medicine.fromMap({...document.data(), 'id': document.id}));
+      } on FormatException catch (error) {
+        debugPrint('Skipping invalid medicine record ${document.id}: $error');
+      }
+    }
+    return medicines;
+  });
+
+  @override
   Future<void> addMedicine(Medicine medicine) async {
     await _collection.doc(medicine.id).set(medicine.toMap());
   }

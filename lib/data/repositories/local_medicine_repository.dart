@@ -29,11 +29,18 @@ class LocalMedicineRepository implements MedicineRepository {
   }
 
   @override
-  Future<List<Medicine>> getMedicines() => _store.transaction((data) {
-    final medicines = _decode(data['medicines']);
-    data['medicines'] = medicines.map((medicine) => medicine.toMap()).toList();
-    return List.unmodifiable(medicines);
-  });
+  Future<List<Medicine>> getMedicines() => _store.transaction(
+    (data) {
+      final medicines = _decode(data['medicines']);
+      data['medicines'] = medicines.map((medicine) => medicine.toMap()).toList();
+      return List.unmodifiable(medicines);
+    },
+    notify: false,
+  );
+
+  @override
+  Stream<List<Medicine>> watchMedicines() =>
+      LocalDataStore.changes.asyncMap((_) => getMedicines());
 
   @override
   Future<void> addMedicine(Medicine medicine) async {

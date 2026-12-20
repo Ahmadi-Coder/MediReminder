@@ -48,6 +48,15 @@ class FirestoreDoseHistoryRepository implements DoseHistoryRepository {
   }
 
   @override
+  Stream<List<DoseRecord>> watchRecords() => _collection.snapshots().map((snapshot) {
+    final records = snapshot.docs
+        .map((document) => DoseRecord.fromMap({...document.data(), 'id': document.id}))
+        .toList()
+      ..sort((a, b) => b.scheduledAt.compareTo(a.scheduledAt));
+    return records;
+  });
+
+  @override
   Future<void> recordDose(DoseRecord record, {int? unitsPerDose}) async {
     final recordRef = _collection.doc(record.id);
     final medicineRef = _medicines.doc(record.medicineId);

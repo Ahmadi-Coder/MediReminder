@@ -25,8 +25,10 @@ class DoseHistoryProvider extends ChangeNotifier with WidgetsBindingObserver {
   bool _connected = false;
   bool _observingLifecycle = false;
   StreamSubscription<DoseAlarmCompletion>? _completionSubscription;
+  StreamSubscription<List<DoseRecord>>? _repositorySubscription;
   List<DoseRecord> records = [];
   String? alarmSetupError;
+  bool isSyncing = false;
 
   void connect(AuthProvider auth, MedicineProvider medicines) {
     _medicineProvider = medicines;
@@ -34,6 +36,7 @@ class DoseHistoryProvider extends ChangeNotifier with WidgetsBindingObserver {
     if (_connected && _connectedUserId == nextUserId) return;
     _connected = true;
     _connectedUserId = nextUserId;
+    _repositorySubscription?.cancel();
     if (firebaseAvailable) {
       _repository = nextUserId == null
           ? null
@@ -44,6 +47,10 @@ class DoseHistoryProvider extends ChangeNotifier with WidgetsBindingObserver {
     } else {
       _repository = LocalDoseHistoryRepository();
     }
+    _repositorySubscription = _repository?.watchRecords().listen((items) {
+      records = items;
+      notifyListeners();
+    });
     if (!_observingLifecycle) {
       WidgetsBinding.instance.addObserver(this);
       _observingLifecycle = true;
@@ -112,6 +119,8 @@ class DoseHistoryProvider extends ChangeNotifier with WidgetsBindingObserver {
       skipReason: skipReason,
       clearSkipReason: record.status != DoseStatus.skipped,
     );
+    isSyncing = true;
+    notifyListeners();
     try {
       await repository.recordDose(updated);
       records = await repository.getRecords();
@@ -119,6 +128,8 @@ class DoseHistoryProvider extends ChangeNotifier with WidgetsBindingObserver {
       alarmSetupError = null;
     } catch (error) {
       alarmSetupError = AppStrings.saveDoseFailed(error);
+    } finally {
+      isSyncing = false;
     }
     notifyListeners();
   }
@@ -132,6 +143,7 @@ class DoseHistoryProvider extends ChangeNotifier with WidgetsBindingObserver {
   void dispose() {
     if (_observingLifecycle) WidgetsBinding.instance.removeObserver(this);
     _completionSubscription?.cancel();
+    _repositorySubscription?.cancel();
     super.dispose();
   }
 }

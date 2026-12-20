@@ -17,7 +17,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _pageController = PageController();
   int _pageIndex = 0;
 
-  static const _pages = [
+  static final _pages = [
     (
       Icons.notifications_active_rounded,
       AppStrings.onboardingReminderTitle,
@@ -69,7 +69,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                   const AppLogo(size: 38),
                   TextButton(
                     onPressed: widget.onNext,
-                    child: const Text(AppStrings.skip),
+                    child: Text(AppStrings.skip),
                   ),
                 ],
               ),

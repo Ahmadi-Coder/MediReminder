@@ -3,6 +3,7 @@ import '../../../core/app_strings.dart';
 import '../history/history_screen.dart';
 import '../medicines/medicines_screen.dart';
 import '../profile/profile_screen.dart';
+import '../stats/stats_screen.dart';
 import 'dashboard_screen.dart';
 
 class MainShell extends StatefulWidget {
@@ -22,13 +23,14 @@ class _MainShellState extends State<MainShell> {
       const MedicinesScreen(),
       const HistoryScreen(),
       const ProfileScreen(),
+      const StatsScreen(),
     ];
     return Scaffold(
       body: IndexedStack(index: index, children: pages),
       bottomNavigationBar: NavigationBar(
         selectedIndex: index,
         onDestinationSelected: (value) => setState(() => index = value),
-        destinations: const [
+        destinations: [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
             selectedIcon: Icon(Icons.home),
@@ -44,6 +46,11 @@ class _MainShellState extends State<MainShell> {
             icon: Icon(Icons.person_outline),
             selectedIcon: Icon(Icons.person),
             label: AppStrings.profile,
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.insights_outlined),
+            selectedIcon: Icon(Icons.insights),
+            label: AppStrings.statistics,
           ),
         ],
       ),

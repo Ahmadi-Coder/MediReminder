@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/services/notification_service.dart';
@@ -9,11 +9,14 @@ class SettingsProvider extends ChangeNotifier {
   static const _darkModeStorageKey = 'medireminder_dark_mode_v1';
   static const _alarmSoundSettingsStorageKey =
       'medireminder_alarm_sound_settings_v1';
+  static const _localeStorageKey = 'medireminder_locale_v1';
 
   final SharedPreferencesAsync _preferences = SharedPreferencesAsync();
   MedicineProvider? _medicineProvider;
   bool isDarkMode = false;
   AlarmSoundSettings alarmSoundSettings = const AlarmSoundSettings();
+  String? _localeCode;
+  Locale? get locale => _localeCode == null ? null : Locale(_localeCode!);
 
   void connect(MedicineProvider medicineProvider) {
     _medicineProvider = medicineProvider;
@@ -24,8 +27,28 @@ class SettingsProvider extends ChangeNotifier {
     alarmSoundSettings = AlarmSoundSettings.fromJson(
       await _preferences.getString(_alarmSoundSettingsStorageKey),
     );
+    _localeCode = await _preferences.getString(_localeStorageKey);
     NotificationService.instance.setAlarmSoundSettings(alarmSoundSettings);
     notifyListeners();
+  }
+
+  Future<void> setLocale(String? languageCode) async {
+    final previous = _localeCode;
+    _localeCode = languageCode;
+    notifyListeners();
+    try {
+      if (languageCode == null) {
+        await _preferences.remove(_localeStorageKey);
+      } else {
+        await _preferences.setString(_localeStorageKey, languageCode);
+      }
+      await WidgetsBinding.instance.endOfFrame;
+      await _medicineProvider?.refreshAlarms();
+    } catch (_) {
+      _localeCode = previous;
+      notifyListeners();
+      rethrow;
+    }
   }
 
   Future<void> setDarkMode(bool enabled) async {

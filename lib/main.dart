@@ -1,7 +1,9 @@
 import 'dart:convert';
 
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb, kReleaseMode;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -58,6 +60,36 @@ Future<void> main() async {
       firebaseSetupError = 'Firebase for Chrome is not ready: $error';
     } else {
       firebaseAvailable = false;
+    }
+  }
+
+  const enableAppCheck = bool.fromEnvironment(
+    'ENABLE_FIREBASE_APP_CHECK',
+    defaultValue: false,
+  );
+  if (firebaseAvailable && enableAppCheck) {
+    if (kIsWeb) {
+      const siteKey = String.fromEnvironment('FIREBASE_APP_CHECK_SITE_KEY');
+      if (kReleaseMode && siteKey.isEmpty) {
+        throw StateError('FIREBASE_APP_CHECK_SITE_KEY is required for release web.');
+      }
+      await FirebaseAppCheck.instance.activate(
+        providerWeb: kReleaseMode
+            ? ReCaptchaV3Provider(siteKey)
+            : WebDebugProvider(),
+      );
+    } else if (defaultTargetPlatform == TargetPlatform.iOS) {
+      await FirebaseAppCheck.instance.activate(
+        providerApple: kReleaseMode
+            ? const AppleAppAttestProvider()
+            : const AppleDebugProvider(),
+      );
+    } else {
+      await FirebaseAppCheck.instance.activate(
+        providerAndroid: kReleaseMode
+            ? const AndroidPlayIntegrityProvider()
+            : const AndroidDebugProvider(),
+      );
     }
   }
 

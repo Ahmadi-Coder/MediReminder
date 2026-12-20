@@ -15,6 +15,7 @@ import '../../providers/dose_history_provider.dart';
 import '../../routes.dart';
 import '../../widgets/profile_avatar.dart';
 import '../../widgets/home_stat_card.dart';
+import '../../widgets/sync_status_indicator.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -36,7 +37,7 @@ class DashboardScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(AppStrings.appName),
+        title: Text(AppStrings.appName),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16),
@@ -45,6 +46,10 @@ class DashboardScreen extends StatelessWidget {
               photoUrl: auth.photoUrl,
               radius: 20,
             ),
+          ),
+          SyncStatusIndicator(
+            syncing: provider.isSyncing ||
+                context.watch<DoseHistoryProvider>().isSyncing,
           ),
         ],
       ),
@@ -92,7 +97,7 @@ class DashboardScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   AppStrings.nextDose,
                   style: TextStyle(color: Colors.white70),
                 ),
@@ -105,7 +110,7 @@ class DashboardScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: nextDose == null
-                      ? const Text(
+                      ? Text(
                           AppStrings.noUpcomingDose,
                           style: TextStyle(
                             color: AppTheme.navy,
@@ -163,7 +168,7 @@ class DashboardScreen extends StatelessWidget {
                       style: const TextStyle(fontWeight: FontWeight.w500),
                     ),
                     const SizedBox(height: 4),
-                    const Text(
+                    Text(
                       AppStrings.addMedicineReminderHint,
                       textAlign: TextAlign.center,
                     ),
@@ -173,7 +178,7 @@ class DashboardScreen extends StatelessWidget {
                           Navigator.of(context)
                               .pushNamed(AppRoutes.addMedicine),
                       icon: const Icon(Icons.add),
-                      label: const Text(AppStrings.addMedicine),
+                      label: Text(AppStrings.addMedicine),
                     ),
                   ],
                 ),
@@ -206,11 +211,11 @@ class DashboardScreen extends StatelessWidget {
                       );
                     },
                     itemBuilder: (context) => [
-                      const PopupMenuItem(
+                      PopupMenuItem(
                         value: DoseStatus.taken,
                         child: Text(AppStrings.markTaken),
                       ),
-                      const PopupMenuItem(
+                      PopupMenuItem(
                         value: DoseStatus.skipped,
                         child: Text(AppStrings.markSkipped),
                       ),

@@ -174,12 +174,12 @@ class OrDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      const Expanded(child: Divider()),
+      Expanded(child: Divider()),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
         child: Text(AppStrings.orContinueWith),
       ),
-      const Expanded(child: Divider()),
+      Expanded(child: Divider()),
     ],
   );
 }

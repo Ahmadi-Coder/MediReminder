@@ -39,7 +39,7 @@ class MedicineTile extends StatelessWidget {
               style: const TextStyle(color: AppTheme.muted, fontSize: 12),
             ),
             if (const StockCalculator().isLowStock(medicine))
-              const Text(
+              Text(
                 AppStrings.lowStock,
                 style: TextStyle(color: Colors.deepOrange, fontSize: 11),
               ),

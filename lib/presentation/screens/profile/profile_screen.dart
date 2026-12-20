@@ -18,7 +18,7 @@ class ProfileScreen extends StatelessWidget {
     final medicine = context.watch<MedicineProvider>();
     final settings = context.watch<SettingsProvider>();
     return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.profile)),
+      appBar: AppBar(title: Text(AppStrings.profile)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -44,9 +44,30 @@ class ProfileScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           Card(
+            child: ListTile(
+              leading: const Icon(Icons.language),
+              title: Text(AppStrings.language),
+              subtitle: DropdownButton<String?>(
+                value: settings.locale?.languageCode,
+                isExpanded: true,
+                underline: const SizedBox.shrink(),
+                items: [
+                  DropdownMenuItem(value: null, child: Text(AppStrings.systemDefault)),
+                  DropdownMenuItem(value: 'en', child: Text(AppStrings.languageEnglish)),
+                  DropdownMenuItem(value: 'ur', child: Text(AppStrings.languageUrdu)),
+                  DropdownMenuItem(value: 'ar', child: Text(AppStrings.languageArabic)),
+                  DropdownMenuItem(value: 'hi', child: Text(AppStrings.languageHindi)),
+                  DropdownMenuItem(value: 'es', child: Text(AppStrings.languageSpanish)),
+                  DropdownMenuItem(value: 'fr', child: Text(AppStrings.languageFrench)),
+                ],
+                onChanged: settings.setLocale,
+              ),
+            ),
+          ),
+          Card(
             child: SwitchListTile(
               secondary: const Icon(Icons.dark_mode_outlined),
-              title: const Text(AppStrings.darkMode),
+              title: Text(AppStrings.darkMode),
               subtitle: Text(
                 settings.isDarkMode
                     ? AppStrings.darkAppearance
@@ -73,7 +94,7 @@ class ProfileScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const ListTile(
+                    ListTile(
                       leading: Icon(Icons.music_note_outlined),
                       title: Text(AppStrings.alarmSound),
                     ),
@@ -81,10 +102,10 @@ class ProfileScreen extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: DropdownButtonFormField<String>(
                         initialValue: settings.alarmSoundSettings.toneId,
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           labelText: AppStrings.tone,
                         ),
-                        items: const [
+                        items: [
                           DropdownMenuItem(
                             value: 'beep',
                             child: Text(AppStrings.loudBeep),
@@ -112,7 +133,7 @@ class ProfileScreen extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Row(
                         children: [
-                          const Text(AppStrings.volume),
+                          Text(AppStrings.volume),
                           Expanded(
                             child: Slider(
                               value: settings.alarmSoundSettings.volume,
@@ -141,15 +162,15 @@ class ProfileScreen extends StatelessWidget {
                       ),
                     ),
                     SwitchListTile(
-                      title: const Text(AppStrings.fadeIn),
-                      subtitle: const Text(AppStrings.fadeInDescription),
+                      title: Text(AppStrings.fadeIn),
+                      subtitle: Text(AppStrings.fadeInDescription),
                       value: settings.alarmSoundSettings.fadeIn,
                       onChanged: (enabled) => settings.setAlarmSoundSettings(
                         settings.alarmSoundSettings.copyWith(fadeIn: enabled),
                       ),
                     ),
                     SwitchListTile(
-                      title: const Text(AppStrings.vibration),
+                      title: Text(AppStrings.vibration),
                       value: settings.alarmSoundSettings.vibration,
                       onChanged: (enabled) => settings.setAlarmSoundSettings(
                         settings.alarmSoundSettings.copyWith(
@@ -165,7 +186,7 @@ class ProfileScreen extends StatelessWidget {
                             await NotificationService.instance.testAlarm();
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
+                                SnackBar(
                                   content: Text(
                                     AppStrings.alarmTestScheduled,
                                   ),
@@ -185,7 +206,7 @@ class ProfileScreen extends StatelessWidget {
                           }
                         },
                         icon: const Icon(Icons.play_arrow),
-                        label: const Text(AppStrings.testAlarm),
+                        label: Text(AppStrings.testAlarm),
                       ),
                     ),
                   ],
@@ -196,8 +217,8 @@ class ProfileScreen extends StatelessWidget {
             Card(
               child: ListTile(
                 leading: const Icon(Icons.alarm),
-                title: const Text(AppStrings.alarmPermissionNeeded),
-                subtitle: const Text(AppStrings.alarmPermissionDescription),
+                title: Text(AppStrings.alarmPermissionNeeded),
+                subtitle: Text(AppStrings.alarmPermissionDescription),
                 trailing: TextButton(
                   onPressed: () async {
                     try {
@@ -222,7 +243,7 @@ class ProfileScreen extends StatelessWidget {
                       }
                     }
                   },
-                  child: const Text(AppStrings.enable),
+                  child: Text(AppStrings.enable),
                 ),
               ),
             ),
@@ -230,7 +251,7 @@ class ProfileScreen extends StatelessWidget {
             Card(
               child: ListTile(
                 leading: const Icon(Icons.error_outline, color: Colors.red),
-                title: const Text(AppStrings.alarmSetupIssue),
+                title: Text(AppStrings.alarmSetupIssue),
                 subtitle: Text(medicine.alarmSetupError!),
               ),
             ),
@@ -242,7 +263,7 @@ class ProfileScreen extends StatelessWidget {
             ),
             onPressed: () => auth.signOut(),
             icon: const Icon(Icons.logout),
-            label: const Text(AppStrings.signOut),
+            label: Text(AppStrings.signOut),
           ),
         ],
       ),

@@ -1,8 +1,49 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{userId}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validMedicine(data, medicineId) {
+      return data.keys().hasAll([
+          'id', 'name', 'dosage', 'type', 'frequency', 'stock', 'times'
+        ])
+        && data.id == medicineId
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 120
+        && data.dosage is string && data.dosage.size() > 0 && data.dosage.size() <= 80
+        && data.type is string && data.type.size() <= 40
+        && data.frequency is string && data.frequency.size() <= 200
+        && data.stock is int && data.stock >= 0 && data.stock <= 1000000
+        && data.times is list && data.times.size() > 0 && data.times.size() <= 20
+        && data.notes is string && data.notes.size() <= 1000
+        && data.unitsPerDose is int && data.unitsPerDose >= 1 && data.unitsPerDose <= 100000
+        && data.refillThresholdDays is int && data.refillThresholdDays >= 0 && data.refillThresholdDays <= 365
+        && data.scheduleType in ['daily', 'everyNDays', 'weekdays', 'course'];
+    }
+
+    function validDose(data, recordId) {
+      return data.keys().hasAll([
+          'id', 'medicineId', 'medicineName', 'dosage', 'scheduledAt', 'status'
+        ])
+        && data.id == recordId
+        && data.medicineId is string && data.medicineId.size() > 0 && data.medicineId.size() <= 128
+        && data.medicineName is string && data.medicineName.size() > 0 && data.medicineName.size() <= 120
+        && data.dosage is string && data.dosage.size() > 0 && data.dosage.size() <= 80
+        && data.scheduledAt is string
+        && data.status in ['Taken', 'Missed', 'Skipped', 'Unknown']
+        && (!('skipReason' in data) || data.skipReason == null || (data.skipReason is string && data.skipReason.size() <= 300));
+    }
+
+    match /users/{userId}/medicines/{medicineId} {
+      allow read, delete: if owns(userId);
+      allow create, update: if owns(userId) && validMedicine(request.resource.data, medicineId);
+    }
+
+    match /users/{userId}/dose_history/{recordId} {
+      allow read: if owns(userId);
+      allow create, update: if owns(userId) && validDose(request.resource.data, recordId);
+      allow delete: if owns(userId);
     }
   }
 }

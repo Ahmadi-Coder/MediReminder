@@ -49,6 +49,13 @@ app.*.map.json
 /ios/Flutter/ephemeral/
 /ios/Pods/
 /MediReminder-debug.apk
+/android/key.properties
+/android/build/
+*.jks
+*.keystore
+service-account-*.json
+*serviceAccount*.json
+firebase-adminsdk-*.json
 
 # Widget Preview related
 .widget_preview/

@@ -24,7 +24,7 @@ class MedicineDetailsScreen extends StatelessWidget {
             .firstOrNull ??
         medicine;
     return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.medicineDetails)),
+      appBar: AppBar(title: Text(AppStrings.medicineDetails)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -51,7 +51,7 @@ class MedicineDetailsScreen extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${currentMedicine.dosage} · ${currentMedicine.type}',
+                    '${currentMedicine.dosage} · ${AppStrings.medicineType(currentMedicine.type)}',
                     style: const TextStyle(color: AppTheme.muted),
                   ),
                 ],
@@ -81,7 +81,7 @@ class MedicineDetailsScreen extends StatelessWidget {
             value: AppStrings.stockCount(currentMedicine.stock),
           ),
           if (const StockCalculator().isLowStock(currentMedicine))
-            const ListTile(
+            ListTile(
               leading: Icon(Icons.warning_amber_rounded, color: Colors.orange),
               title: Text(AppStrings.lowStock),
             ),
@@ -96,7 +96,7 @@ class MedicineDetailsScreen extends StatelessWidget {
             onPressed: () => Navigator.of(context)
                 .pushNamed(AppRoutes.editMedicine, arguments: currentMedicine),
             icon: const Icon(Icons.edit),
-            label: const Text(AppStrings.editMedicine),
+            label: Text(AppStrings.editMedicine),
           ),
           const SizedBox(height: 10),
           OutlinedButton.icon(
@@ -105,24 +105,24 @@ class MedicineDetailsScreen extends StatelessWidget {
               final picked = await showDialog<int>(
                 context: context,
                 builder: (dialogContext) => AlertDialog(
-                  title: const Text(AppStrings.refillStock),
+                  title: Text(AppStrings.refillStock),
                   content: TextField(
                     controller: amount,
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       labelText: AppStrings.refillAmount,
                     ),
                   ),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.of(dialogContext).pop(),
-                      child: const Text(AppStrings.cancel),
+                      child: Text(AppStrings.cancel),
                     ),
                     FilledButton(
                       onPressed: () =>
                           Navigator.of(dialogContext)
                               .pop(int.tryParse(amount.text)),
-                      child: const Text(AppStrings.refill),
+                      child: Text(AppStrings.refill),
                     ),
                   ],
                 ),
@@ -136,7 +136,7 @@ class MedicineDetailsScreen extends StatelessWidget {
               }
             },
             icon: const Icon(Icons.add_box_outlined),
-            label: const Text(AppStrings.refillStock),
+            label: Text(AppStrings.refillStock),
           ),
           const SizedBox(height: 10),
           OutlinedButton.icon(
@@ -148,18 +148,18 @@ class MedicineDetailsScreen extends StatelessWidget {
               final confirmed = await showDialog<bool>(
                 context: context,
                 builder: (dialogContext) => AlertDialog(
-                  title: const Text(AppStrings.deleteMedicineQuestion),
+                  title: Text(AppStrings.deleteMedicineQuestion),
                   content: Text(
                     AppStrings.deleteMedicineConfirmation(currentMedicine.name),
                   ),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(dialogContext, false),
-                      child: const Text(AppStrings.cancel),
+                      child: Text(AppStrings.cancel),
                     ),
                     TextButton(
                       onPressed: () => Navigator.pop(dialogContext, true),
-                      child: const Text(AppStrings.delete),
+                      child: Text(AppStrings.delete),
                     ),
                   ],
                 ),
@@ -172,7 +172,7 @@ class MedicineDetailsScreen extends StatelessWidget {
               }
             },
             icon: const Icon(Icons.delete_outline),
-            label: const Text(AppStrings.deleteMedicine),
+            label: Text(AppStrings.deleteMedicine),
           ),
         ],
       ),

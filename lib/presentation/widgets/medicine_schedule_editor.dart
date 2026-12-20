@@ -39,7 +39,7 @@ class MedicineScheduleEditor extends StatelessWidget {
     children: [
       DropdownButtonFormField<ScheduleType>(
         initialValue: scheduleType,
-        decoration: const InputDecoration(labelText: AppStrings.schedule),
+        decoration: InputDecoration(labelText: AppStrings.schedule),
         items:
             [
                   (ScheduleType.daily, AppStrings.daily),
@@ -61,11 +61,11 @@ class MedicineScheduleEditor extends StatelessWidget {
         TextField(
           controller: interval,
           keyboardType: TextInputType.number,
-          decoration: const InputDecoration(labelText: AppStrings.intervalDays),
+          decoration: InputDecoration(labelText: AppStrings.intervalDays),
         ),
       if (scheduleType == ScheduleType.weekdays) ...[
         const SizedBox(height: 4),
-        const Text(AppStrings.selectWeekdays),
+        Text(AppStrings.selectWeekdays),
         Wrap(
           spacing: 4,
           children:
@@ -91,7 +91,7 @@ class MedicineScheduleEditor extends StatelessWidget {
         TextField(
           controller: courseLength,
           keyboardType: TextInputType.number,
-          decoration: const InputDecoration(labelText: AppStrings.courseLength),
+          decoration: InputDecoration(labelText: AppStrings.courseLength),
         ),
       const SizedBox(height: 8),
       OutlinedButton.icon(
@@ -130,12 +130,12 @@ class MedicineScheduleEditor extends StatelessWidget {
       TextField(
         controller: unitsPerDose,
         keyboardType: TextInputType.number,
-        decoration: const InputDecoration(labelText: AppStrings.unitsPerDose),
+        decoration: InputDecoration(labelText: AppStrings.unitsPerDose),
       ),
       TextField(
         controller: refillDays,
         keyboardType: TextInputType.number,
-        decoration: const InputDecoration(
+        decoration: InputDecoration(
           labelText: AppStrings.refillThresholdDays,
         ),
       ),

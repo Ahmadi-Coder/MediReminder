@@ -33,7 +33,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
         )
         .toList();
     return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.history)),
+      appBar: AppBar(title: Text(AppStrings.history)),
       body: Column(
         children: [
           SingleChildScrollView(
@@ -168,7 +168,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
       reason = await showDialog<String>(
         context: context,
         builder: (context) => SimpleDialog(
-          title: const Text(AppStrings.skipReason),
+          title: Text(AppStrings.skipReason),
           children: [
             for (final value in [
               AppStrings.reasonSideEffects,
@@ -181,7 +181,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
               ),
             SimpleDialogOption(
               onPressed: () => Navigator.pop(context, ''),
-              child: const Text(AppStrings.noReason),
+              child: Text(AppStrings.noReason),
             ),
           ],
         ),

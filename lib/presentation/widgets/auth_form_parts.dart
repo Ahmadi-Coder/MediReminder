@@ -148,7 +148,7 @@ extension _AuthFormContent on _AuthShellState {
                 resetSent = false;
                 serviceError = null;
               }),
-              child: const Text(AppStrings.forgotPassword),
+              child: Text(AppStrings.forgotPassword),
             ),
           ),
       ],
@@ -201,7 +201,7 @@ extension _AuthFormContent on _AuthShellState {
       ],
       if (!provider.firebaseAvailable && !forgotPassword) ...[
         const SizedBox(height: AppSpacing.sm),
-        const Text(
+        Text(
           AppStrings.demoModeMessage,
           textAlign: TextAlign.center,
           style: TextStyle(color: AppColors.muted, fontSize: 12),
@@ -219,7 +219,7 @@ extension _AuthFormContent on _AuthShellState {
         color: AppColors.royalBlue,
       ),
       const SizedBox(height: AppSpacing.md),
-      const Text(AppStrings.forgotPasswordSuccess, textAlign: TextAlign.center),
+      Text(AppStrings.forgotPasswordSuccess, textAlign: TextAlign.center),
       const SizedBox(height: AppSpacing.md),
       PrimaryButton(
         label: AppStrings.backToLogin,
