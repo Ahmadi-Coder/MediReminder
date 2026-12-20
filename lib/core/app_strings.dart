@@ -154,6 +154,8 @@ class AppStrings {
   static String get sunday => _l10n?.sunday ?? "Sunday";
   static String get syncing => _l10n?.syncing ?? "Syncing changes";
   static String get synced => _l10n?.synced ?? "Changes synced";
+  static String get offline => _l10n?.offline ?? "Offline";
+  static String get localOnly => _l10n?.localOnly ?? "Local only";
   static String get notesOptional => _l10n?.notesOptional ?? "Notes (optional)";
   static String get addTime => _l10n?.addTime ?? "Add time";
   static String get saveMedicine => _l10n?.saveMedicine ?? "Save medicine";

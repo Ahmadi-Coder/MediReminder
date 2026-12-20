@@ -626,7 +626,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String medicinesRemaining(int count) {
-    return '$count left';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# left',
+      one: '# left',
+      zero: '0 left',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -641,17 +648,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String courseDaysSummary(int days) {
-    return '$days-day course';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '#-day course',
+      one: '#-day course',
+      zero: '0-day course',
+    );
+    return '$_temp0';
   }
 
   @override
   String unitsAdded(int units) {
-    return '$units units added';
+    String _temp0 = intl.Intl.pluralLogic(
+      units,
+      locale: localeName,
+      other: '# units added',
+      one: '# unit added',
+      zero: '0 units added',
+    );
+    return '$_temp0';
   }
 
   @override
   String streakDays(int days) {
-    return '$days days';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '# days',
+      one: '# day',
+      zero: '0 days',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -736,19 +764,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageEnglish => 'English';
 
   @override
-  String get languageUrdu => '????';
+  String get languageUrdu => 'اردو';
 
   @override
-  String get languageArabic => '???????';
+  String get languageArabic => 'العربية';
 
   @override
-  String get languageHindi => '??????';
+  String get languageHindi => 'हिन्दी';
 
   @override
-  String get languageSpanish => 'Espa?ol';
+  String get languageSpanish => 'Español';
 
   @override
-  String get languageFrench => 'Fran?ais';
+  String get languageFrench => 'Français';
 
   @override
   String get language => 'Language';
@@ -774,4 +802,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alarmSnooze => 'Snooze 10 min';
+
+  @override
+  String get offline => 'Offline';
+
+  @override
+  String get localOnly => 'Local only';
 }

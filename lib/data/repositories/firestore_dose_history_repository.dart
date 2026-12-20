@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../domain/entities/dose_record.dart';
 import '../../domain/entities/medicine.dart';
 import '../../domain/repositories/dose_history_repository.dart';
+import '../../domain/repositories/repository_snapshot.dart';
 import '../../domain/services/stock_calculator.dart';
 
 class FirestoreDoseHistoryRepository implements DoseHistoryRepository {
@@ -48,13 +49,23 @@ class FirestoreDoseHistoryRepository implements DoseHistoryRepository {
   }
 
   @override
-  Stream<List<DoseRecord>> watchRecords() => _collection.snapshots().map((snapshot) {
-    final records = snapshot.docs
-        .map((document) => DoseRecord.fromMap({...document.data(), 'id': document.id}))
-        .toList()
-      ..sort((a, b) => b.scheduledAt.compareTo(a.scheduledAt));
-    return records;
-  });
+  Stream<RepositorySnapshot<List<DoseRecord>>> watchRecords() =>
+      _collection.snapshots(includeMetadataChanges: true).map((snapshot) {
+        final records =
+            snapshot.docs
+                .map(
+                  (document) => DoseRecord.fromMap({
+                    ...document.data(),
+                    'id': document.id,
+                  }),
+                )
+                .toList()
+              ..sort((a, b) => b.scheduledAt.compareTo(a.scheduledAt));
+        return RepositorySnapshot(
+          data: records,
+          isFromCache: snapshot.metadata.isFromCache,
+        );
+      });
 
   @override
   Future<void> recordDose(DoseRecord record, {int? unitsPerDose}) async {

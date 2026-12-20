@@ -1,9 +1,12 @@
 import 'dart:async';
 
+import 'package:cupertino_ui/cupertino_ui.dart' as cupertino;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:intl/intl.dart' as intl;
+import 'package:material_ui/material_ui.dart' as mui;
 
 import 'app_localizations_ar.dart';
 import 'app_localizations_en.dart';
@@ -91,8 +94,8 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+        mui.GlobalMaterialLocalizations.delegate,
+        cupertino.GlobalCupertinoLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
       ];
 
@@ -1297,7 +1300,7 @@ abstract class AppLocalizations {
   /// No description provided for @medicinesRemaining.
   ///
   /// In en, this message translates to:
-  /// **'{count} left'**
+  /// **'{count, plural, =0{0 left} one{# left} other{# left}}'**
   String medicinesRemaining(int count);
 
   /// No description provided for @stockCount.
@@ -1315,19 +1318,19 @@ abstract class AppLocalizations {
   /// No description provided for @courseDaysSummary.
   ///
   /// In en, this message translates to:
-  /// **'{days}-day course'**
+  /// **'{days, plural, =0{0-day course} one{#-day course} other{#-day course}}'**
   String courseDaysSummary(int days);
 
   /// No description provided for @unitsAdded.
   ///
   /// In en, this message translates to:
-  /// **'{units} units added'**
+  /// **'{units, plural, =0{0 units added} one{# unit added} other{# units added}}'**
   String unitsAdded(int units);
 
   /// No description provided for @streakDays.
   ///
   /// In en, this message translates to:
-  /// **'{days} days'**
+  /// **'{days, plural, =0{0 days} one{# day} other{# days}}'**
   String streakDays(int days);
 
   /// No description provided for @volumePercent.
@@ -1435,31 +1438,31 @@ abstract class AppLocalizations {
   /// No description provided for @languageUrdu.
   ///
   /// In en, this message translates to:
-  /// **'????'**
+  /// **'اردو'**
   String get languageUrdu;
 
   /// No description provided for @languageArabic.
   ///
   /// In en, this message translates to:
-  /// **'???????'**
+  /// **'العربية'**
   String get languageArabic;
 
   /// No description provided for @languageHindi.
   ///
   /// In en, this message translates to:
-  /// **'??????'**
+  /// **'हिन्दी'**
   String get languageHindi;
 
   /// No description provided for @languageSpanish.
   ///
   /// In en, this message translates to:
-  /// **'Espa?ol'**
+  /// **'Español'**
   String get languageSpanish;
 
   /// No description provided for @languageFrench.
   ///
   /// In en, this message translates to:
-  /// **'Fran?ais'**
+  /// **'Français'**
   String get languageFrench;
 
   /// No description provided for @language.
@@ -1503,6 +1506,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Snooze 10 min'**
   String get alarmSnooze;
+
+  /// No description provided for @offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get offline;
+
+  /// No description provided for @localOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Local only'**
+  String get localOnly;
 }
 
 class _AppLocalizationsDelegate

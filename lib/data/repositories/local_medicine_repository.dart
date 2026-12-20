@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../domain/entities/medicine.dart';
 import '../../domain/repositories/medicine_repository.dart';
+import '../../domain/repositories/repository_snapshot.dart';
 import 'local_data_store.dart';
 
 class LocalMedicineRepository implements MedicineRepository {
@@ -29,18 +30,16 @@ class LocalMedicineRepository implements MedicineRepository {
   }
 
   @override
-  Future<List<Medicine>> getMedicines() => _store.transaction(
-    (data) {
-      final medicines = _decode(data['medicines']);
-      data['medicines'] = medicines.map((medicine) => medicine.toMap()).toList();
-      return List.unmodifiable(medicines);
-    },
-    notify: false,
-  );
+  Future<List<Medicine>> getMedicines() => _store.transaction((data) {
+    final medicines = _decode(data['medicines']);
+    data['medicines'] = medicines.map((medicine) => medicine.toMap()).toList();
+    return List.unmodifiable(medicines);
+  }, notify: false);
 
   @override
-  Stream<List<Medicine>> watchMedicines() =>
-      LocalDataStore.changes.asyncMap((_) => getMedicines());
+  Stream<RepositorySnapshot<List<Medicine>>> watchMedicines() => LocalDataStore
+      .changes
+      .asyncMap((_) async => RepositorySnapshot(data: await getMedicines()));
 
   @override
   Future<void> addMedicine(Medicine medicine) async {

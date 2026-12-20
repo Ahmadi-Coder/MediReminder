@@ -9,6 +9,7 @@ import '../../data/repositories/firestore_medicine_repository.dart';
 import '../../data/repositories/local_medicine_repository.dart';
 import '../../domain/entities/medicine.dart';
 import '../../domain/repositories/medicine_repository.dart';
+import '../../domain/repositories/repository_snapshot.dart';
 import '../../domain/services/stock_calculator.dart';
 import 'auth_provider.dart';
 
@@ -22,17 +23,20 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
   bool alarmPermissionsGranted = false;
   String? alarmSetupError;
   List<Medicine> medicines = [];
-  StreamSubscription<List<Medicine>>? _repositorySubscription;
+  StreamSubscription<RepositorySnapshot<List<Medicine>>>?
+  _repositorySubscription;
   Timer? _syncDebounce;
   final StockCalculator _stockCalculator = const StockCalculator();
   bool _reconcilingRefills = false;
   bool isSyncing = false;
+  bool isOffline = false;
 
   void connect(AuthProvider auth) {
     final nextUserId = auth.isSignedIn ? auth.userId : null;
     if (_connected && _connectedUserId == nextUserId) return;
     _connected = true;
     _connectedUserId = nextUserId;
+    isOffline = false;
     _repositorySubscription?.cancel();
     if (firebaseAvailable) {
       _repository = nextUserId == null
@@ -44,8 +48,9 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
     } else {
       _repository = LocalMedicineRepository();
     }
-    _repositorySubscription = _repository?.watchMedicines().listen((items) {
-      medicines = items;
+    _repositorySubscription = _repository?.watchMedicines().listen((snapshot) {
+      medicines = snapshot.data;
+      isOffline = firebaseAvailable && snapshot.isFromCache;
       notifyListeners();
       _syncDebounce?.cancel();
       _syncDebounce = Timer(const Duration(milliseconds: 300), () {

@@ -1,204 +1,240 @@
 {
   "@@locale": "ur",
-  "appName": "MediReminder",
-  "profile": "Profile",
-  "addMedicine": "Add medicine",
-  "editMedicine": "Edit medicine",
-  "medicineName": "Medicine name",
-  "darkMode": "Dark mode",
-  "alarmSound": "Alarm sound",
-  "testAlarm": "Test alarm",
-  "welcomeBack": "Welcome Back",
-  "welcomeSubtitle": "Pick up right where you left off",
-  "createSomethingNew": "Create Something New",
-  "resetPassword": "Reset Password",
-  "fullName": "Full name",
-  "email": "Email",
-  "password": "Password",
-  "confirmPassword": "Confirm password",
-  "forgotPassword": "??? ??? ???? ????",
-  "logIn": "Log in",
-  "createAccount": "Create account",
-  "sendResetLink": "Send reset link",
-  "orContinueWith": "or continue with",
-  "newHereSignUp": "New here? Sign up",
-  "alreadyHaveAccountLogIn": "Already have an account? Log in",
-  "continueWithGoogle": "Continue with Google",
-  "forgotPasswordSuccess": "Check your email for the reset link.",
-  "resend": "Resend",
-  "backToLogin": "Back to log in",
-  "passwordShow": "Show password",
-  "passwordHide": "Hide password",
-  "google": "Google",
-  "resetLinkSent": "Password reset link sent.",
-  "invalidEmail": "Enter a valid email address.",
-  "nameRequired": "Enter your name.",
-  "passwordTooShort": "Password must be at least 6 characters.",
-  "passwordsDoNotMatch": "Passwords do not match.",
-  "signInSubtitle": "Sign in to manage your medicines and reminders.",
-  "resetEmailPrompt": "Enter your email to receive a password reset link.",
-  "demoModeMessage": "Demo mode: Firebase configuration is not added yet.",
-  "skip": "Skip",
-  "next": "Next",
-  "getStarted": "Get started",
-  "onboardingReminderTitle": "Smart medicine reminders",
-  "onboardingReminderBody": "Set your medicine schedule once and get notified on time, every day.",
-  "onboardingTrackingTitle": "Keep track of every dose",
-  "onboardingTrackingBody": "See what you have taken and stay consistent with your treatment.",
-  "onboardingSafeTitle": "Your health, organized",
-  "onboardingSafeBody": "Manage your medicines and reminders in one simple place.",
-  "noAccount": "Don't have an account? Create account",
-  "requestFailed": "Could not complete the request.",
-  "googleFailed": "Google sign-in failed.",
-  "setupTitle": "MediReminder setup",
-  "firebaseSetupTitle": "Connect Firebase to use the real Chrome app",
-  "firebaseSetupInstructions": "Add a Firebase Web app and place its web configuration in assets/firebase/firebase_web_config.json. Then restart Chrome.",
-  "home": "Home",
-  "medicines": "Medicines",
-  "history": "History",
-  "myMedicines": "My medicines",
-  "searchMedicine": "Search medicine...",
-  "dailyReminders": "Daily reminders",
-  "nextDose": "Next dose",
-  "noUpcomingDose": "No upcoming dose",
-  "yourSchedule": "Your schedule",
-  "upcomingReminders": "Upcoming reminders",
-  "noMedicinesAdded": "No medicines added yet",
-  "noUpcomingReminders": "No upcoming reminders",
-  "addMedicineReminderHint": "Add a medicine and set its reminder time to see it here.",
-  "today": "Today",
-  "tomorrow": "Tomorrow",
-  "yesterday": "Yesterday",
-  "goodMorning": "Good morning",
-  "goodAfternoon": "Good afternoon",
-  "goodEvening": "Good evening",
-  "goodNight": "Good night",
-  "dashboardSubtitle": "Here is your medicine plan for today.",
-  "noDoseHistory": "No dose history yet",
-  "doseHistoryHint": "When you take a dose, tap Taken on its alarm and it will be saved here.",
-  "type": "Type",
-  "dosage": "Dosage",
-  "stock": "Stock",
-  "notes": "Notes",
-  "frequency": "Frequency",
-  "schedule": "Schedule",
-  "daily": "Every day",
-  "everyNDays": "Every N days",
-  "selectedWeekdays": "Selected weekdays",
-  "fixedCourse": "Fixed course",
-  "intervalDays": "Interval in days",
-  "selectWeekdays": "Select weekdays",
-  "startDate": "Start date",
-  "endDate": "End date",
-  "courseLength": "Course length in days",
-  "unitsPerDose": "Units per dose",
-  "refillThresholdDays": "Low stock threshold (days)",
-  "mondayShort": "Mon",
-  "tuesdayShort": "Tue",
-  "wednesdayShort": "Wed",
-  "thursdayShort": "Thu",
-  "fridayShort": "Fri",
-  "saturdayShort": "Sat",
-  "sundayShort": "Sun",
-  "scheduleInvalidDateRange": "End date must be on or after the start date.",
-  "scheduleSelectWeekdayError": "Select at least one weekday.",
-  "scheduleIntervalError": "Interval must be at least 2 days.",
-  "refillStock": "Refill / add stock",
-  "refillAmount": "Amount to add",
-  "refill": "Add stock",
-  "lowStock": "Low stock",
-  "markTaken": "Mark taken",
-  "markSkipped": "Skip dose",
-  "markMissed": "Mark missed",
-  "skipReason": "Reason (optional)",
-  "reasonSideEffects": "Side effects",
-  "reasonRanOut": "Ran out",
-  "reasonDoctorAdvised": "Doctor advised",
-  "statusAll": "All",
-  "statusMissed": "Missed",
-  "statusSkipped": "Skipped",
-  "statusTaken": "Taken",
-  "markTakenConfirmation": "Mark this dose as taken?",
-  "doseActions": "Dose actions",
-  "noReason": "No reason",
-  "noMatchingDoseHistory": "No doses match this filter.",
-  "statistics": "Statistics",
-  "lastSevenDays": "7 days",
-  "lastThirtyDays": "30 days",
-  "adherence": "Adherence",
-  "currentStreak": "Current streak",
-  "bestStreak": "Best streak",
-  "dailyAdherence": "Daily adherence",
-  "adherenceFormula": "Adherence = taken \u00f7 (taken + missed). Skipped doses are excluded.",
-  "perMedicine": "Per medicine",
-  "perWeekday": "Per weekday",
-  "statsEmpty": "Add a medicine and record doses to see statistics.",
-  "monday": "Monday",
-  "tuesday": "Tuesday",
-  "wednesday": "Wednesday",
-  "thursday": "Thursday",
-  "friday": "Friday",
-  "saturday": "Saturday",
-  "sunday": "Sunday",
-  "syncing": "Syncing changes",
-  "synced": "Changes synced",
-  "notesOptional": "Notes (optional)",
-  "addTime": "Add time",
-  "saveMedicine": "Save medicine",
-  "updateMedicine": "Update medicine",
-  "enterMedicineNameError": "Enter a medicine name.",
-  "medicineDetails": "Medicine details",
-  "reminderTimes": "Reminder times",
-  "stockRemaining": "remaining",
-  "none": "None",
-  "deleteMedicineQuestion": "??? ??? ?????",
-  "cancel": "Cancel",
-  "delete": "Delete",
-  "deleteMedicine": "Delete medicine",
-  "medicineDeleteConfirmationTail": "and all its reminders will be removed.",
-  "darkAppearance": "Dark appearance",
-  "lightAppearance": "Light appearance",
-  "tone": "Tone",
-  "loudBeep": "Loud beep",
-  "classicAlarm": "Classic alarm",
-  "gentleChime": "Gentle chime",
-  "volume": "Volume",
-  "fadeIn": "Fade-in",
-  "fadeInDescription": "Increase volume over 3 seconds",
-  "vibration": "Vibration",
-  "alarmTestScheduled": "Alarm test scheduled for 1 second.",
-  "alarmPermissionNeeded": "Alarm permission needed",
-  "alarmPermissionDescription": "Allow notifications and exact alarms for dose reminders.",
-  "alarmSetupIssue": "Alarm setup issue",
-  "enable": "Enable",
-  "medicineAlarmsEnabled": "Medicine alarms are enabled.",
-  "alarmPermissionsNotGranted": "Alarm permissions were not granted.",
-  "signOut": "Sign out",
-  "replayIntro": "Replay intro",
-  "taken": "Taken",
-  "tablet": "Tablet",
-  "capsule": "Capsule",
-  "syrup": "Syrup",
-  "injection": "Injection",
-  "onceDaily": "Once daily",
-  "twiceDaily": "Twice daily",
-  "threeTimesDaily": "Three times daily",
-  "morning": "Morning",
-  "night": "Night",
-  "asPrescribed": "As prescribed",
-  "alarmPermissionDenied": "Allow notifications and exact alarms to schedule medicine alarms.",
-  "signInToManageMedicines": "Sign in to manage medicines.",
-  "signInAgainForHistory": "Sign in again to save this dose to history.",
-  "invalidMedicineRecord": "Medicine record is missing required fields.",
-  "authInvalidCredentials": "Email or password is incorrect.",
-  "authEmailInUse": "An account already exists for this email.",
-  "authWeakPassword": "Choose a stronger password (at least 6 characters).",
-  "networkError": "Network error. Check your internet connection.",
-  "googleSignInCancelled": "Google sign-in was cancelled.",
-  "signInUnavailable": "This sign-in option is not currently available.",
-  "firebaseNotConfigured": "This feature is available after Firebase is configured.",
-  "authenticationFailed": "Authentication failed. Please try again.",
-  "medicinesRemaining": "{count} left",
+  "appName": "\u0645\u06cc\u0688\u06cc \u0631\u06cc\u0645\u0627\u0626\u0646\u0688\u0631",
+  "profile": "\u067e\u0631\u0648\u0641\u0627\u0626\u0644",
+  "addMedicine": "\u062f\u0648\u0627 \u0634\u0627\u0645\u0644 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "editMedicine": "\u062f\u0648\u0627 \u0645\u06cc\u06ba \u062a\u0631\u0645\u06cc\u0645 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "medicineName": "\u062f\u0648\u0627 \u06a9\u0627 \u0646\u0627\u0645",
+  "darkMode": "\u0688\u0627\u0631\u06a9 \u0645\u0648\u0688",
+  "alarmSound": "\u0627\u0644\u0627\u0631\u0645 \u06a9\u06cc \u0622\u0648\u0627\u0632",
+  "testAlarm": "\u0679\u06cc\u0633\u0679 \u0627\u0644\u0627\u0631\u0645",
+  "welcomeBack": "\u062f\u0648\u0628\u0627\u0631\u06c1 \u062e\u0648\u0634 \u0622\u0645\u062f\u06cc\u062f",
+  "welcomeSubtitle": "\u0648\u06c1\u06cc\u06ba \u0627\u0679\u06be\u0627\u0626\u06cc\u06ba \u062c\u06c1\u0627\u06ba \u0633\u06d2 \u0622\u067e \u0646\u06d2 \u0686\u06be\u0648\u0691\u0627 \u062a\u06be\u0627\u06d4",
+  "createSomethingNew": "\u06a9\u0686\u06be \u0646\u06cc\u0627 \u0628\u0646\u0627\u0626\u06cc\u06ba",
+  "resetPassword": "\u067e\u0627\u0633 \u0648\u0631\u0688 \u0631\u06cc \u0633\u06cc\u0679 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "fullName": "\u067e\u0648\u0631\u0627 \u0646\u0627\u0645",
+  "email": "\u0627\u06cc \u0645\u06cc\u0644",
+  "password": "\u067e\u0627\u0633 \u0648\u0631\u0688",
+  "confirmPassword": "\u067e\u0627\u0633 \u0648\u0631\u0688 \u06a9\u06cc \u062a\u0635\u062f\u06cc\u0642 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "forgotPassword": "\u067e\u0627\u0633 \u0648\u0631\u0688 \u0628\u06be\u0648\u0644 \u06af\u0626\u06d2\u061f",
+  "logIn": "\u0644\u0627\u06af \u0627\u0646 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "createAccount": "\u0627\u06a9\u0627\u0624\u0646\u0679 \u0628\u0646\u0627\u0626\u06cc\u06ba",
+  "sendResetLink": "\u0631\u06cc \u0633\u06cc\u0679 \u0644\u0646\u06a9 \u0628\u06be\u06cc\u062c\u06cc\u06ba\u06d4",
+  "orContinueWith": "\u06cc\u0627 \u062c\u0627\u0631\u06cc \u0631\u06a9\u06be\u06cc\u06ba",
+  "newHereSignUp": "\u06cc\u06c1\u0627\u06ba \u0646\u06cc\u0627\u061f \u0633\u0627\u0626\u0646 \u0627\u067e \u06a9\u0631\u06cc\u06ba\u06d4",
+  "alreadyHaveAccountLogIn": "\u067e\u06c1\u0644\u06d2 \u0633\u06d2 \u06c1\u06cc \u0627\u06a9\u0627\u0624\u0646\u0679 \u06c1\u06d2\u061f \u0644\u0627\u06af \u0627\u0646 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "continueWithGoogle": "\u06af\u0648\u06af\u0644 \u06a9\u06d2 \u0633\u0627\u062a\u06be \u062c\u0627\u0631\u06cc \u0631\u06a9\u06be\u06cc\u06ba",
+  "forgotPasswordSuccess": "\u0631\u06cc \u0633\u06cc\u0679 \u0644\u0646\u06a9 \u06a9\u06d2 \u0644\u06cc\u06d2 \u0627\u067e\u0646\u0627 \u0627\u06cc \u0645\u06cc\u0644 \u0686\u06cc\u06a9 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "resend": "\u062f\u0648\u0628\u0627\u0631\u06c1 \u0628\u06be\u06cc\u062c\u06cc\u06ba\u06d4",
+  "backToLogin": "\u0648\u0627\u067e\u0633 \u0644\u0627\u06af \u0627\u0646 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "passwordShow": "\u067e\u0627\u0633 \u0648\u0631\u0688 \u062f\u06a9\u06be\u0627\u0626\u06cc\u06ba\u06d4",
+  "passwordHide": "\u067e\u0627\u0633 \u0648\u0631\u0688 \u0686\u06be\u067e\u0627\u0626\u06cc\u06ba\u06d4",
+  "google": "\u06af\u0648\u06af\u0644",
+  "resetLinkSent": "\u067e\u0627\u0633 \u0648\u0631\u0688 \u062f\u0648\u0628\u0627\u0631\u06c1 \u062a\u0631\u062a\u06cc\u0628 \u062f\u06cc\u0646\u06d2 \u06a9\u0627 \u0644\u0646\u06a9 \u0628\u06be\u06cc\u062c \u062f\u06cc\u0627 \u06af\u06cc\u0627\u06d4",
+  "invalidEmail": "\u0627\u06cc\u06a9 \u062f\u0631\u0633\u062a \u0627\u06cc \u0645\u06cc\u0644 \u0627\u06cc\u0688\u0631\u06cc\u0633 \u062f\u0631\u062c \u06a9\u0631\u06cc\u06ba\u06d4",
+  "nameRequired": "\u0627\u067e\u0646\u0627 \u0646\u0627\u0645 \u062f\u0631\u062c \u06a9\u0631\u06cc\u06ba\u06d4",
+  "passwordTooShort": "\u067e\u0627\u0633 \u0648\u0631\u0688 \u06a9\u0645 \u0627\u0632 \u06a9\u0645 6 \u062d\u0631\u0648\u0641 \u06a9\u0627 \u06c1\u0648\u0646\u0627 \u0686\u0627\u06c1\u06cc\u06d2\u06d4",
+  "passwordsDoNotMatch": "\u067e\u0627\u0633 \u0648\u0631\u0688\u0632 \u0645\u0645\u0627\u062b\u0644 \u0646\u06c1\u06cc\u06ba \u06c1\u06cc\u06ba\u06d4",
+  "signInSubtitle": "\u0627\u067e\u0646\u06cc \u0627\u062f\u0648\u06cc\u0627\u062a \u0627\u0648\u0631 \u06cc\u0627\u062f \u062f\u06c1\u0627\u0646\u06cc\u0648\u06ba \u06a9\u0627 \u0646\u0638\u0645 \u06a9\u0631\u0646\u06d2 \u06a9\u06d2 \u0644\u06cc\u06d2 \u0633\u0627\u0626\u0646 \u0627\u0646 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "resetEmailPrompt": "\u067e\u0627\u0633 \u0648\u0631\u0688 \u062f\u0648\u0628\u0627\u0631\u06c1 \u062a\u0631\u062a\u06cc\u0628 \u062f\u06cc\u0646\u06d2 \u06a9\u0627 \u0644\u0646\u06a9 \u062d\u0627\u0635\u0644 \u06a9\u0631\u0646\u06d2 \u06a9\u06d2 \u0644\u06cc\u06d2 \u0627\u067e\u0646\u0627 \u0627\u06cc \u0645\u06cc\u0644 \u062f\u0631\u062c \u06a9\u0631\u06cc\u06ba\u06d4",
+  "demoModeMessage": "\u0688\u06cc\u0645\u0648 \u0645\u0648\u0688: \u0641\u0627\u0626\u0631 \u0628\u06cc\u0633 \u06a9\u0646\u0641\u06cc\u06af\u0631\u06cc\u0634\u0646 \u0627\u0628\u06be\u06cc \u0634\u0627\u0645\u0644 \u0646\u06c1\u06cc\u06ba \u06a9\u06cc \u06af\u0626\u06cc \u06c1\u06d2\u06d4",
+  "skip": "\u0686\u06be\u0648\u0691\u06cc\u06ba\u06d4",
+  "next": "\u0627\u06af\u0644\u0627",
+  "getStarted": "\u0634\u0631\u0648\u0639 \u06a9\u0631\u06cc\u06ba",
+  "onboardingReminderTitle": "\u0633\u0645\u0627\u0631\u0679 \u0627\u062f\u0648\u06cc\u0627\u062a \u06a9\u06cc \u06cc\u0627\u062f \u062f\u06c1\u0627\u0646\u06cc\u0627\u06ba",
+  "onboardingReminderBody": "\u0627\u067e\u0646\u06cc \u062f\u0648\u0627\u0626\u06cc \u06a9\u0627 \u0634\u06cc\u0688\u0648\u0644 \u0627\u06cc\u06a9 \u0628\u0627\u0631 \u0645\u0631\u062a\u0628 \u06a9\u0631\u06cc\u06ba \u0627\u0648\u0631 \u06c1\u0631 \u0631\u0648\u0632 \u0648\u0642\u062a \u067e\u0631 \u0645\u0637\u0644\u0639 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "onboardingTrackingTitle": "\u06c1\u0631 \u062e\u0648\u0631\u0627\u06a9 \u067e\u0631 \u0646\u0638\u0631 \u0631\u06a9\u06be\u06cc\u06ba",
+  "onboardingTrackingBody": "\u062f\u06cc\u06a9\u06be\u06cc\u06ba \u06a9\u06c1 \u0622\u067e \u0646\u06d2 \u06a9\u06cc\u0627 \u0644\u06cc\u0627 \u06c1\u06d2 \u0627\u0648\u0631 \u0627\u067e\u0646\u06d2 \u0639\u0644\u0627\u062c \u06a9\u06d2 \u0645\u0637\u0627\u0628\u0642 \u0631\u06c1\u06cc\u06ba\u06d4",
+  "onboardingSafeTitle": "\u0622\u067e \u06a9\u06cc \u0635\u062d\u062a\u060c \u0645\u0646\u0638\u0645",
+  "onboardingSafeBody": "\u0627\u067e\u0646\u06cc \u062f\u0648\u0627\u0626\u06cc\u0648\u06ba \u0627\u0648\u0631 \u06cc\u0627\u062f \u062f\u06c1\u0627\u0646\u06cc\u0648\u06ba \u06a9\u0627 \u0627\u06cc\u06a9 \u0622\u0633\u0627\u0646 \u062c\u06af\u06c1 \u067e\u0631 \u0646\u0638\u0645 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "noAccount": "\u0627\u06a9\u0627\u0624\u0646\u0679 \u0646\u06c1\u06cc\u06ba \u06c1\u06d2\u061f \u0627\u06a9\u0627\u0624\u0646\u0679 \u0628\u0646\u0627\u0626\u06cc\u06ba",
+  "requestFailed": "\u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0645\u06a9\u0645\u0644 \u0646\u06c1\u06cc\u06ba \u06c1\u0648 \u0633\u06a9\u06cc\u06d4",
+  "googleFailed": "Google \u0633\u0627\u0626\u0646 \u0627\u0646 \u0646\u0627\u06a9\u0627\u0645 \u06c1\u0648 \u06af\u06cc\u0627\u06d4",
+  "setupTitle": "\u0645\u06cc\u0688\u06cc \u0631\u06cc\u0645\u0627\u0626\u0646\u0688\u0631 \u0633\u06cc\u0679 \u0627\u067e",
+  "firebaseSetupTitle": "\u0627\u0635\u0644\u06cc Chrome \u0627\u06cc\u067e \u0627\u0633\u062a\u0639\u0645\u0627\u0644 \u06a9\u0631\u0646\u06d2 \u06a9\u06d2 \u0644\u06cc\u06d2 Firebase \u06a9\u0648 \u0645\u0631\u0628\u0648\u0637 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "firebaseSetupInstructions": "\u0627\u06cc\u06a9 Firebase \u0648\u06cc\u0628 \u0627\u06cc\u067e \u0634\u0627\u0645\u0644 \u06a9\u0631\u06cc\u06ba \u0627\u0648\u0631 \u0627\u0633 \u06a9\u06cc \u0648\u06cc\u0628 \u06a9\u0646\u0641\u06cc\u06af\u0631\u06cc\u0634\u0646 \u06a9\u0648 assets/firebase/firebase_web_config.json \u0645\u06cc\u06ba \u0631\u06a9\u06be\u06cc\u06ba\u06d4 \u067e\u06be\u0631 \u06a9\u0631\u0648\u0645 \u06a9\u0648 \u062f\u0648\u0628\u0627\u0631\u06c1 \u0634\u0631\u0648\u0639 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "home": "\u06af\u06be\u0631",
+  "medicines": "\u0627\u062f\u0648\u06cc\u0627\u062a",
+  "history": "\u062a\u0627\u0631\u06cc\u062e",
+  "myMedicines": "\u0645\u06cc\u0631\u06cc \u062f\u0648\u0627\u0626\u06cc\u06ba",
+  "searchMedicine": "\u062f\u0648\u0627 \u062a\u0644\u0627\u0634 \u06a9\u0631\u06cc\u06ba...",
+  "dailyReminders": "\u0631\u0648\u0632\u0627\u0646\u06c1 \u06cc\u0627\u062f\u062f\u06c1\u0627\u0646\u06cc",
+  "nextDose": "\u0627\u06af\u0644\u06cc \u062e\u0648\u0631\u0627\u06a9",
+  "noUpcomingDose": "\u06a9\u0648\u0626\u06cc \u0622\u0646\u06d2 \u0648\u0627\u0644\u06cc \u062e\u0648\u0631\u0627\u06a9 \u0646\u06c1\u06cc\u06ba\u06d4",
+  "yourSchedule": "\u0622\u067e \u06a9\u0627 \u0634\u06cc\u0688\u0648\u0644",
+  "upcomingReminders": "\u0622\u0646\u06d2 \u0648\u0627\u0644\u06cc \u06cc\u0627\u062f \u062f\u06c1\u0627\u0646\u06cc\u0627\u06ba",
+  "noMedicinesAdded": "\u0627\u0628\u06be\u06cc \u062a\u06a9 \u06a9\u0648\u0626\u06cc \u062f\u0648\u0627\u0626\u06cc\u06ba \u0634\u0627\u0645\u0644 \u0646\u06c1\u06cc\u06ba \u06a9\u06cc \u06af\u0626\u06cc\u06ba\u06d4",
+  "noUpcomingReminders": "\u06a9\u0648\u0626\u06cc \u0622\u0646\u06d2 \u0648\u0627\u0644\u06cc \u06cc\u0627\u062f \u062f\u06c1\u0627\u0646\u06cc \u0646\u06c1\u06cc\u06ba",
+  "addMedicineReminderHint": "\u0627\u06cc\u06a9 \u062f\u0648\u0627 \u0634\u0627\u0645\u0644 \u06a9\u0631\u06cc\u06ba \u0627\u0648\u0631 \u0627\u0633\u06d2 \u06cc\u06c1\u0627\u06ba \u062f\u06cc\u06a9\u06be\u0646\u06d2 \u06a9\u06d2 \u0644\u06cc\u06d2 \u0627\u0633 \u06a9\u06cc \u06cc\u0627\u062f \u062f\u06c1\u0627\u0646\u06cc \u06a9\u0627 \u0648\u0642\u062a \u0645\u0642\u0631\u0631 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "today": "\u0622\u062c",
+  "tomorrow": "\u06a9\u0644",
+  "yesterday": "\u06a9\u0644",
+  "goodMorning": "\u0635\u0628\u062d \u0628\u062e\u06cc\u0631",
+  "goodAfternoon": "\u0635\u0628\u062d \u0628\u062e\u06cc\u0631",
+  "goodEvening": "\u0634\u0628 \u0628\u062e\u06cc\u0631",
+  "goodNight": "\u0634\u0628 \u0628\u062e\u06cc\u0631",
+  "dashboardSubtitle": "\u0622\u062c \u06a9\u06d2 \u0644\u06cc\u06d2 \u0622\u067e \u06a9\u0627 \u062f\u0648\u0627\u0626\u06cc \u06a9\u0627 \u0645\u0646\u0635\u0648\u0628\u06c1 \u06cc\u06c1 \u06c1\u06d2\u06d4",
+  "noDoseHistory": "\u0627\u0628\u06be\u06cc \u062a\u06a9 \u062e\u0648\u0631\u0627\u06a9 \u06a9\u06cc \u06a9\u0648\u0626\u06cc \u062a\u0627\u0631\u06cc\u062e \u0646\u06c1\u06cc\u06ba \u06c1\u06d2\u06d4",
+  "doseHistoryHint": "\u062c\u0628 \u0622\u067e \u06a9\u0648\u0626\u06cc \u062e\u0648\u0631\u0627\u06a9 \u0644\u06cc\u062a\u06d2 \u06c1\u06cc\u06ba \u062a\u0648 \u0627\u0633 \u06a9\u06d2 \u0627\u0644\u0627\u0631\u0645 \u067e\u0631 \u0644\u06cc\u0627 \u06af\u06cc\u0627 \u06a9\u0648 \u062a\u06be\u067e\u062a\u06be\u067e\u0627\u0626\u06cc\u06ba \u0627\u0648\u0631 \u0627\u0633\u06d2 \u06cc\u06c1\u0627\u06ba \u0645\u062d\u0641\u0648\u0638 \u06a9\u06cc\u0627 \u062c\u0627\u0626\u06d2 \u06af\u0627\u06d4",
+  "type": "\u0642\u0633\u0645",
+  "dosage": "\u062e\u0648\u0631\u0627\u06a9",
+  "stock": "\u0627\u0633\u0679\u0627\u06a9",
+  "notes": "\u0646\u0648\u0679\u0633",
+  "frequency": "\u062a\u0639\u062f\u062f",
+  "schedule": "\u0634\u06cc\u0688\u0648\u0644",
+  "daily": "\u06c1\u0631 \u0631\u0648\u0632",
+  "everyNDays": "\u06c1\u0631 N \u062f\u0646",
+  "selectedWeekdays": "\u0645\u0646\u062a\u062e\u0628 \u06c1\u0641\u062a\u06d2 \u06a9\u06d2 \u062f\u0646",
+  "fixedCourse": "\u0641\u06a9\u0633\u0688 \u06a9\u0648\u0631\u0633",
+  "intervalDays": "\u062f\u0646\u0648\u06ba \u0645\u06cc\u06ba \u0648\u0642\u0641\u06c1",
+  "selectWeekdays": "\u06c1\u0641\u062a\u06d2 \u06a9\u06d2 \u062f\u0646 \u0645\u0646\u062a\u062e\u0628 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "startDate": "\u062a\u0627\u0631\u06cc\u062e \u0634\u0631\u0648\u0639",
+  "endDate": "\u0627\u062e\u062a\u062a\u0627\u0645\u06cc \u062a\u0627\u0631\u06cc\u062e",
+  "courseLength": "\u062f\u0646\u0648\u06ba \u0645\u06cc\u06ba \u06a9\u0648\u0631\u0633 \u06a9\u06cc \u0644\u0645\u0628\u0627\u0626\u06cc",
+  "unitsPerDose": "\u0641\u06cc \u062e\u0648\u0631\u0627\u06a9 \u06cc\u0648\u0646\u0679\u0633",
+  "refillThresholdDays": "\u06a9\u0645 \u0627\u0633\u0679\u0627\u06a9 \u06a9\u06cc \u062d\u062f (\u062f\u0646)",
+  "mondayShort": "\u067e\u06cc\u0631",
+  "tuesdayShort": "\u0645\u0646\u06af\u0644",
+  "wednesdayShort": "\u0628\u062f\u06be",
+  "thursdayShort": "\u062c\u0645\u0639\u0631\u0627\u062a",
+  "fridayShort": "\u062c\u0645\u0639\u06c1",
+  "saturdayShort": "\u0633\u0627\u062a",
+  "sundayShort": "\u0633\u0648\u0631\u062c",
+  "scheduleInvalidDateRange": "\u0627\u062e\u062a\u062a\u0627\u0645\u06cc \u062a\u0627\u0631\u06cc\u062e \u0634\u0631\u0648\u0639 \u06c1\u0648\u0646\u06d2 \u06a9\u06cc \u062a\u0627\u0631\u06cc\u062e \u067e\u0631 \u06cc\u0627 \u0627\u0633 \u06a9\u06d2 \u0628\u0639\u062f \u06c1\u0648\u0646\u06cc \u0686\u0627\u06c1\u06cc\u06d2\u06d4",
+  "scheduleSelectWeekdayError": "\u06a9\u0645 \u0627\u0632 \u06a9\u0645 \u0627\u06cc\u06a9 \u06c1\u0641\u062a\u06d2 \u06a9\u0627 \u062f\u0646 \u0645\u0646\u062a\u062e\u0628 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "scheduleIntervalError": "\u0648\u0642\u0641\u06c1 \u06a9\u0645 \u0627\u0632 \u06a9\u0645 2 \u062f\u0646 \u06a9\u0627 \u06c1\u0648\u0646\u0627 \u0686\u0627\u06c1\u06cc\u06d2\u06d4",
+  "refillStock": "\u062f\u0648\u0628\u0627\u0631\u06c1 \u0628\u06be\u0631\u06cc\u06ba / \u0627\u0633\u0679\u0627\u06a9 \u0634\u0627\u0645\u0644 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "refillAmount": "\u0634\u0627\u0645\u0644 \u06a9\u0631\u0646\u06d2 \u06a9\u06cc \u0631\u0642\u0645",
+  "refill": "\u0627\u0633\u0679\u0627\u06a9 \u0634\u0627\u0645\u0644 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "lowStock": "\u06a9\u0645 \u0627\u0633\u0679\u0627\u06a9",
+  "markTaken": "\u0645\u0627\u0631\u06a9 \u0644\u06cc\u0627 \u06af\u06cc\u0627\u06d4",
+  "markSkipped": "\u062e\u0648\u0631\u0627\u06a9 \u0686\u06be\u0648\u0691 \u062f\u06cc\u06ba\u06d4",
+  "markMissed": "\u0645\u0627\u0631\u06a9 \u0686\u06be\u0648\u0679 \u06af\u06cc\u0627\u06d4",
+  "skipReason": "\u0648\u062c\u06c1 (\u0627\u062e\u062a\u06cc\u0627\u0631\u06cc)",
+  "reasonSideEffects": "\u0636\u0645\u0646\u06cc \u0627\u062b\u0631\u0627\u062a",
+  "reasonRanOut": "\u0628\u06be\u0627\u06af \u0646\u06a9\u0644\u0627\u06d4",
+  "reasonDoctorAdvised": "\u0688\u0627\u06a9\u0679\u0631 \u0646\u06d2 \u0645\u0634\u0648\u0631\u06c1 \u062f\u06cc\u0627\u06d4",
+  "statusAll": "\u062a\u0645\u0627\u0645",
+  "statusMissed": "\u0686\u06be\u0648\u0679 \u06af\u06cc\u0627\u06d4",
+  "statusSkipped": "\u0686\u06be\u0648\u0691 \u062f\u06cc\u0627",
+  "statusTaken": "\u0644\u06cc\u0627",
+  "markTakenConfirmation": "\u0627\u0633 \u062e\u0648\u0631\u0627\u06a9 \u06a9\u0648 \u0628\u0637\u0648\u0631 \u0644\u06cc \u06af\u0626\u06cc \u0646\u0634\u0627\u0646 \u0632\u062f \u06a9\u0631\u06cc\u06ba\u061f",
+  "doseActions": "\u062e\u0648\u0631\u0627\u06a9 \u06a9\u06d2 \u0627\u0639\u0645\u0627\u0644",
+  "noReason": "\u06a9\u0648\u0626\u06cc \u0648\u062c\u06c1 \u0646\u06c1\u06cc\u06ba\u06d4",
+  "noMatchingDoseHistory": "\u06a9\u0648\u0626\u06cc \u062e\u0648\u0631\u0627\u06a9 \u0627\u0633 \u0641\u0644\u0679\u0631 \u0633\u06d2 \u0645\u0645\u0627\u062b\u0644 \u0646\u06c1\u06cc\u06ba \u06c1\u06d2\u06d4",
+  "statistics": "\u0634\u0645\u0627\u0631\u06cc\u0627\u062a",
+  "lastSevenDays": "7 \u062f\u0646",
+  "lastThirtyDays": "30 \u062f\u0646",
+  "adherence": "\u0627\u0644\u062a\u0632\u0627\u0645",
+  "currentStreak": "\u0645\u0648\u062c\u0648\u062f\u06c1 \u0633\u0644\u0633\u0644\u06c1",
+  "bestStreak": "\u0628\u06c1\u062a\u0631\u06cc\u0646 \u0633\u0644\u0633\u0644\u06c1",
+  "dailyAdherence": "\u0631\u0648\u0632\u0627\u0646\u06c1 \u06a9\u06cc \u067e\u0627\u0628\u0646\u062f\u06cc",
+  "adherenceFormula": "\u062a\u0639\u0645\u06cc\u0644 = \u0644\u06cc\u0627 \u06af\u06cc\u0627 \u00f7 (\u0644\u06cc\u0627 + \u0686\u06be\u0648\u0679 \u06af\u06cc\u0627)\u06d4 \u0686\u06be\u0648\u0691\u06cc \u06c1\u0648\u0626\u06cc \u062e\u0648\u0631\u0627\u06a9\u0648\u06ba \u06a9\u0648 \u062e\u0627\u0631\u062c \u06a9\u0631 \u062f\u06cc\u0627 \u06af\u06cc\u0627 \u06c1\u06d2\u06d4",
+  "perMedicine": "\u0641\u06cc \u062f\u0648\u0627",
+  "perWeekday": "\u0641\u06cc \u06c1\u0641\u062a\u06c1",
+  "statsEmpty": "\u0627\u0639\u062f\u0627\u062f\u0648\u0634\u0645\u0627\u0631 \u062f\u06cc\u06a9\u06be\u0646\u06d2 \u06a9\u06d2 \u0644\u06cc\u06d2 \u062f\u0648\u0627 \u0634\u0627\u0645\u0644 \u06a9\u0631\u06cc\u06ba \u0627\u0648\u0631 \u062e\u0648\u0631\u0627\u06a9\u06cc\u06ba \u0631\u06cc\u06a9\u0627\u0631\u0688 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "monday": "\u067e\u06cc\u0631",
+  "tuesday": "\u0645\u0646\u06af\u0644",
+  "wednesday": "\u0628\u062f\u06be",
+  "thursday": "\u062c\u0645\u0639\u0631\u0627\u062a",
+  "friday": "\u062c\u0645\u0639\u06c1",
+  "saturday": "\u06c1\u0641\u062a\u06c1",
+  "sunday": "\u0627\u062a\u0648\u0627\u0631",
+  "syncing": "\u062a\u0628\u062f\u06cc\u0644\u06cc\u0627\u06ba \u0645\u0637\u0627\u0628\u0642\u062a \u067e\u0630\u06cc\u0631 \u06c1\u0648 \u0631\u06c1\u06cc \u06c1\u06cc\u06ba\u06d4",
+  "synced": "\u062a\u0628\u062f\u06cc\u0644\u06cc\u0627\u06ba \u0645\u0637\u0627\u0628\u0642\u062a \u067e\u0630\u06cc\u0631 \u06c1\u0648 \u06af\u0626\u06cc\u06ba\u06d4",
+  "notesOptional": "\u0646\u0648\u0679\u0633 (\u0627\u062e\u062a\u06cc\u0627\u0631\u06cc)",
+  "addTime": "\u0648\u0642\u062a \u0634\u0627\u0645\u0644 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "saveMedicine": "\u062f\u0648\u0627 \u0628\u0686\u0627\u0626\u06cc\u06ba\u06d4",
+  "updateMedicine": "\u0627\u062f\u0648\u06cc\u0627\u062a \u06a9\u0648 \u0627\u067e \u0688\u06cc\u0679 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "enterMedicineNameError": "\u062f\u0648\u0627 \u06a9\u0627 \u0646\u0627\u0645 \u062f\u0631\u062c \u06a9\u0631\u06cc\u06ba\u06d4",
+  "medicineDetails": "\u0627\u062f\u0648\u06cc\u0627\u062a \u06a9\u06cc \u062a\u0641\u0635\u06cc\u0644\u0627\u062a",
+  "reminderTimes": "\u06cc\u0627\u062f \u062f\u06c1\u0627\u0646\u06cc \u06a9\u06d2 \u0627\u0648\u0642\u0627\u062a",
+  "stockRemaining": "\u0628\u0627\u0642\u06cc",
+  "none": "\u06a9\u0648\u0626\u06cc \u0646\u06c1\u06cc\u06ba\u06d4",
+  "deleteMedicineQuestion": "\u062f\u0648\u0627 \u06a9\u0648 \u062d\u0630\u0641 \u06a9\u0631\u06cc\u06ba\u061f",
+  "cancel": "\u0645\u0646\u0633\u0648\u062e \u06a9\u0631\u06cc\u06ba\u06d4",
+  "delete": "\u062d\u0630\u0641 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "deleteMedicine": "\u062f\u0648\u0627 \u06a9\u0648 \u062d\u0630\u0641 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "medicineDeleteConfirmationTail": "\u0627\u0648\u0631 \u0627\u0633 \u06a9\u06cc \u062a\u0645\u0627\u0645 \u06cc\u0627\u062f \u062f\u06c1\u0627\u0646\u06cc\u0627\u06ba \u06c1\u0679\u0627 \u062f\u06cc \u062c\u0627\u0626\u06cc\u06ba \u06af\u06cc\u06d4",
+  "darkAppearance": "\u0633\u06cc\u0627\u06c1 \u0638\u06c1\u0648\u0631",
+  "lightAppearance": "\u06c1\u0644\u06a9\u06cc \u0638\u0627\u06c1\u0631\u06cc \u0634\u06a9\u0644",
+  "tone": "\u0644\u06c1\u062c\u06c1",
+  "loudBeep": "\u0627\u0648\u0646\u0686\u06cc \u0622\u0648\u0627\u0632 \u0645\u06cc\u06ba \u0628\u06cc\u067e",
+  "classicAlarm": "\u06a9\u0644\u0627\u0633\u06cc\u06a9\u06cc \u0627\u0644\u0627\u0631\u0645",
+  "gentleChime": "\u06c1\u0644\u06a9\u06cc \u06af\u06be\u0646\u0679\u06cc",
+  "volume": "\u062d\u062c\u0645",
+  "fadeIn": "\u062f\u06be\u0646\u062f\u0644\u0627 \u067e\u0646",
+  "fadeInDescription": "3 \u0633\u06cc\u06a9\u0646\u0688 \u0633\u06d2 \u0632\u06cc\u0627\u062f\u06c1 \u0648\u0627\u0644\u06cc\u0648\u0645 \u0628\u0691\u06be\u0627\u0626\u06cc\u06ba\u06d4",
+  "vibration": "\u06a9\u0645\u067e\u0646",
+  "alarmTestScheduled": "\u0627\u0644\u0627\u0631\u0645 \u0679\u06cc\u0633\u0679 1 \u0633\u06cc\u06a9\u0646\u0688 \u06a9\u06d2 \u0644\u06cc\u06d2 \u0645\u0642\u0631\u0631 \u06c1\u06d2\u06d4",
+  "alarmPermissionNeeded": "\u0627\u0644\u0627\u0631\u0645 \u06a9\u06cc \u0627\u062c\u0627\u0632\u062a \u062f\u0631\u06a9\u0627\u0631 \u06c1\u06d2\u06d4",
+  "alarmPermissionDescription": "\u062e\u0648\u0631\u0627\u06a9 \u06a9\u06cc \u06cc\u0627\u062f \u062f\u06c1\u0627\u0646\u06cc\u0648\u06ba \u06a9\u06d2 \u0644\u06cc\u06d2 \u0627\u0637\u0644\u0627\u0639\u0627\u062a \u0627\u0648\u0631 \u0639\u06cc\u0646 \u0627\u0644\u0627\u0631\u0645 \u06a9\u06cc \u0627\u062c\u0627\u0632\u062a \u062f\u06cc\u06ba\u06d4",
+  "alarmSetupIssue": "\u0627\u0644\u0627\u0631\u0645 \u0633\u06cc\u0679 \u0627\u067e \u06a9\u0627 \u0645\u0633\u0626\u0644\u06c1",
+  "enable": "\u0641\u0639\u0627\u0644 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "medicineAlarmsEnabled": "\u0627\u062f\u0648\u06cc\u0627\u062a \u06a9\u06d2 \u0627\u0644\u0627\u0631\u0645 \u0641\u0639\u0627\u0644 \u06c1\u06cc\u06ba\u06d4",
+  "alarmPermissionsNotGranted": "\u0627\u0644\u0627\u0631\u0645 \u06a9\u06cc \u0627\u062c\u0627\u0632\u062a \u0646\u06c1\u06cc\u06ba \u062f\u06cc \u06af\u0626\u06cc \u062a\u06be\u06cc\u06d4",
+  "signOut": "\u0633\u0627\u0626\u0646 \u0622\u0624\u0679 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "replayIntro": "\u0627\u0646\u0679\u0631\u0648 \u062f\u0648\u0628\u0627\u0631\u06c1 \u0686\u0644\u0627\u0626\u06cc\u06ba\u06d4",
+  "taken": "\u0644\u06cc\u0627",
+  "tablet": "\u06af\u0648\u0644\u06cc",
+  "capsule": "\u06a9\u06cc\u067e\u0633\u0648\u0644",
+  "syrup": "\u0634\u0631\u0628\u062a",
+  "injection": "\u0627\u0646\u062c\u06a9\u0634\u0646",
+  "onceDaily": "\u0631\u0648\u0632\u0627\u0646\u06c1 \u0627\u06cc\u06a9 \u0628\u0627\u0631",
+  "twiceDaily": "\u0631\u0648\u0632\u0627\u0646\u06c1 \u062f\u0648 \u0628\u0627\u0631",
+  "threeTimesDaily": "\u0631\u0648\u0632\u0627\u0646\u06c1 \u062a\u06cc\u0646 \u0628\u0627\u0631",
+  "morning": "\u0635\u0628\u062d",
+  "night": "\u0631\u0627\u062a",
+  "asPrescribed": "\u062c\u06cc\u0633\u0627 \u06a9\u06c1 \u062a\u062c\u0648\u06cc\u0632 \u06a9\u06cc\u0627 \u06af\u06cc\u0627 \u06c1\u06d2\u06d4",
+  "alarmPermissionDenied": "\u0627\u062f\u0648\u06cc\u0627\u062a \u06a9\u06d2 \u0627\u0644\u0627\u0631\u0645 \u06a9\u0648 \u0634\u06cc\u0688\u0648\u0644 \u06a9\u0631\u0646\u06d2 \u06a9\u06d2 \u0644\u06cc\u06d2 \u0627\u0637\u0644\u0627\u0639\u0627\u062a \u0627\u0648\u0631 \u0639\u06cc\u0646 \u0627\u0644\u0627\u0631\u0645 \u06a9\u0648 \u0627\u062c\u0627\u0632\u062a \u062f\u06cc\u06ba\u06d4",
+  "signInToManageMedicines": "\u0627\u062f\u0648\u06cc\u0627\u062a \u06a9\u0627 \u0627\u0646\u062a\u0638\u0627\u0645 \u06a9\u0631\u0646\u06d2 \u06a9\u06d2 \u0644\u06cc\u06d2 \u0633\u0627\u0626\u0646 \u0627\u0646 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "signInAgainForHistory": "\u0627\u0633 \u062e\u0648\u0631\u0627\u06a9 \u06a9\u0648 \u062a\u0627\u0631\u06cc\u062e \u0645\u06cc\u06ba \u0645\u062d\u0641\u0648\u0638 \u06a9\u0631\u0646\u06d2 \u06a9\u06d2 \u0644\u06cc\u06d2 \u062f\u0648\u0628\u0627\u0631\u06c1 \u0633\u0627\u0626\u0646 \u0627\u0646 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "invalidMedicineRecord": "\u0645\u06cc\u0688\u06cc\u0633\u0646 \u0631\u06cc\u06a9\u0627\u0631\u0688 \u0645\u06cc\u06ba \u0645\u0637\u0644\u0648\u0628\u06c1 \u0641\u06cc\u0644\u0688\u0632 \u063a\u0627\u0626\u0628 \u06c1\u06cc\u06ba\u06d4",
+  "authInvalidCredentials": "\u0627\u06cc \u0645\u06cc\u0644 \u06cc\u0627 \u067e\u0627\u0633 \u0648\u0631\u0688 \u063a\u0644\u0637 \u06c1\u06d2\u06d4",
+  "authEmailInUse": "\u0627\u0633 \u0627\u06cc \u0645\u06cc\u0644 \u06a9\u06d2 \u0644\u06cc\u06d2 \u0627\u06cc\u06a9 \u0627\u06a9\u0627\u0624\u0646\u0679 \u067e\u06c1\u0644\u06d2 \u0633\u06d2 \u0645\u0648\u062c\u0648\u062f \u06c1\u06d2\u06d4",
+  "authWeakPassword": "\u0627\u06cc\u06a9 \u0645\u0636\u0628\u0648\u0637 \u067e\u0627\u0633 \u0648\u0631\u0688 \u06a9\u0627 \u0627\u0646\u062a\u062e\u0627\u0628 \u06a9\u0631\u06cc\u06ba (\u06a9\u0645 \u0627\u0632 \u06a9\u0645 6 \u062d\u0631\u0648\u0641)\u06d4",
+  "networkError": "\u0646\u06cc\u0679 \u0648\u0631\u06a9 \u06a9\u06cc \u062e\u0631\u0627\u0628\u06cc\u06d4 \u0627\u067e\u0646\u0627 \u0627\u0646\u0679\u0631\u0646\u06cc\u0679 \u06a9\u0646\u06a9\u0634\u0646 \u0686\u06cc\u06a9 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "googleSignInCancelled": "Google \u0633\u0627\u0626\u0646 \u0627\u0646 \u0645\u0646\u0633\u0648\u062e \u06a9\u0631 \u062f\u06cc\u0627 \u06af\u06cc\u0627 \u062a\u06be\u0627\u06d4",
+  "signInUnavailable": "\u06cc\u06c1 \u0633\u0627\u0626\u0646 \u0627\u0646 \u0622\u067e\u0634\u0646 \u0641\u06cc \u0627\u0644\u062d\u0627\u0644 \u062f\u0633\u062a\u06cc\u0627\u0628 \u0646\u06c1\u06cc\u06ba \u06c1\u06d2\u06d4",
+  "firebaseNotConfigured": "\u06cc\u06c1 \u062e\u0635\u0648\u0635\u06cc\u062a Firebase \u06a9\u06d2 \u06a9\u0646\u0641\u06cc\u06af\u0631 \u06c1\u0648\u0646\u06d2 \u06a9\u06d2 \u0628\u0639\u062f \u062f\u0633\u062a\u06cc\u0627\u0628 \u06c1\u06d2\u06d4",
+  "authenticationFailed": "\u062a\u0635\u062f\u06cc\u0642 \u0646\u0627\u06a9\u0627\u0645 \u06c1\u0648\u06af\u0626\u06cc\u06d4 \u0628\u0631\u0627\u06c1 \u06a9\u0631\u0645 \u062f\u0648\u0628\u0627\u0631\u06c1 \u06a9\u0648\u0634\u0634 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "medicinesRemaining": "{count, plural, =0{\u06a9\u0686\u06be \u0628\u0627\u0642\u06cc \u0646\u06c1\u06cc\u06ba} one{# \u0628\u0627\u0642\u06cc} other{# \u0628\u0627\u0642\u06cc}}",
+  "stockCount": "{count} \u0628\u0627\u0642\u06cc \u06c1\u06d2\u06d4",
+  "scheduleEveryDays": "\u06c1\u0631 {days} \u062f\u0646",
+  "courseDaysSummary": "{days, plural, =0{0 \u062f\u0646 \u06a9\u0627 \u06a9\u0648\u0631\u0633} one{# \u062f\u0646 \u06a9\u0627 \u06a9\u0648\u0631\u0633} other{# \u062f\u0646 \u06a9\u0627 \u06a9\u0648\u0631\u0633}}",
+  "unitsAdded": "{units, plural, =0{0 \u0627\u06cc\u06a9\u0627\u0626\u06cc\u0627\u06ba \u0634\u0627\u0645\u0644} one{# \u0627\u06cc\u06a9\u0627\u0626\u06cc \u0634\u0627\u0645\u0644} other{# \u0627\u06cc\u06a9\u0627\u0626\u06cc\u0627\u06ba \u0634\u0627\u0645\u0644}}",
+  "streakDays": "{days, plural, =0{0 \u062f\u0646} one{# \u062f\u0646} other{# \u062f\u0646}}",
+  "volumePercent": "{percent}%",
+  "saveMedicineFailed": "\u062f\u0648\u0627 \u06a9\u0648 \u0645\u062d\u0641\u0648\u0638 \u0646\u06c1\u06cc\u06ba \u06a9\u06cc\u0627 \u062c\u0627 \u0633\u06a9\u0627: {error}",
+  "saveMedicineAlarmFailed": "\u062f\u0648\u0627 \u0645\u062d\u0641\u0648\u0638 \u06c1\u0648 \u06af\u0626\u06cc\u060c \u0644\u06cc\u06a9\u0646 \u0627\u0633 \u06a9\u0627 \u0627\u0644\u0627\u0631\u0645 \u0634\u06cc\u0688\u0648\u0644 \u0646\u06c1\u06cc\u06ba \u06a9\u06cc\u0627 \u062c\u0627 \u0633\u06a9\u0627: {error}",
+  "updateMedicineAlarmFailed": "\u062f\u0648\u0627 \u06a9\u0648 \u0627\u067e \u0688\u06cc\u0679 \u06a9\u0631 \u062f\u06cc\u0627 \u06af\u06cc\u0627\u060c \u0644\u06cc\u06a9\u0646 \u0627\u0633 \u06a9\u0627 \u0627\u0644\u0627\u0631\u0645 \u0634\u06cc\u0688\u0648\u0644 \u0646\u06c1\u06cc\u06ba \u06a9\u06cc\u0627 \u062c\u0627 \u0633\u06a9\u0627: {error}",
+  "deleteMedicineAlarmFailed": "\u062f\u0648\u0627 \u06a9\u0648 \u062d\u0630\u0641 \u06a9\u0631 \u062f\u06cc\u0627 \u06af\u06cc\u0627\u060c \u0644\u06cc\u06a9\u0646 \u062f\u06cc\u06af\u0631 \u0627\u062f\u0648\u06cc\u0627\u062a \u06a9\u06d2 \u0627\u0644\u0627\u0631\u0645 \u06a9\u0648 \u062a\u0627\u0632\u06c1 \u0646\u06c1\u06cc\u06ba \u06a9\u06cc\u0627 \u062c\u0627 \u0633\u06a9\u0627: {error}",
+  "restoreAlarmsFailed": "\u0627\u062f\u0648\u06cc\u0627\u062a \u06a9\u06d2 \u0627\u0644\u0627\u0631\u0645 \u06a9\u0648 \u0628\u062d\u0627\u0644 \u0646\u06c1\u06cc\u06ba \u06a9\u06cc\u0627 \u062c\u0627 \u0633\u06a9\u0627: {error}",
+  "refreshAlarmsFailed": "\u0627\u062f\u0648\u06cc\u0627\u062a \u06a9\u06d2 \u0627\u0644\u0627\u0631\u0645 \u06a9\u0648 \u0631\u06cc\u0641\u0631\u06cc\u0634 \u0646\u06c1\u06cc\u06ba \u06a9\u06cc\u0627 \u062c\u0627 \u0633\u06a9\u0627: {error}",
+  "scheduleAlarmsFailed": "\u0627\u062f\u0648\u06cc\u0627\u062a \u06a9\u06d2 \u0627\u0644\u0627\u0631\u0645 \u06a9\u0648 \u0634\u06cc\u0688\u0648\u0644 \u0646\u06c1\u06cc\u06ba \u06a9\u06cc\u0627 \u062c\u0627 \u0633\u06a9\u0627: {error}",
+  "saveDoseFailed": "\u062e\u0648\u0631\u0627\u06a9 \u06a9\u0648 \u062a\u0627\u0631\u06cc\u062e \u0645\u06cc\u06ba \u0645\u062d\u0641\u0648\u0638 \u0646\u06c1\u06cc\u06ba \u06a9\u06cc\u0627 \u062c\u0627 \u0633\u06a9\u0627: {error}",
+  "authRequestFailed": "\u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0645\u06a9\u0645\u0644 \u0646\u06c1\u06cc\u06ba \u06c1\u0648 \u0633\u06a9\u06cc\u06d4 {error}",
+  "googleSignInFailed": "Google \u0633\u0627\u0626\u0646 \u0627\u0646 \u0646\u0627\u06a9\u0627\u0645 \u06c1\u0648 \u06af\u06cc\u0627\u06d4 {error}",
+  "saveThemeFailed": "\u062a\u06be\u06cc\u0645 \u0645\u062d\u0641\u0648\u0638 \u0646\u06c1\u06cc\u06ba \u06c1\u0648 \u0633\u06a9\u06cc: {error}",
+  "playAlarmTestFailed": "\u0627\u0644\u0627\u0631\u0645 \u0679\u06cc\u0633\u0679 \u0646\u06c1\u06cc\u06ba \u0686\u0644 \u0633\u06a9\u0627: {error}",
+  "enableAlarmsFailed": "\u0627\u0644\u0627\u0631\u0645 \u06a9\u0648 \u0641\u0639\u0627\u0644 \u0646\u06c1\u06cc\u06ba \u06a9\u06cc\u0627 \u062c\u0627 \u0633\u06a9\u0627: {error}",
+  "deleteMedicineConfirmation": "{name} \u0627\u0648\u0631 \u0627\u0633 \u06a9\u06cc \u062a\u0645\u0627\u0645 \u06cc\u0627\u062f \u062f\u06c1\u0627\u0646\u06cc\u0627\u06ba \u06c1\u0679\u0627 \u062f\u06cc \u062c\u0627\u0626\u06cc\u06ba \u06af\u06cc\u06d4",
+  "systemDefault": "\u0633\u0633\u0679\u0645 \u0688\u06cc\u0641\u0627\u0644\u0679",
+  "languageEnglish": "English",
+  "languageUrdu": "\u0627\u0631\u062f\u0648",
+  "languageArabic": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
+  "languageHindi": "\u0939\u093f\u0928\u094d\u092f\u093e",
+  "languageSpanish": "Espa\u00f1ol",
+  "languageFrench": "Fran\u00e7ais",
+  "language": "\u0632\u0628\u0627\u0646",
+  "alarmTestTitle": "\u0645\u06cc\u0688\u06cc \u0631\u06cc\u0645\u0627\u0626\u0646\u0688\u0631 \u0627\u0644\u0627\u0631\u0645 \u0679\u06cc\u0633\u0679",
+  "alarmTestBody": "\u06cc\u06c1 \u0622\u067e \u06a9\u06cc \u062a\u0631\u062a\u06cc\u0628 \u0634\u062f\u06c1 \u0627\u0644\u0627\u0631\u0645 \u06a9\u06cc \u0622\u0648\u0627\u0632 \u06c1\u06d2\u06d4",
+  "alarmTimeForMedicine": "{name} \u06a9\u0627 \u0648\u0642\u062a",
+  "alarmDoseBody": "{dosage}{notes}",
+  "alarmStop": "\u0644\u06cc\u0627",
+  "alarmSnooze": "10 \u0645\u0646\u0679 \u0627\u0633\u0646\u0648\u0632 \u06a9\u0631\u06cc\u06ba\u06d4",
+  "offline": "\u0622\u0641 \u0644\u0627\u0626\u0646",
+  "localOnly": "\u0635\u0631\u0641 \u0645\u0642\u0627\u0645\u06cc",
   "@medicinesRemaining": {
     "placeholders": {
       "count": {
@@ -206,7 +242,6 @@
       }
     }
   },
-  "stockCount": "{count} remaining",
   "@stockCount": {
     "placeholders": {
       "count": {
@@ -214,7 +249,6 @@
       }
     }
   },
-  "scheduleEveryDays": "Every {days} days",
   "@scheduleEveryDays": {
     "placeholders": {
       "days": {
@@ -222,7 +256,6 @@
       }
     }
   },
-  "courseDaysSummary": "{days}-day course",
   "@courseDaysSummary": {
     "placeholders": {
       "days": {
@@ -230,7 +263,6 @@
       }
     }
   },
-  "unitsAdded": "{units} units added",
   "@unitsAdded": {
     "placeholders": {
       "units": {
@@ -238,7 +270,6 @@
       }
     }
   },
-  "streakDays": "{days} days",
   "@streakDays": {
     "placeholders": {
       "days": {
@@ -246,7 +277,6 @@
       }
     }
   },
-  "volumePercent": "{percent}%",
   "@volumePercent": {
     "placeholders": {
       "percent": {
@@ -254,7 +284,6 @@
       }
     }
   },
-  "saveMedicineFailed": "Could not save medicine: {error}",
   "@saveMedicineFailed": {
     "placeholders": {
       "error": {
@@ -262,7 +291,6 @@
       }
     }
   },
-  "saveMedicineAlarmFailed": "Medicine saved, but its alarm could not be scheduled: {error}",
   "@saveMedicineAlarmFailed": {
     "placeholders": {
       "error": {
@@ -270,7 +298,6 @@
       }
     }
   },
-  "updateMedicineAlarmFailed": "Medicine updated, but its alarm could not be scheduled: {error}",
   "@updateMedicineAlarmFailed": {
     "placeholders": {
       "error": {
@@ -278,7 +305,6 @@
       }
     }
   },
-  "deleteMedicineAlarmFailed": "Medicine deleted, but other medicine alarms could not be refreshed: {error}",
   "@deleteMedicineAlarmFailed": {
     "placeholders": {
       "error": {
@@ -286,7 +312,6 @@
       }
     }
   },
-  "restoreAlarmsFailed": "Could not restore medicine alarms: {error}",
   "@restoreAlarmsFailed": {
     "placeholders": {
       "error": {
@@ -294,7 +319,6 @@
       }
     }
   },
-  "refreshAlarmsFailed": "Could not refresh medicine alarms: {error}",
   "@refreshAlarmsFailed": {
     "placeholders": {
       "error": {
@@ -302,7 +326,6 @@
       }
     }
   },
-  "scheduleAlarmsFailed": "Could not schedule medicine alarms: {error}",
   "@scheduleAlarmsFailed": {
     "placeholders": {
       "error": {
@@ -310,7 +333,6 @@
       }
     }
   },
-  "saveDoseFailed": "Could not save the dose to history: {error}",
   "@saveDoseFailed": {
     "placeholders": {
       "error": {
@@ -318,7 +340,6 @@
       }
     }
   },
-  "authRequestFailed": "Could not complete the request. {error}",
   "@authRequestFailed": {
     "placeholders": {
       "error": {
@@ -326,7 +347,6 @@
       }
     }
   },
-  "googleSignInFailed": "Google sign-in failed. {error}",
   "@googleSignInFailed": {
     "placeholders": {
       "error": {
@@ -334,7 +354,6 @@
       }
     }
   },
-  "saveThemeFailed": "Could not save theme: {error}",
   "@saveThemeFailed": {
     "placeholders": {
       "error": {
@@ -342,7 +361,6 @@
       }
     }
   },
-  "playAlarmTestFailed": "Could not play alarm test: {error}",
   "@playAlarmTestFailed": {
     "placeholders": {
       "error": {
@@ -350,7 +368,6 @@
       }
     }
   },
-  "enableAlarmsFailed": "Could not enable alarms: {error}",
   "@enableAlarmsFailed": {
     "placeholders": {
       "error": {
@@ -358,7 +375,6 @@
       }
     }
   },
-  "deleteMedicineConfirmation": "{name} and all its reminders will be removed.",
   "@deleteMedicineConfirmation": {
     "placeholders": {
       "name": {
@@ -366,20 +382,6 @@
       }
     }
   },
-  "systemDefault": "System default",
-  "languageEnglish": "English",
-  "languageUrdu": "????",
-  "languageArabic": "????",
-  "languageHindi": "????",
-  "languageSpanish": "???????",
-  "languageFrench": "????????",
-  "language": "Language",
-  "alarmTestTitle": "MediReminder alarm test",
-  "alarmTestBody": "This is your configured alarm sound.",
-  "alarmTimeForMedicine": "Time for {name}",
-  "alarmDoseBody": "{dosage}{notes}",
-  "alarmStop": "Taken",
-  "alarmSnooze": "Snooze 10 min",
   "@alarmTimeForMedicine": {
     "placeholders": {
       "name": {

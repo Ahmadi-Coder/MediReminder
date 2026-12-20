@@ -120,3 +120,12 @@ flutter:
           weight: 600
         - asset: assets/fonts/Poppins-Bold.ttf
           weight: 700
+    - family: NotoSansArabic
+      fonts:
+        - asset: assets/fonts/i18n/NotoSansArabic.ttf
+    - family: NotoSansDevanagari
+      fonts:
+        - asset: assets/fonts/i18n/NotoSansDevanagari.ttf
+    - family: NotoNastaliqUrdu
+      fonts:
+        - asset: assets/fonts/i18n/NotoNastaliqUrdu.ttf

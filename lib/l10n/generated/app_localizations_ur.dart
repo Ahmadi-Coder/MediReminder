@@ -10,648 +10,678 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
-  String get appName => 'MediReminder';
+  String get appName => 'میڈی ریمائنڈر';
 
   @override
-  String get profile => 'Profile';
+  String get profile => 'پروفائل';
 
   @override
-  String get addMedicine => 'Add medicine';
+  String get addMedicine => 'دوا شامل کریں۔';
 
   @override
-  String get editMedicine => 'Edit medicine';
+  String get editMedicine => 'دوا میں ترمیم کریں۔';
 
   @override
-  String get medicineName => 'Medicine name';
+  String get medicineName => 'دوا کا نام';
 
   @override
-  String get darkMode => 'Dark mode';
+  String get darkMode => 'ڈارک موڈ';
 
   @override
-  String get alarmSound => 'Alarm sound';
+  String get alarmSound => 'الارم کی آواز';
 
   @override
-  String get testAlarm => 'Test alarm';
+  String get testAlarm => 'ٹیسٹ الارم';
 
   @override
-  String get welcomeBack => 'Welcome Back';
+  String get welcomeBack => 'دوبارہ خوش آمدید';
 
   @override
-  String get welcomeSubtitle => 'Pick up right where you left off';
+  String get welcomeSubtitle => 'وہیں اٹھائیں جہاں سے آپ نے چھوڑا تھا۔';
 
   @override
-  String get createSomethingNew => 'Create Something New';
+  String get createSomethingNew => 'کچھ نیا بنائیں';
 
   @override
-  String get resetPassword => 'Reset Password';
+  String get resetPassword => 'پاس ورڈ ری سیٹ کریں۔';
 
   @override
-  String get fullName => 'Full name';
+  String get fullName => 'پورا نام';
 
   @override
-  String get email => 'Email';
+  String get email => 'ای میل';
 
   @override
-  String get password => 'Password';
+  String get password => 'پاس ورڈ';
 
   @override
-  String get confirmPassword => 'Confirm password';
+  String get confirmPassword => 'پاس ورڈ کی تصدیق کریں۔';
 
   @override
-  String get forgotPassword => '??? ??? ???? ????';
+  String get forgotPassword => 'پاس ورڈ بھول گئے؟';
 
   @override
-  String get logIn => 'Log in';
+  String get logIn => 'لاگ ان کریں۔';
 
   @override
-  String get createAccount => 'Create account';
+  String get createAccount => 'اکاؤنٹ بنائیں';
 
   @override
-  String get sendResetLink => 'Send reset link';
+  String get sendResetLink => 'ری سیٹ لنک بھیجیں۔';
 
   @override
-  String get orContinueWith => 'or continue with';
+  String get orContinueWith => 'یا جاری رکھیں';
 
   @override
-  String get newHereSignUp => 'New here? Sign up';
+  String get newHereSignUp => 'یہاں نیا؟ سائن اپ کریں۔';
 
   @override
-  String get alreadyHaveAccountLogIn => 'Already have an account? Log in';
+  String get alreadyHaveAccountLogIn => 'پہلے سے ہی اکاؤنٹ ہے؟ لاگ ان کریں۔';
 
   @override
-  String get continueWithGoogle => 'Continue with Google';
+  String get continueWithGoogle => 'گوگل کے ساتھ جاری رکھیں';
 
   @override
-  String get forgotPasswordSuccess => 'Check your email for the reset link.';
+  String get forgotPasswordSuccess => 'ری سیٹ لنک کے لیے اپنا ای میل چیک کریں۔';
 
   @override
-  String get resend => 'Resend';
+  String get resend => 'دوبارہ بھیجیں۔';
 
   @override
-  String get backToLogin => 'Back to log in';
+  String get backToLogin => 'واپس لاگ ان کریں۔';
 
   @override
-  String get passwordShow => 'Show password';
+  String get passwordShow => 'پاس ورڈ دکھائیں۔';
 
   @override
-  String get passwordHide => 'Hide password';
+  String get passwordHide => 'پاس ورڈ چھپائیں۔';
 
   @override
-  String get google => 'Google';
+  String get google => 'گوگل';
 
   @override
-  String get resetLinkSent => 'Password reset link sent.';
+  String get resetLinkSent => 'پاس ورڈ دوبارہ ترتیب دینے کا لنک بھیج دیا گیا۔';
 
   @override
-  String get invalidEmail => 'Enter a valid email address.';
+  String get invalidEmail => 'ایک درست ای میل ایڈریس درج کریں۔';
 
   @override
-  String get nameRequired => 'Enter your name.';
+  String get nameRequired => 'اپنا نام درج کریں۔';
 
   @override
-  String get passwordTooShort => 'Password must be at least 6 characters.';
+  String get passwordTooShort => 'پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔';
 
   @override
-  String get passwordsDoNotMatch => 'Passwords do not match.';
+  String get passwordsDoNotMatch => 'پاس ورڈز مماثل نہیں ہیں۔';
 
   @override
   String get signInSubtitle =>
-      'Sign in to manage your medicines and reminders.';
+      'اپنی ادویات اور یاد دہانیوں کا نظم کرنے کے لیے سائن ان کریں۔';
 
   @override
   String get resetEmailPrompt =>
-      'Enter your email to receive a password reset link.';
+      'پاس ورڈ دوبارہ ترتیب دینے کا لنک حاصل کرنے کے لیے اپنا ای میل درج کریں۔';
 
   @override
   String get demoModeMessage =>
-      'Demo mode: Firebase configuration is not added yet.';
+      'ڈیمو موڈ: فائر بیس کنفیگریشن ابھی شامل نہیں کی گئی ہے۔';
 
   @override
-  String get skip => 'Skip';
+  String get skip => 'چھوڑیں۔';
 
   @override
-  String get next => 'Next';
+  String get next => 'اگلا';
 
   @override
-  String get getStarted => 'Get started';
+  String get getStarted => 'شروع کریں';
 
   @override
-  String get onboardingReminderTitle => 'Smart medicine reminders';
+  String get onboardingReminderTitle => 'سمارٹ ادویات کی یاد دہانیاں';
 
   @override
   String get onboardingReminderBody =>
-      'Set your medicine schedule once and get notified on time, every day.';
+      'اپنی دوائی کا شیڈول ایک بار مرتب کریں اور ہر روز وقت پر مطلع کریں۔';
 
   @override
-  String get onboardingTrackingTitle => 'Keep track of every dose';
+  String get onboardingTrackingTitle => 'ہر خوراک پر نظر رکھیں';
 
   @override
   String get onboardingTrackingBody =>
-      'See what you have taken and stay consistent with your treatment.';
+      'دیکھیں کہ آپ نے کیا لیا ہے اور اپنے علاج کے مطابق رہیں۔';
 
   @override
-  String get onboardingSafeTitle => 'Your health, organized';
+  String get onboardingSafeTitle => 'آپ کی صحت، منظم';
 
   @override
   String get onboardingSafeBody =>
-      'Manage your medicines and reminders in one simple place.';
+      'اپنی دوائیوں اور یاد دہانیوں کا ایک آسان جگہ پر نظم کریں۔';
 
   @override
-  String get noAccount => 'Don\'t have an account? Create account';
+  String get noAccount => 'اکاؤنٹ نہیں ہے؟ اکاؤنٹ بنائیں';
 
   @override
-  String get requestFailed => 'Could not complete the request.';
+  String get requestFailed => 'درخواست مکمل نہیں ہو سکی۔';
 
   @override
-  String get googleFailed => 'Google sign-in failed.';
+  String get googleFailed => 'Google سائن ان ناکام ہو گیا۔';
 
   @override
-  String get setupTitle => 'MediReminder setup';
+  String get setupTitle => 'میڈی ریمائنڈر سیٹ اپ';
 
   @override
   String get firebaseSetupTitle =>
-      'Connect Firebase to use the real Chrome app';
+      'اصلی Chrome ایپ استعمال کرنے کے لیے Firebase کو مربوط کریں۔';
 
   @override
   String get firebaseSetupInstructions =>
-      'Add a Firebase Web app and place its web configuration in assets/firebase/firebase_web_config.json. Then restart Chrome.';
+      'ایک Firebase ویب ایپ شامل کریں اور اس کی ویب کنفیگریشن کو assets/firebase/firebase_web_config.json میں رکھیں۔ پھر کروم کو دوبارہ شروع کریں۔';
 
   @override
-  String get home => 'Home';
+  String get home => 'گھر';
 
   @override
-  String get medicines => 'Medicines';
+  String get medicines => 'ادویات';
 
   @override
-  String get history => 'History';
+  String get history => 'تاریخ';
 
   @override
-  String get myMedicines => 'My medicines';
+  String get myMedicines => 'میری دوائیں';
 
   @override
-  String get searchMedicine => 'Search medicine...';
+  String get searchMedicine => 'دوا تلاش کریں...';
 
   @override
-  String get dailyReminders => 'Daily reminders';
+  String get dailyReminders => 'روزانہ یاددہانی';
 
   @override
-  String get nextDose => 'Next dose';
+  String get nextDose => 'اگلی خوراک';
 
   @override
-  String get noUpcomingDose => 'No upcoming dose';
+  String get noUpcomingDose => 'کوئی آنے والی خوراک نہیں۔';
 
   @override
-  String get yourSchedule => 'Your schedule';
+  String get yourSchedule => 'آپ کا شیڈول';
 
   @override
-  String get upcomingReminders => 'Upcoming reminders';
+  String get upcomingReminders => 'آنے والی یاد دہانیاں';
 
   @override
-  String get noMedicinesAdded => 'No medicines added yet';
+  String get noMedicinesAdded => 'ابھی تک کوئی دوائیں شامل نہیں کی گئیں۔';
 
   @override
-  String get noUpcomingReminders => 'No upcoming reminders';
+  String get noUpcomingReminders => 'کوئی آنے والی یاد دہانی نہیں';
 
   @override
   String get addMedicineReminderHint =>
-      'Add a medicine and set its reminder time to see it here.';
+      'ایک دوا شامل کریں اور اسے یہاں دیکھنے کے لیے اس کی یاد دہانی کا وقت مقرر کریں۔';
 
   @override
-  String get today => 'Today';
+  String get today => 'آج';
 
   @override
-  String get tomorrow => 'Tomorrow';
+  String get tomorrow => 'کل';
 
   @override
-  String get yesterday => 'Yesterday';
+  String get yesterday => 'کل';
 
   @override
-  String get goodMorning => 'Good morning';
+  String get goodMorning => 'صبح بخیر';
 
   @override
-  String get goodAfternoon => 'Good afternoon';
+  String get goodAfternoon => 'صبح بخیر';
 
   @override
-  String get goodEvening => 'Good evening';
+  String get goodEvening => 'شب بخیر';
 
   @override
-  String get goodNight => 'Good night';
+  String get goodNight => 'شب بخیر';
 
   @override
-  String get dashboardSubtitle => 'Here is your medicine plan for today.';
+  String get dashboardSubtitle => 'آج کے لیے آپ کا دوائی کا منصوبہ یہ ہے۔';
 
   @override
-  String get noDoseHistory => 'No dose history yet';
+  String get noDoseHistory => 'ابھی تک خوراک کی کوئی تاریخ نہیں ہے۔';
 
   @override
   String get doseHistoryHint =>
-      'When you take a dose, tap Taken on its alarm and it will be saved here.';
+      'جب آپ کوئی خوراک لیتے ہیں تو اس کے الارم پر لیا گیا کو تھپتھپائیں اور اسے یہاں محفوظ کیا جائے گا۔';
 
   @override
-  String get type => 'Type';
+  String get type => 'قسم';
 
   @override
-  String get dosage => 'Dosage';
+  String get dosage => 'خوراک';
 
   @override
-  String get stock => 'Stock';
+  String get stock => 'اسٹاک';
 
   @override
-  String get notes => 'Notes';
+  String get notes => 'نوٹس';
 
   @override
-  String get frequency => 'Frequency';
+  String get frequency => 'تعدد';
 
   @override
-  String get schedule => 'Schedule';
+  String get schedule => 'شیڈول';
 
   @override
-  String get daily => 'Every day';
+  String get daily => 'ہر روز';
 
   @override
-  String get everyNDays => 'Every N days';
+  String get everyNDays => 'ہر N دن';
 
   @override
-  String get selectedWeekdays => 'Selected weekdays';
+  String get selectedWeekdays => 'منتخب ہفتے کے دن';
 
   @override
-  String get fixedCourse => 'Fixed course';
+  String get fixedCourse => 'فکسڈ کورس';
 
   @override
-  String get intervalDays => 'Interval in days';
+  String get intervalDays => 'دنوں میں وقفہ';
 
   @override
-  String get selectWeekdays => 'Select weekdays';
+  String get selectWeekdays => 'ہفتے کے دن منتخب کریں۔';
 
   @override
-  String get startDate => 'Start date';
+  String get startDate => 'تاریخ شروع';
 
   @override
-  String get endDate => 'End date';
+  String get endDate => 'اختتامی تاریخ';
 
   @override
-  String get courseLength => 'Course length in days';
+  String get courseLength => 'دنوں میں کورس کی لمبائی';
 
   @override
-  String get unitsPerDose => 'Units per dose';
+  String get unitsPerDose => 'فی خوراک یونٹس';
 
   @override
-  String get refillThresholdDays => 'Low stock threshold (days)';
+  String get refillThresholdDays => 'کم اسٹاک کی حد (دن)';
 
   @override
-  String get mondayShort => 'Mon';
+  String get mondayShort => 'پیر';
 
   @override
-  String get tuesdayShort => 'Tue';
+  String get tuesdayShort => 'منگل';
 
   @override
-  String get wednesdayShort => 'Wed';
+  String get wednesdayShort => 'بدھ';
 
   @override
-  String get thursdayShort => 'Thu';
+  String get thursdayShort => 'جمعرات';
 
   @override
-  String get fridayShort => 'Fri';
+  String get fridayShort => 'جمعہ';
 
   @override
-  String get saturdayShort => 'Sat';
+  String get saturdayShort => 'سات';
 
   @override
-  String get sundayShort => 'Sun';
+  String get sundayShort => 'سورج';
 
   @override
   String get scheduleInvalidDateRange =>
-      'End date must be on or after the start date.';
+      'اختتامی تاریخ شروع ہونے کی تاریخ پر یا اس کے بعد ہونی چاہیے۔';
 
   @override
-  String get scheduleSelectWeekdayError => 'Select at least one weekday.';
+  String get scheduleSelectWeekdayError =>
+      'کم از کم ایک ہفتے کا دن منتخب کریں۔';
 
   @override
-  String get scheduleIntervalError => 'Interval must be at least 2 days.';
+  String get scheduleIntervalError => 'وقفہ کم از کم 2 دن کا ہونا چاہیے۔';
 
   @override
-  String get refillStock => 'Refill / add stock';
+  String get refillStock => 'دوبارہ بھریں / اسٹاک شامل کریں۔';
 
   @override
-  String get refillAmount => 'Amount to add';
+  String get refillAmount => 'شامل کرنے کی رقم';
 
   @override
-  String get refill => 'Add stock';
+  String get refill => 'اسٹاک شامل کریں۔';
 
   @override
-  String get lowStock => 'Low stock';
+  String get lowStock => 'کم اسٹاک';
 
   @override
-  String get markTaken => 'Mark taken';
+  String get markTaken => 'مارک لیا گیا۔';
 
   @override
-  String get markSkipped => 'Skip dose';
+  String get markSkipped => 'خوراک چھوڑ دیں۔';
 
   @override
-  String get markMissed => 'Mark missed';
+  String get markMissed => 'مارک چھوٹ گیا۔';
 
   @override
-  String get skipReason => 'Reason (optional)';
+  String get skipReason => 'وجہ (اختیاری)';
 
   @override
-  String get reasonSideEffects => 'Side effects';
+  String get reasonSideEffects => 'ضمنی اثرات';
 
   @override
-  String get reasonRanOut => 'Ran out';
+  String get reasonRanOut => 'بھاگ نکلا۔';
 
   @override
-  String get reasonDoctorAdvised => 'Doctor advised';
+  String get reasonDoctorAdvised => 'ڈاکٹر نے مشورہ دیا۔';
 
   @override
-  String get statusAll => 'All';
+  String get statusAll => 'تمام';
 
   @override
-  String get statusMissed => 'Missed';
+  String get statusMissed => 'چھوٹ گیا۔';
 
   @override
-  String get statusSkipped => 'Skipped';
+  String get statusSkipped => 'چھوڑ دیا';
 
   @override
-  String get statusTaken => 'Taken';
+  String get statusTaken => 'لیا';
 
   @override
-  String get markTakenConfirmation => 'Mark this dose as taken?';
+  String get markTakenConfirmation => 'اس خوراک کو بطور لی گئی نشان زد کریں؟';
 
   @override
-  String get doseActions => 'Dose actions';
+  String get doseActions => 'خوراک کے اعمال';
 
   @override
-  String get noReason => 'No reason';
+  String get noReason => 'کوئی وجہ نہیں۔';
 
   @override
-  String get noMatchingDoseHistory => 'No doses match this filter.';
+  String get noMatchingDoseHistory => 'کوئی خوراک اس فلٹر سے مماثل نہیں ہے۔';
 
   @override
-  String get statistics => 'Statistics';
+  String get statistics => 'شماریات';
 
   @override
-  String get lastSevenDays => '7 days';
+  String get lastSevenDays => '7 دن';
 
   @override
-  String get lastThirtyDays => '30 days';
+  String get lastThirtyDays => '30 دن';
 
   @override
-  String get adherence => 'Adherence';
+  String get adherence => 'التزام';
 
   @override
-  String get currentStreak => 'Current streak';
+  String get currentStreak => 'موجودہ سلسلہ';
 
   @override
-  String get bestStreak => 'Best streak';
+  String get bestStreak => 'بہترین سلسلہ';
 
   @override
-  String get dailyAdherence => 'Daily adherence';
+  String get dailyAdherence => 'روزانہ کی پابندی';
 
   @override
   String get adherenceFormula =>
-      'Adherence = taken ÷ (taken + missed). Skipped doses are excluded.';
+      'تعمیل = لیا گیا ÷ (لیا + چھوٹ گیا)۔ چھوڑی ہوئی خوراکوں کو خارج کر دیا گیا ہے۔';
 
   @override
-  String get perMedicine => 'Per medicine';
+  String get perMedicine => 'فی دوا';
 
   @override
-  String get perWeekday => 'Per weekday';
+  String get perWeekday => 'فی ہفتہ';
 
   @override
-  String get statsEmpty => 'Add a medicine and record doses to see statistics.';
+  String get statsEmpty =>
+      'اعدادوشمار دیکھنے کے لیے دوا شامل کریں اور خوراکیں ریکارڈ کریں۔';
 
   @override
-  String get monday => 'Monday';
+  String get monday => 'پیر';
 
   @override
-  String get tuesday => 'Tuesday';
+  String get tuesday => 'منگل';
 
   @override
-  String get wednesday => 'Wednesday';
+  String get wednesday => 'بدھ';
 
   @override
-  String get thursday => 'Thursday';
+  String get thursday => 'جمعرات';
 
   @override
-  String get friday => 'Friday';
+  String get friday => 'جمعہ';
 
   @override
-  String get saturday => 'Saturday';
+  String get saturday => 'ہفتہ';
 
   @override
-  String get sunday => 'Sunday';
+  String get sunday => 'اتوار';
 
   @override
-  String get syncing => 'Syncing changes';
+  String get syncing => 'تبدیلیاں مطابقت پذیر ہو رہی ہیں۔';
 
   @override
-  String get synced => 'Changes synced';
+  String get synced => 'تبدیلیاں مطابقت پذیر ہو گئیں۔';
 
   @override
-  String get notesOptional => 'Notes (optional)';
+  String get notesOptional => 'نوٹس (اختیاری)';
 
   @override
-  String get addTime => 'Add time';
+  String get addTime => 'وقت شامل کریں۔';
 
   @override
-  String get saveMedicine => 'Save medicine';
+  String get saveMedicine => 'دوا بچائیں۔';
 
   @override
-  String get updateMedicine => 'Update medicine';
+  String get updateMedicine => 'ادویات کو اپ ڈیٹ کریں۔';
 
   @override
-  String get enterMedicineNameError => 'Enter a medicine name.';
+  String get enterMedicineNameError => 'دوا کا نام درج کریں۔';
 
   @override
-  String get medicineDetails => 'Medicine details';
+  String get medicineDetails => 'ادویات کی تفصیلات';
 
   @override
-  String get reminderTimes => 'Reminder times';
+  String get reminderTimes => 'یاد دہانی کے اوقات';
 
   @override
-  String get stockRemaining => 'remaining';
+  String get stockRemaining => 'باقی';
 
   @override
-  String get none => 'None';
+  String get none => 'کوئی نہیں۔';
 
   @override
-  String get deleteMedicineQuestion => '??? ??? ?????';
+  String get deleteMedicineQuestion => 'دوا کو حذف کریں؟';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'منسوخ کریں۔';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'حذف کریں۔';
 
   @override
-  String get deleteMedicine => 'Delete medicine';
+  String get deleteMedicine => 'دوا کو حذف کریں۔';
 
   @override
   String get medicineDeleteConfirmationTail =>
-      'and all its reminders will be removed.';
+      'اور اس کی تمام یاد دہانیاں ہٹا دی جائیں گی۔';
 
   @override
-  String get darkAppearance => 'Dark appearance';
+  String get darkAppearance => 'سیاہ ظہور';
 
   @override
-  String get lightAppearance => 'Light appearance';
+  String get lightAppearance => 'ہلکی ظاہری شکل';
 
   @override
-  String get tone => 'Tone';
+  String get tone => 'لہجہ';
 
   @override
-  String get loudBeep => 'Loud beep';
+  String get loudBeep => 'اونچی آواز میں بیپ';
 
   @override
-  String get classicAlarm => 'Classic alarm';
+  String get classicAlarm => 'کلاسیکی الارم';
 
   @override
-  String get gentleChime => 'Gentle chime';
+  String get gentleChime => 'ہلکی گھنٹی';
 
   @override
-  String get volume => 'Volume';
+  String get volume => 'حجم';
 
   @override
-  String get fadeIn => 'Fade-in';
+  String get fadeIn => 'دھندلا پن';
 
   @override
-  String get fadeInDescription => 'Increase volume over 3 seconds';
+  String get fadeInDescription => '3 سیکنڈ سے زیادہ والیوم بڑھائیں۔';
 
   @override
-  String get vibration => 'Vibration';
+  String get vibration => 'کمپن';
 
   @override
-  String get alarmTestScheduled => 'Alarm test scheduled for 1 second.';
+  String get alarmTestScheduled => 'الارم ٹیسٹ 1 سیکنڈ کے لیے مقرر ہے۔';
 
   @override
-  String get alarmPermissionNeeded => 'Alarm permission needed';
+  String get alarmPermissionNeeded => 'الارم کی اجازت درکار ہے۔';
 
   @override
   String get alarmPermissionDescription =>
-      'Allow notifications and exact alarms for dose reminders.';
+      'خوراک کی یاد دہانیوں کے لیے اطلاعات اور عین الارم کی اجازت دیں۔';
 
   @override
-  String get alarmSetupIssue => 'Alarm setup issue';
+  String get alarmSetupIssue => 'الارم سیٹ اپ کا مسئلہ';
 
   @override
-  String get enable => 'Enable';
+  String get enable => 'فعال کریں۔';
 
   @override
-  String get medicineAlarmsEnabled => 'Medicine alarms are enabled.';
+  String get medicineAlarmsEnabled => 'ادویات کے الارم فعال ہیں۔';
 
   @override
-  String get alarmPermissionsNotGranted =>
-      'Alarm permissions were not granted.';
+  String get alarmPermissionsNotGranted => 'الارم کی اجازت نہیں دی گئی تھی۔';
 
   @override
-  String get signOut => 'Sign out';
+  String get signOut => 'سائن آؤٹ کریں۔';
 
   @override
-  String get replayIntro => 'Replay intro';
+  String get replayIntro => 'انٹرو دوبارہ چلائیں۔';
 
   @override
-  String get taken => 'Taken';
+  String get taken => 'لیا';
 
   @override
-  String get tablet => 'Tablet';
+  String get tablet => 'گولی';
 
   @override
-  String get capsule => 'Capsule';
+  String get capsule => 'کیپسول';
 
   @override
-  String get syrup => 'Syrup';
+  String get syrup => 'شربت';
 
   @override
-  String get injection => 'Injection';
+  String get injection => 'انجکشن';
 
   @override
-  String get onceDaily => 'Once daily';
+  String get onceDaily => 'روزانہ ایک بار';
 
   @override
-  String get twiceDaily => 'Twice daily';
+  String get twiceDaily => 'روزانہ دو بار';
 
   @override
-  String get threeTimesDaily => 'Three times daily';
+  String get threeTimesDaily => 'روزانہ تین بار';
 
   @override
-  String get morning => 'Morning';
+  String get morning => 'صبح';
 
   @override
-  String get night => 'Night';
+  String get night => 'رات';
 
   @override
-  String get asPrescribed => 'As prescribed';
+  String get asPrescribed => 'جیسا کہ تجویز کیا گیا ہے۔';
 
   @override
   String get alarmPermissionDenied =>
-      'Allow notifications and exact alarms to schedule medicine alarms.';
+      'ادویات کے الارم کو شیڈول کرنے کے لیے اطلاعات اور عین الارم کو اجازت دیں۔';
 
   @override
-  String get signInToManageMedicines => 'Sign in to manage medicines.';
+  String get signInToManageMedicines =>
+      'ادویات کا انتظام کرنے کے لیے سائن ان کریں۔';
 
   @override
   String get signInAgainForHistory =>
-      'Sign in again to save this dose to history.';
+      'اس خوراک کو تاریخ میں محفوظ کرنے کے لیے دوبارہ سائن ان کریں۔';
 
   @override
   String get invalidMedicineRecord =>
-      'Medicine record is missing required fields.';
+      'میڈیسن ریکارڈ میں مطلوبہ فیلڈز غائب ہیں۔';
 
   @override
-  String get authInvalidCredentials => 'Email or password is incorrect.';
+  String get authInvalidCredentials => 'ای میل یا پاس ورڈ غلط ہے۔';
 
   @override
-  String get authEmailInUse => 'An account already exists for this email.';
+  String get authEmailInUse => 'اس ای میل کے لیے ایک اکاؤنٹ پہلے سے موجود ہے۔';
 
   @override
   String get authWeakPassword =>
-      'Choose a stronger password (at least 6 characters).';
+      'ایک مضبوط پاس ورڈ کا انتخاب کریں (کم از کم 6 حروف)۔';
 
   @override
-  String get networkError => 'Network error. Check your internet connection.';
+  String get networkError => 'نیٹ ورک کی خرابی۔ اپنا انٹرنیٹ کنکشن چیک کریں۔';
 
   @override
-  String get googleSignInCancelled => 'Google sign-in was cancelled.';
+  String get googleSignInCancelled => 'Google سائن ان منسوخ کر دیا گیا تھا۔';
 
   @override
-  String get signInUnavailable =>
-      'This sign-in option is not currently available.';
+  String get signInUnavailable => 'یہ سائن ان آپشن فی الحال دستیاب نہیں ہے۔';
 
   @override
   String get firebaseNotConfigured =>
-      'This feature is available after Firebase is configured.';
+      'یہ خصوصیت Firebase کے کنفیگر ہونے کے بعد دستیاب ہے۔';
 
   @override
-  String get authenticationFailed => 'Authentication failed. Please try again.';
+  String get authenticationFailed =>
+      'تصدیق ناکام ہوگئی۔ براہ کرم دوبارہ کوشش کریں۔';
 
   @override
   String medicinesRemaining(int count) {
-    return '$count left';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# باقی',
+      one: '# باقی',
+      zero: 'کچھ باقی نہیں',
+    );
+    return '$_temp0';
   }
 
   @override
   String stockCount(int count) {
-    return '$count remaining';
+    return '$count باقی ہے۔';
   }
 
   @override
   String scheduleEveryDays(int days) {
-    return 'Every $days days';
+    return 'ہر $days دن';
   }
 
   @override
   String courseDaysSummary(int days) {
-    return '$days-day course';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '# دن کا کورس',
+      one: '# دن کا کورس',
+      zero: '0 دن کا کورس',
+    );
+    return '$_temp0';
   }
 
   @override
   String unitsAdded(int units) {
-    return '$units units added';
+    String _temp0 = intl.Intl.pluralLogic(
+      units,
+      locale: localeName,
+      other: '# ایکائیاں شامل',
+      one: '# ایکائی شامل',
+      zero: '0 ایکائیاں شامل',
+    );
+    return '$_temp0';
   }
 
   @override
   String streakDays(int days) {
-    return '$days days';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '# دن',
+      one: '# دن',
+      zero: '0 دن',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -661,107 +691,107 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String saveMedicineFailed(String error) {
-    return 'Could not save medicine: $error';
+    return 'دوا کو محفوظ نہیں کیا جا سکا: $error';
   }
 
   @override
   String saveMedicineAlarmFailed(String error) {
-    return 'Medicine saved, but its alarm could not be scheduled: $error';
+    return 'دوا محفوظ ہو گئی، لیکن اس کا الارم شیڈول نہیں کیا جا سکا: $error';
   }
 
   @override
   String updateMedicineAlarmFailed(String error) {
-    return 'Medicine updated, but its alarm could not be scheduled: $error';
+    return 'دوا کو اپ ڈیٹ کر دیا گیا، لیکن اس کا الارم شیڈول نہیں کیا جا سکا: $error';
   }
 
   @override
   String deleteMedicineAlarmFailed(String error) {
-    return 'Medicine deleted, but other medicine alarms could not be refreshed: $error';
+    return 'دوا کو حذف کر دیا گیا، لیکن دیگر ادویات کے الارم کو تازہ نہیں کیا جا سکا: $error';
   }
 
   @override
   String restoreAlarmsFailed(String error) {
-    return 'Could not restore medicine alarms: $error';
+    return 'ادویات کے الارم کو بحال نہیں کیا جا سکا: $error';
   }
 
   @override
   String refreshAlarmsFailed(String error) {
-    return 'Could not refresh medicine alarms: $error';
+    return 'ادویات کے الارم کو ریفریش نہیں کیا جا سکا: $error';
   }
 
   @override
   String scheduleAlarmsFailed(String error) {
-    return 'Could not schedule medicine alarms: $error';
+    return 'ادویات کے الارم کو شیڈول نہیں کیا جا سکا: $error';
   }
 
   @override
   String saveDoseFailed(String error) {
-    return 'Could not save the dose to history: $error';
+    return 'خوراک کو تاریخ میں محفوظ نہیں کیا جا سکا: $error';
   }
 
   @override
   String authRequestFailed(String error) {
-    return 'Could not complete the request. $error';
+    return 'درخواست مکمل نہیں ہو سکی۔ $error';
   }
 
   @override
   String googleSignInFailed(String error) {
-    return 'Google sign-in failed. $error';
+    return 'Google سائن ان ناکام ہو گیا۔ $error';
   }
 
   @override
   String saveThemeFailed(String error) {
-    return 'Could not save theme: $error';
+    return 'تھیم محفوظ نہیں ہو سکی: $error';
   }
 
   @override
   String playAlarmTestFailed(String error) {
-    return 'Could not play alarm test: $error';
+    return 'الارم ٹیسٹ نہیں چل سکا: $error';
   }
 
   @override
   String enableAlarmsFailed(String error) {
-    return 'Could not enable alarms: $error';
+    return 'الارم کو فعال نہیں کیا جا سکا: $error';
   }
 
   @override
   String deleteMedicineConfirmation(String name) {
-    return '$name and all its reminders will be removed.';
+    return '$name اور اس کی تمام یاد دہانیاں ہٹا دی جائیں گی۔';
   }
 
   @override
-  String get systemDefault => 'System default';
+  String get systemDefault => 'سسٹم ڈیفالٹ';
 
   @override
   String get languageEnglish => 'English';
 
   @override
-  String get languageUrdu => '????';
+  String get languageUrdu => 'اردو';
 
   @override
-  String get languageArabic => '????';
+  String get languageArabic => 'العربية';
 
   @override
-  String get languageHindi => '????';
+  String get languageHindi => 'हिन्या';
 
   @override
-  String get languageSpanish => '???????';
+  String get languageSpanish => 'Español';
 
   @override
-  String get languageFrench => '????????';
+  String get languageFrench => 'Français';
 
   @override
-  String get language => 'Language';
+  String get language => 'زبان';
 
   @override
-  String get alarmTestTitle => 'MediReminder alarm test';
+  String get alarmTestTitle => 'میڈی ریمائنڈر الارم ٹیسٹ';
 
   @override
-  String get alarmTestBody => 'This is your configured alarm sound.';
+  String get alarmTestBody => 'یہ آپ کی ترتیب شدہ الارم کی آواز ہے۔';
 
   @override
   String alarmTimeForMedicine(String name) {
-    return 'Time for $name';
+    return '$name کا وقت';
   }
 
   @override
@@ -770,8 +800,14 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get alarmStop => 'Taken';
+  String get alarmStop => 'لیا';
 
   @override
-  String get alarmSnooze => 'Snooze 10 min';
+  String get alarmSnooze => '10 منٹ اسنوز کریں۔';
+
+  @override
+  String get offline => 'آف لائن';
+
+  @override
+  String get localOnly => 'صرف مقامی';
 }

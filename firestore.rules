@@ -9,6 +9,12 @@ service cloud.firestore {
       return data.keys().hasAll([
           'id', 'name', 'dosage', 'type', 'frequency', 'stock', 'times'
         ])
+        && data.keys().hasOnly([
+          'id', 'name', 'dosage', 'type', 'frequency', 'stock', 'times',
+          'notes', 'scheduleType', 'intervalDays', 'weekdays', 'startDate',
+          'endDate', 'courseDays', 'unitsPerDose', 'refillThresholdDays',
+          'refillNotified'
+        ])
         && data.id == medicineId
         && data.name is string && data.name.size() > 0 && data.name.size() <= 120
         && data.dosage is string && data.dosage.size() > 0 && data.dosage.size() <= 80
@@ -16,10 +22,16 @@ service cloud.firestore {
         && data.frequency is string && data.frequency.size() <= 200
         && data.stock is int && data.stock >= 0 && data.stock <= 1000000
         && data.times is list && data.times.size() > 0 && data.times.size() <= 20
-        && data.notes is string && data.notes.size() <= 1000
-        && data.unitsPerDose is int && data.unitsPerDose >= 1 && data.unitsPerDose <= 100000
-        && data.refillThresholdDays is int && data.refillThresholdDays >= 0 && data.refillThresholdDays <= 365
-        && data.scheduleType in ['daily', 'everyNDays', 'weekdays', 'course'];
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000))
+        && (!('unitsPerDose' in data) || (data.unitsPerDose is int && data.unitsPerDose >= 1 && data.unitsPerDose <= 100000))
+        && (!('refillThresholdDays' in data) || (data.refillThresholdDays is int && data.refillThresholdDays >= 0 && data.refillThresholdDays <= 365))
+        && (!('refillNotified' in data) || data.refillNotified is bool)
+        && (!('scheduleType' in data) || data.scheduleType in ['daily', 'everyNDays', 'weekdays', 'course'])
+        && (!('intervalDays' in data) || (data.intervalDays is int && data.intervalDays >= 1 && data.intervalDays <= 365))
+        && (!('weekdays' in data) || (data.weekdays is list && data.weekdays.size() <= 7))
+        && (!('startDate' in data) || data.startDate is string)
+        && (!('endDate' in data) || data.endDate == null || data.endDate is string)
+        && (!('courseDays' in data) || data.courseDays == null || (data.courseDays is int && data.courseDays >= 1 && data.courseDays <= 3650));
     }
 
     function validDose(data, recordId) {
@@ -32,6 +44,10 @@ service cloud.firestore {
         && data.dosage is string && data.dosage.size() > 0 && data.dosage.size() <= 80
         && data.scheduledAt is string
         && data.status in ['Taken', 'Missed', 'Skipped', 'Unknown']
+        && data.keys().hasOnly([
+          'id', 'medicineId', 'medicineName', 'dosage', 'scheduledAt',
+          'status', 'skipReason'
+        ])
         && (!('skipReason' in data) || data.skipReason == null || (data.skipReason is string && data.skipReason.size() <= 300));
     }
 

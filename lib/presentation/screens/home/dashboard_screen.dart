@@ -23,6 +23,7 @@ class DashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<MedicineProvider>();
+    final historyProvider = context.watch<DoseHistoryProvider>();
     final auth = context.watch<AuthProvider>();
     final now = DateTime.now();
     final upcoming = _upcomingDoses(provider.medicines, now);
@@ -48,8 +49,13 @@ class DashboardScreen extends StatelessWidget {
             ),
           ),
           SyncStatusIndicator(
-            syncing: provider.isSyncing ||
-                context.watch<DoseHistoryProvider>().isSyncing,
+            status: provider.isSyncing || historyProvider.isSyncing
+                ? SyncStatus.syncing
+                : provider.isOffline || historyProvider.isOffline
+                ? SyncStatus.offline
+                : !provider.firebaseAvailable
+                ? SyncStatus.local
+                : SyncStatus.synced,
           ),
         ],
       ),
