@@ -135,3 +135,19 @@ phones.
 - Static analysis: `flutter analyze`
 - Tests: `flutter test`
 - Android debug APK: `flutter build apk --debug`
+
+## Phase 2 core features
+
+- Medicines support daily, every-N-days, selected-weekday, and fixed-course
+  schedules with inclusive start and end dates. Existing medicine maps default
+  to daily schedules and keep legacy frequency text readable.
+- Schedule calculations drive dashboard reminders and Android/iOS alarm dates.
+- Dose history records Taken, Missed, and Skipped states. Missed doses are
+  detected after a 60-minute grace period, over a seven-day lookback, without
+  creating duplicate records.
+- Taken doses decrement stock by the configured units per dose. Reversing a
+  Taken status restores stock; repeated status updates do not apply stock twice.
+- Low stock appears on medicine and dashboard tiles, and one next-morning refill
+  notification is scheduled per low-stock episode.
+- Local medicine and dose updates use a shared serialized storage transaction;
+  Firestore dose and stock updates use a transaction.

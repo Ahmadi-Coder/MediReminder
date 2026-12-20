@@ -37,7 +37,7 @@ void main() {
     final medicineProvider = MedicineProvider(firebaseAvailable: false)
       ..connect(provider);
     final historyProvider = DoseHistoryProvider(firebaseAvailable: false)
-      ..connect(provider);
+      ..connect(provider, medicineProvider);
     final settingsProvider = SettingsProvider()..connect(medicineProvider);
     addTearDown(medicineProvider.dispose);
     addTearDown(historyProvider.dispose);

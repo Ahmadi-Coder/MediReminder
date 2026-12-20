@@ -77,6 +77,7 @@ class AppStrings {
       'Add a medicine and set its reminder time to see it here.';
   static const today = 'Today';
   static const tomorrow = 'Tomorrow';
+  static const yesterday = 'Yesterday';
   static const goodMorning = 'Good morning';
   static const goodAfternoon = 'Good afternoon';
   static const goodEvening = 'Good evening';
@@ -90,6 +91,48 @@ class AppStrings {
   static const stock = 'Stock';
   static const notes = 'Notes';
   static const frequency = 'Frequency';
+  static const schedule = 'Schedule';
+  static const daily = 'Every day';
+  static const everyNDays = 'Every N days';
+  static const selectedWeekdays = 'Selected weekdays';
+  static const fixedCourse = 'Fixed course';
+  static const intervalDays = 'Interval in days';
+  static const selectWeekdays = 'Select weekdays';
+  static const startDate = 'Start date';
+  static const endDate = 'End date';
+  static const courseLength = 'Course length in days';
+  static const unitsPerDose = 'Units per dose';
+  static const refillThresholdDays = 'Low stock threshold (days)';
+  static const mondayShort = 'Mon';
+  static const tuesdayShort = 'Tue';
+  static const wednesdayShort = 'Wed';
+  static const thursdayShort = 'Thu';
+  static const fridayShort = 'Fri';
+  static const saturdayShort = 'Sat';
+  static const sundayShort = 'Sun';
+  static const scheduleInvalidDateRange =
+      'End date must be on or after the start date.';
+  static const scheduleSelectWeekdayError = 'Select at least one weekday.';
+  static const scheduleIntervalError = 'Interval must be at least 2 days.';
+  static const refillStock = 'Refill / add stock';
+  static const refillAmount = 'Amount to add';
+  static const refill = 'Add stock';
+  static const lowStock = 'Low stock';
+  static const markTaken = 'Mark taken';
+  static const markSkipped = 'Skip dose';
+  static const markMissed = 'Mark missed';
+  static const skipReason = 'Reason (optional)';
+  static const reasonSideEffects = 'Side effects';
+  static const reasonRanOut = 'Ran out';
+  static const reasonDoctorAdvised = 'Doctor advised';
+  static const statusAll = 'All';
+  static const statusMissed = 'Missed';
+  static const statusSkipped = 'Skipped';
+  static const statusTaken = 'Taken';
+  static const markTakenConfirmation = 'Mark this dose as taken?';
+  static const doseActions = 'Dose actions';
+  static const noReason = 'No reason';
+  static const noMatchingDoseHistory = 'No doses match this filter.';
   static const notesOptional = 'Notes (optional)';
   static const addTime = 'Add time';
   static const saveMedicine = 'Save medicine';
@@ -159,6 +202,9 @@ class AppStrings {
 
   static String medicinesRemaining(int count) => '$count left';
   static String stockCount(int count) => '$count remaining';
+  static String scheduleEveryDays(int days) => 'Every $days days';
+  static String courseDaysSummary(int days) => '$days-day course';
+  static String unitsAdded(int units) => '$units units added';
   static String volumePercent(int percent) => '$percent%';
   static String saveMedicineFailed(Object error) =>
       'Could not save medicine: $error';

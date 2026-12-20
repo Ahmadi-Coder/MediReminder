@@ -1,12 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/greeting.dart';
-import '../../../core/utils/medicine_time.dart';
 import '../../../domain/entities/medicine.dart';
+import '../../../domain/entities/dose_record.dart';
+import '../../../domain/services/missed_dose_detector.dart';
+import '../../../domain/scheduling/dose_schedule.dart';
+import '../../../domain/services/stock_calculator.dart';
 import '../../../core/app_strings.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/medicine_provider.dart';
+import '../../providers/dose_history_provider.dart';
 import '../../routes.dart';
 import '../../widgets/profile_avatar.dart';
 import '../../widgets/home_stat_card.dart';
@@ -21,10 +26,13 @@ class DashboardScreen extends StatelessWidget {
     final now = DateTime.now();
     final upcoming = _upcomingDoses(provider.medicines, now);
     final nextDose = upcoming.isEmpty ? null : upcoming.first;
-    final dailyDoseCount = provider.medicines.fold<int>(
-      0,
-      (total, medicine) => total + medicine.times.length,
-    );
+    final dailyDoseCount = provider.medicines
+        .fold<double>(
+          0,
+          (total, medicine) =>
+              total + const DoseSchedule().dosesPerDayAverage(medicine),
+        )
+        .round();
 
     return Scaffold(
       appBar: AppBar(
@@ -130,7 +138,9 @@ class DashboardScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           Text(
-            upcoming.isEmpty ? AppStrings.yourSchedule : AppStrings.upcomingReminders,
+            upcoming.isEmpty
+                ? AppStrings.yourSchedule
+                : AppStrings.upcomingReminders,
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 10),
@@ -184,9 +194,28 @@ class DashboardScreen extends StatelessWidget {
                   ),
                   subtitle: Text(
                     '${dose.medicine.dosage} · '
-                    '${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(dose.scheduledAt))}',
+                    '${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(dose.scheduledAt))}'
+                    '${const StockCalculator().isLowStock(dose.medicine) ? ' · ${AppStrings.lowStock}' : ''}',
                   ),
-                  trailing: Text(_doseDateLabel(dose.scheduledAt, now)),
+                  trailing: PopupMenuButton<DoseStatus>(
+                    tooltip: AppStrings.doseActions,
+                    onSelected: (status) {
+                      final record = _toRecord(dose);
+                      context.read<DoseHistoryProvider>().setDoseStatus(
+                        record.copyWith(status: status),
+                      );
+                    },
+                    itemBuilder: (context) => [
+                      const PopupMenuItem(
+                        value: DoseStatus.taken,
+                        child: Text(AppStrings.markTaken),
+                      ),
+                      const PopupMenuItem(
+                        value: DoseStatus.skipped,
+                        child: Text(AppStrings.markSkipped),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -196,25 +225,33 @@ class DashboardScreen extends StatelessWidget {
   }
 }
 
-
 typedef _UpcomingDose = ({Medicine medicine, DateTime scheduledAt});
 
 List<_UpcomingDose> _upcomingDoses(List<Medicine> medicines, DateTime now) {
   final doses = <_UpcomingDose>[];
-  for (var dayOffset = 0; dayOffset < 2; dayOffset++) {
-    final date = DateTime(now.year, now.month, now.day + dayOffset);
-    for (final medicine in medicines) {
-      for (final time in medicine.times) {
-        final scheduledAt = MedicineTime.onDate(time, date);
-        if (scheduledAt != null && scheduledAt.isAfter(now)) {
-          doses.add((medicine: medicine, scheduledAt: scheduledAt));
-        }
+  for (final medicine in medicines) {
+    for (final scheduledAt in const DoseSchedule().dosesBetween(
+      medicine,
+      now,
+      now.add(const Duration(days: 2)),
+    )) {
+      if (scheduledAt.isAfter(now)) {
+        doses.add((medicine: medicine, scheduledAt: scheduledAt));
       }
     }
   }
   doses.sort((left, right) => left.scheduledAt.compareTo(right.scheduledAt));
   return doses.take(4).toList();
 }
+
+DoseRecord _toRecord(_UpcomingDose dose) => DoseRecord(
+  id: doseRecordId(dose.medicine.id, dose.scheduledAt),
+  medicineId: dose.medicine.id,
+  medicineName: dose.medicine.name,
+  dosage: dose.medicine.dosage,
+  scheduledAt: dose.scheduledAt,
+  status: DoseStatus.taken,
+);
 
 String _doseDateLabel(DateTime dose, DateTime now) {
   if (dose.year == now.year && dose.month == now.month && dose.day == now.day) {

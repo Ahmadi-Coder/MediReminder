@@ -1,3 +1,24 @@
+enum DoseStatus { taken, missed, skipped, unknown }
+
+extension DoseStatusValue on DoseStatus {
+  String get storageValue => switch (this) {
+    DoseStatus.taken => 'Taken',
+    DoseStatus.missed => 'Missed',
+    DoseStatus.skipped => 'Skipped',
+    DoseStatus.unknown => 'Unknown',
+  };
+
+  static DoseStatus parse(Object? value) {
+    final normalized = value?.toString().trim().toLowerCase();
+    return switch (normalized) {
+      'taken' => DoseStatus.taken,
+      'missed' => DoseStatus.missed,
+      'skipped' => DoseStatus.skipped,
+      _ => DoseStatus.unknown,
+    };
+  }
+}
+
 class DoseRecord {
   const DoseRecord({
     required this.id,
@@ -6,6 +27,7 @@ class DoseRecord {
     required this.dosage,
     required this.scheduledAt,
     required this.status,
+    this.skipReason,
   });
 
   final String id;
@@ -13,23 +35,42 @@ class DoseRecord {
   final String medicineName;
   final String dosage;
   final DateTime scheduledAt;
-  final String status;
+  final DoseStatus status;
+  final String? skipReason;
 
-  Map<String, Object> toMap() => {
+  Map<String, dynamic> toMap() => {
     'id': id,
     'medicineId': medicineId,
     'medicineName': medicineName,
     'dosage': dosage,
     'scheduledAt': scheduledAt.toIso8601String(),
-    'status': status,
+    'status': status.storageValue,
+    'skipReason': skipReason,
   };
 
   factory DoseRecord.fromMap(Map<String, dynamic> map) => DoseRecord(
-    id: map['id'] as String,
-    medicineId: map['medicineId'] as String,
-    medicineName: map['medicineName'] as String,
-    dosage: map['dosage'] as String,
-    scheduledAt: DateTime.parse(map['scheduledAt'] as String),
-    status: map['status'] as String,
+    id: map['id']?.toString() ?? '',
+    medicineId: map['medicineId']?.toString() ?? '',
+    medicineName: map['medicineName']?.toString() ?? '',
+    dosage: map['dosage']?.toString() ?? '',
+    scheduledAt:
+        DateTime.tryParse(map['scheduledAt']?.toString() ?? '') ??
+        DateTime.fromMillisecondsSinceEpoch(0),
+    status: DoseStatusValue.parse(map['status']),
+    skipReason: map['skipReason']?.toString(),
+  );
+
+  DoseRecord copyWith({
+    DoseStatus? status,
+    String? skipReason,
+    bool clearSkipReason = false,
+  }) => DoseRecord(
+    id: id,
+    medicineId: medicineId,
+    medicineName: medicineName,
+    dosage: dosage,
+    scheduledAt: scheduledAt,
+    status: status ?? this.status,
+    skipReason: clearSkipReason ? null : skipReason ?? this.skipReason,
   );
 }

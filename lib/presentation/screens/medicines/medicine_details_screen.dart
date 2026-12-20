@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../../../core/utils/dose_time.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/app_strings.dart';
 import '../../../domain/entities/medicine.dart';
+import '../../../domain/services/stock_calculator.dart';
 import '../../providers/medicine_provider.dart';
 import '../../routes.dart';
 import '../../widgets/detail_tile.dart';
@@ -14,6 +16,13 @@ class MedicineDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final currentMedicine =
+        context
+            .watch<MedicineProvider>()
+            .medicines
+            .where((item) => item.id == medicine.id)
+            .firstOrNull ??
+        medicine;
     return Scaffold(
       appBar: AppBar(title: const Text(AppStrings.medicineDetails)),
       body: ListView(
@@ -35,14 +44,14 @@ class MedicineDetailsScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    medicine.name,
+                    currentMedicine.name,
                     style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
                   Text(
-                    '${medicine.dosage} · ${medicine.type}',
+                    '${currentMedicine.dosage} · ${currentMedicine.type}',
                     style: const TextStyle(color: AppTheme.muted),
                   ),
                 ],
@@ -50,10 +59,13 @@ class MedicineDetailsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          DetailTile(label: AppStrings.frequency, value: medicine.frequency),
+          DetailTile(
+            label: AppStrings.frequency,
+            value: currentMedicine.frequency,
+          ),
           DetailTile(
             label: AppStrings.reminderTimes,
-            value: medicine.times
+            value: currentMedicine.times
                 .map((time) {
                   final parsed = DoseTime.fromStorageString(time);
                   if (parsed == null) return time;
@@ -64,18 +76,67 @@ class MedicineDetailsScreen extends StatelessWidget {
                 })
                 .join(', '),
           ),
-          DetailTile(label: AppStrings.stock, value: AppStrings.stockCount(medicine.stock)),
+          DetailTile(
+            label: AppStrings.stock,
+            value: AppStrings.stockCount(currentMedicine.stock),
+          ),
+          if (const StockCalculator().isLowStock(currentMedicine))
+            const ListTile(
+              leading: Icon(Icons.warning_amber_rounded, color: Colors.orange),
+              title: Text(AppStrings.lowStock),
+            ),
           DetailTile(
             label: AppStrings.notes,
-            value: medicine.notes.isEmpty ? AppStrings.none : medicine.notes,
+            value: currentMedicine.notes.isEmpty
+                ? AppStrings.none
+                : currentMedicine.notes,
           ),
           const SizedBox(height: 16),
           ElevatedButton.icon(
-            onPressed: () =>
-                Navigator.of(context)
-                    .pushNamed(AppRoutes.editMedicine, arguments: medicine),
+            onPressed: () => Navigator.of(context)
+                .pushNamed(AppRoutes.editMedicine, arguments: currentMedicine),
             icon: const Icon(Icons.edit),
             label: const Text(AppStrings.editMedicine),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: () async {
+              final amount = TextEditingController(text: '1');
+              final picked = await showDialog<int>(
+                context: context,
+                builder: (dialogContext) => AlertDialog(
+                  title: const Text(AppStrings.refillStock),
+                  content: TextField(
+                    controller: amount,
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(
+                      labelText: AppStrings.refillAmount,
+                    ),
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.of(dialogContext).pop(),
+                      child: const Text(AppStrings.cancel),
+                    ),
+                    FilledButton(
+                      onPressed: () =>
+                          Navigator.of(dialogContext)
+                              .pop(int.tryParse(amount.text)),
+                      child: const Text(AppStrings.refill),
+                    ),
+                  ],
+                ),
+              );
+              amount.dispose();
+              if (picked != null && picked > 0 && context.mounted) {
+                await context.read<MedicineProvider>().addStock(
+                  currentMedicine.id,
+                  picked,
+                );
+              }
+            },
+            icon: const Icon(Icons.add_box_outlined),
+            label: const Text(AppStrings.refillStock),
           ),
           const SizedBox(height: 10),
           OutlinedButton.icon(
@@ -89,7 +150,7 @@ class MedicineDetailsScreen extends StatelessWidget {
                 builder: (dialogContext) => AlertDialog(
                   title: const Text(AppStrings.deleteMedicineQuestion),
                   content: Text(
-                    AppStrings.deleteMedicineConfirmation(medicine.name),
+                    AppStrings.deleteMedicineConfirmation(currentMedicine.name),
                   ),
                   actions: [
                     TextButton(
@@ -104,7 +165,9 @@ class MedicineDetailsScreen extends StatelessWidget {
                 ),
               );
               if (confirmed == true && context.mounted) {
-                await context.read<MedicineProvider>().deleteMedicine(medicine.id);
+                await context.read<MedicineProvider>().deleteMedicine(
+                  currentMedicine.id,
+                );
                 if (context.mounted) Navigator.of(context).pop();
               }
             },

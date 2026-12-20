@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../../../core/utils/dose_time.dart';
 import '../../../core/app_strings.dart';
 import '../../../domain/entities/medicine.dart';
 import '../../providers/medicine_provider.dart';
+import '../../widgets/medicine_schedule_editor.dart';
 
 class AddMedicineScreen extends StatefulWidget {
   const AddMedicineScreen({super.key, this.medicine});
@@ -19,8 +21,15 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
   late final TextEditingController dosage;
   late final TextEditingController stock;
   late final TextEditingController notes;
+  late final TextEditingController interval;
+  late final TextEditingController courseLength;
+  late final TextEditingController unitsPerDose;
+  late final TextEditingController refillDays;
   String type = AppStrings.tablet;
-  String frequency = AppStrings.onceDaily;
+  ScheduleType scheduleType = ScheduleType.daily;
+  DateTime startDate = DateTime.now();
+  DateTime? endDate;
+  final weekdays = <int>{};
   final times = <String>[const DoseTime(hour: 8, minute: 0).toStorageString()];
 
   @override
@@ -30,9 +39,20 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
     dosage = TextEditingController(text: widget.medicine?.dosage);
     stock = TextEditingController(text: widget.medicine?.stock.toString());
     notes = TextEditingController(text: widget.medicine?.notes);
+    interval = TextEditingController(text: '2');
+    courseLength = TextEditingController(text: '7');
+    unitsPerDose = TextEditingController(text: '1');
+    refillDays = TextEditingController(text: '3');
     if (widget.medicine != null) {
       type = widget.medicine!.type;
-      frequency = widget.medicine!.frequency;
+      scheduleType = widget.medicine!.scheduleType;
+      startDate = widget.medicine!.startDate;
+      endDate = widget.medicine!.endDate;
+      interval.text = widget.medicine!.intervalDays.toString();
+      courseLength.text = (widget.medicine!.courseDays ?? 7).toString();
+      unitsPerDose.text = widget.medicine!.unitsPerDose.toString();
+      refillDays.text = widget.medicine!.refillThresholdDays.toString();
+      weekdays.addAll(widget.medicine!.weekdays);
       times
         ..clear()
         ..addAll(
@@ -42,6 +62,61 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
           ),
         );
     }
+  }
+
+  void _showError(String message) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  String _scheduleSummary(DateTime? until) {
+    final weekdayLabels = [
+      AppStrings.mondayShort,
+      AppStrings.tuesdayShort,
+      AppStrings.wednesdayShort,
+      AppStrings.thursdayShort,
+      AppStrings.fridayShort,
+      AppStrings.saturdayShort,
+      AppStrings.sundayShort,
+    ];
+    final base = switch (scheduleType) {
+      ScheduleType.daily => AppStrings.daily,
+      ScheduleType.everyNDays => AppStrings.scheduleEveryDays(
+        int.tryParse(interval.text) ?? 2,
+      ),
+      ScheduleType.weekdays =>
+        weekdays.map((day) => weekdayLabels[day - 1]).join(', '),
+      ScheduleType.course => AppStrings.courseDaysSummary(
+        int.tryParse(courseLength.text) ?? 7,
+      ),
+    };
+    final timeLabels = times
+        .map((time) {
+          final parsed = DoseTime.fromStorageString(time);
+          return parsed == null
+              ? time
+              : MaterialLocalizations.of(context).formatTimeOfDay(
+                  TimeOfDay(hour: parsed.hour, minute: parsed.minute),
+                );
+        })
+        .join(', ');
+    final end = until == null
+        ? ''
+        : ' · ${AppStrings.endDate}: ${MaterialLocalizations.of(context).formatMediumDate(until)}';
+    return '$base · $timeLabels$end';
+  }
+
+  @override
+  void dispose() {
+    name.dispose();
+    dosage.dispose();
+    stock.dispose();
+    notes.dispose();
+    interval.dispose();
+    courseLength.dispose();
+    unitsPerDose.dispose();
+    refillDays.dispose();
+    super.dispose();
   }
 
   @override
@@ -56,22 +131,26 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
         children: [
           TextField(
             controller: name,
-            decoration: const InputDecoration(labelText: AppStrings.medicineName),
+            decoration: const InputDecoration(
+              labelText: AppStrings.medicineName,
+            ),
           ),
           const SizedBox(height: 14),
           DropdownButtonFormField<String>(
             initialValue: type,
             decoration: const InputDecoration(labelText: AppStrings.type),
-            items: [
-                  AppStrings.tablet,
-                  AppStrings.capsule,
-                  AppStrings.syrup,
-                  AppStrings.injection,
-                ]
-                .map(
-                  (value) => DropdownMenuItem(value: value, child: Text(value)),
-                )
-                .toList(),
+            items:
+                [
+                      AppStrings.tablet,
+                      AppStrings.capsule,
+                      AppStrings.syrup,
+                      AppStrings.injection,
+                    ]
+                    .map(
+                      (value) =>
+                          DropdownMenuItem(value: value, child: Text(value)),
+                    )
+                    .toList(),
             onChanged: (value) => setState(() => type = value!),
           ),
           const SizedBox(height: 14),
@@ -80,7 +159,9 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
               Expanded(
                 child: TextField(
                   controller: dosage,
-                  decoration: const InputDecoration(labelText: AppStrings.dosage),
+                  decoration: const InputDecoration(
+                    labelText: AppStrings.dosage,
+                  ),
                 ),
               ),
               const SizedBox(width: 12),
@@ -88,29 +169,33 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
                 child: TextField(
                   controller: stock,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(labelText: AppStrings.stock),
+                  decoration: const InputDecoration(
+                    labelText: AppStrings.stock,
+                  ),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 14),
-          DropdownButtonFormField<String>(
-            initialValue: frequency,
-            decoration: const InputDecoration(labelText: AppStrings.frequency),
-            items:
-                [
-                      AppStrings.onceDaily,
-                      AppStrings.twiceDaily,
-                      AppStrings.threeTimesDaily,
-                      AppStrings.morning,
-                      AppStrings.night,
-                    ]
-                    .map(
-                      (value) =>
-                          DropdownMenuItem(value: value, child: Text(value)),
-                    )
-                    .toList(),
-            onChanged: (value) => setState(() => frequency = value!),
+          MedicineScheduleEditor(
+            scheduleType: scheduleType,
+            interval: interval,
+            courseLength: courseLength,
+            unitsPerDose: unitsPerDose,
+            refillDays: refillDays,
+            startDate: startDate,
+            endDate: endDate,
+            weekdays: weekdays,
+            onTypeChanged: (value) => setState(() => scheduleType = value),
+            onWeekdayChanged: (change) => setState(() {
+              if (change.$2) {
+                weekdays.add(change.$1);
+              } else {
+                weekdays.remove(change.$1);
+              }
+            }),
+            onStartDateChanged: (value) => setState(() => startDate = value),
+            onEndDateChanged: (value) => setState(() => endDate = value),
           ),
           const SizedBox(height: 18),
           Row(
@@ -163,7 +248,9 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
           const SizedBox(height: 14),
           TextField(
             controller: notes,
-            decoration: const InputDecoration(labelText: AppStrings.notesOptional),
+            decoration: const InputDecoration(
+              labelText: AppStrings.notesOptional,
+            ),
             maxLines: 2,
           ),
           const SizedBox(height: 20),
@@ -179,7 +266,35 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
                       );
                       return;
                     }
+                    final intervalValue = int.tryParse(interval.text) ?? 0;
+                    final courseValue = int.tryParse(courseLength.text) ?? 0;
+                    if (scheduleType == ScheduleType.everyNDays &&
+                        intervalValue < 2) {
+                      _showError(AppStrings.scheduleIntervalError);
+                      return;
+                    }
+                    if (scheduleType == ScheduleType.weekdays &&
+                        weekdays.isEmpty) {
+                      _showError(AppStrings.scheduleSelectWeekdayError);
+                      return;
+                    }
+                    if (scheduleType == ScheduleType.course &&
+                        courseValue < 1) {
+                      _showError(AppStrings.courseLength);
+                      return;
+                    }
+                    if (endDate != null && endDate!.isBefore(startDate)) {
+                      _showError(AppStrings.scheduleInvalidDateRange);
+                      return;
+                    }
                     setState(() => saving = true);
+                    final computedEnd = scheduleType == ScheduleType.course
+                        ? DateTime(
+                            startDate.year,
+                            startDate.month,
+                            startDate.day + courseValue - 1,
+                          )
+                        : endDate;
                     final medicine = Medicine(
                       id:
                           widget.medicine?.id ??
@@ -189,10 +304,24 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
                           ? AppStrings.asPrescribed
                           : dosage.text.trim(),
                       type: type,
-                      frequency: frequency,
+                      frequency: _scheduleSummary(computedEnd),
                       stock: int.tryParse(stock.text) ?? 0,
                       times: times,
                       notes: notes.text.trim(),
+                      scheduleType: scheduleType,
+                      intervalDays: scheduleType == ScheduleType.everyNDays
+                          ? intervalValue
+                          : 1,
+                      weekdays: weekdays.toList()..sort(),
+                      startDate: startDate,
+                      endDate: computedEnd,
+                      courseDays: scheduleType == ScheduleType.course
+                          ? courseValue
+                          : null,
+                      unitsPerDose: (int.tryParse(unitsPerDose.text) ?? 1)
+                          .clamp(1, 100000),
+                      refillThresholdDays: (int.tryParse(refillDays.text) ?? 3)
+                          .clamp(0, 365),
                     );
                     final provider = context.read<MedicineProvider>();
                     final messenger = ScaffoldMessenger.of(context);
@@ -214,7 +343,10 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
                           SnackBar(
                             content: Text(
                               AppStrings.saveMedicineFailed(
-                                error.toString().replaceFirst('Bad state: ', ''),
+                                error.toString().replaceFirst(
+                                  'Bad state: ',
+                                  '',
+                                ),
                               ),
                             ),
                           ),
@@ -231,7 +363,9 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : Text(
-                    isEdit ? AppStrings.updateMedicine : AppStrings.saveMedicine,
+                    isEdit
+                        ? AppStrings.updateMedicine
+                        : AppStrings.saveMedicine,
                   ),
           ),
         ],

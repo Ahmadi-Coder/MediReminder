@@ -76,11 +76,15 @@ Future<void> main() async {
           create: (_) => MedicineProvider(firebaseAvailable: firebaseAvailable),
           update: (_, auth, medicine) => medicine!..connect(auth),
         ),
-        ChangeNotifierProxyProvider<AuthProvider, DoseHistoryProvider>(
-          create: (_) => DoseHistoryProvider(
-            firebaseAvailable: firebaseAvailable,
-          ),
-          update: (_, auth, history) => history!..connect(auth),
+        ChangeNotifierProxyProvider2<
+          AuthProvider,
+          MedicineProvider,
+          DoseHistoryProvider
+        >(
+          create: (_) =>
+              DoseHistoryProvider(firebaseAvailable: firebaseAvailable),
+          update: (_, auth, medicines, history) =>
+              history!..connect(auth, medicines),
         ),
         ChangeNotifierProxyProvider<MedicineProvider, SettingsProvider>(
           create: (_) => SettingsProvider()..initialize(),

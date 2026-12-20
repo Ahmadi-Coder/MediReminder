@@ -9,6 +9,7 @@ import '../../data/repositories/firestore_medicine_repository.dart';
 import '../../data/repositories/local_medicine_repository.dart';
 import '../../domain/entities/medicine.dart';
 import '../../domain/repositories/medicine_repository.dart';
+import '../../domain/services/stock_calculator.dart';
 import 'auth_provider.dart';
 
 class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
@@ -21,6 +22,8 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
   bool alarmPermissionsGranted = false;
   String? alarmSetupError;
   List<Medicine> medicines = [];
+  final StockCalculator _stockCalculator = const StockCalculator();
+  bool _reconcilingRefills = false;
 
   void connect(AuthProvider auth) {
     final nextUserId = auth.isSignedIn ? auth.userId : null;
@@ -60,8 +63,9 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> _loadAndSchedule() async {
+    await refreshData();
     final repository = _repository;
-    medicines = repository == null ? [] : await repository.getMedicines();
+    medicines = repository == null ? [] : medicines;
     alarmPermissionsGranted = await NotificationService.instance
         .hasRequiredPermissions();
     if (medicines.isNotEmpty && alarmPermissionsGranted) {
@@ -72,6 +76,40 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
       }
     }
     notifyListeners();
+  }
+
+  Future<void> refreshData() async {
+    medicines = await _repository?.getMedicines() ?? [];
+    await _reconcileRefillAlerts();
+    notifyListeners();
+  }
+
+  Future<void> _reconcileRefillAlerts() async {
+    final repository = _repository;
+    if (repository == null || _reconcilingRefills) return;
+    _reconcilingRefills = true;
+    try {
+      var changed = false;
+      for (final medicine in medicines) {
+        final low = _stockCalculator.isLowStock(medicine);
+        if (low && !medicine.refillNotified) {
+          await NotificationService.instance.scheduleRefillReminder(medicine);
+          await repository.updateMedicine(
+            medicine.copyWith(refillNotified: true),
+          );
+          changed = true;
+        } else if (!low && medicine.refillNotified) {
+          await NotificationService.instance.cancelRefillReminder(medicine.id);
+          await repository.updateMedicine(
+            medicine.copyWith(refillNotified: false),
+          );
+          changed = true;
+        }
+      }
+      if (changed) medicines = await repository.getMedicines();
+    } finally {
+      _reconcilingRefills = false;
+    }
   }
 
   @override
@@ -120,17 +158,17 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
     }
     alarmPermissionsGranted = false;
     notifyListeners();
-    throw StateError(
-      AppStrings.alarmPermissionDenied,
-    );
+    throw StateError(AppStrings.alarmPermissionDenied);
   }
 
   Future<String?> addMedicine(Medicine medicine) async {
     await _requireAlarmPermissions();
     final repository = _repository;
-    if (repository == null) throw StateError(AppStrings.signInToManageMedicines);
+    if (repository == null) {
+      throw StateError(AppStrings.signInToManageMedicines);
+    }
     await repository.addMedicine(medicine);
-    medicines = await repository.getMedicines();
+    await refreshData();
     String? warning;
     try {
       await NotificationService.instance.scheduleMedicines(medicines);
@@ -146,9 +184,11 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
   Future<String?> updateMedicine(Medicine medicine) async {
     await _requireAlarmPermissions();
     final repository = _repository;
-    if (repository == null) throw StateError(AppStrings.signInToManageMedicines);
+    if (repository == null) {
+      throw StateError(AppStrings.signInToManageMedicines);
+    }
     await repository.updateMedicine(medicine);
-    medicines = await repository.getMedicines();
+    await refreshData();
     String? warning;
     try {
       await NotificationService.instance.scheduleMedicines(medicines);
@@ -163,9 +203,12 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> deleteMedicine(String id) async {
     final repository = _repository;
-    if (repository == null) throw StateError(AppStrings.signInToManageMedicines);
+    if (repository == null) {
+      throw StateError(AppStrings.signInToManageMedicines);
+    }
     await repository.deleteMedicine(id);
-    medicines = await repository.getMedicines();
+    await NotificationService.instance.cancelRefillReminder(id);
+    await refreshData();
     notifyListeners();
     try {
       await NotificationService.instance.cancelMedicine(id);
@@ -175,6 +218,23 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
       alarmSetupError = AppStrings.deleteMedicineAlarmFailed(error);
     }
     notifyListeners();
+  }
+
+  Future<void> addStock(String medicineId, int units) async {
+    if (units <= 0) return;
+    final repository = _repository;
+    if (repository == null) {
+      throw StateError(AppStrings.signInToManageMedicines);
+    }
+    final medicine = medicines
+        .where((item) => item.id == medicineId)
+        .firstOrNull;
+    if (medicine == null) return;
+    await repository.updateMedicine(
+      medicine.copyWith(stock: medicine.stock + units, refillNotified: false),
+    );
+    await NotificationService.instance.cancelRefillReminder(medicineId);
+    await refreshData();
   }
 
   @override

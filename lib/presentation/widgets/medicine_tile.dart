@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../domain/entities/medicine.dart';
+import '../../domain/services/stock_calculator.dart';
 import '../../core/app_strings.dart';
 
 class MedicineTile extends StatelessWidget {
@@ -28,9 +30,20 @@ class MedicineTile extends StatelessWidget {
           style: const TextStyle(fontWeight: FontWeight.w500),
         ),
         subtitle: Text('${medicine.dosage} · ${medicine.frequency}'),
-        trailing: Text(
-          AppStrings.medicinesRemaining(medicine.stock),
-          style: const TextStyle(color: AppTheme.muted, fontSize: 12),
+        trailing: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Text(
+              AppStrings.medicinesRemaining(medicine.stock),
+              style: const TextStyle(color: AppTheme.muted, fontSize: 12),
+            ),
+            if (const StockCalculator().isLowStock(medicine))
+              const Text(
+                AppStrings.lowStock,
+                style: TextStyle(color: Colors.deepOrange, fontSize: 11),
+              ),
+          ],
         ),
       ),
     );

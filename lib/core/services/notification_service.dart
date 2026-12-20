@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:math' as math;
 
 import 'package:alarm/alarm.dart';
 import 'package:flutter/foundation.dart';
@@ -14,12 +13,15 @@ import 'package:timezone/timezone.dart' as tz;
 import '../../core/utils/medicine_time.dart';
 import '../../domain/entities/alarm_sound_settings.dart';
 import '../../domain/entities/medicine.dart';
+import '../../domain/services/missed_dose_detector.dart';
+import '../../domain/scheduling/dose_schedule.dart';
 
 class NotificationService {
   NotificationService._();
   static final instance = NotificationService._();
 
   static const _alarmPayloadPrefix = 'medireminder-v1|';
+  static const _doseNotificationPayloadPrefix = 'medireminder-dose|';
   static const _maxPendingAlarms = 450;
   static const _maxHorizonDays = 30;
 
@@ -153,11 +155,50 @@ class NotificationService {
       return;
     }
 
+    final pending = await _plugin.pendingNotificationRequests();
+    for (final request in pending) {
+      if (request.payload?.startsWith(_doseNotificationPayloadPrefix) == true) {
+        await _plugin.cancel(request.id);
+      }
+    }
     for (final medicine in medicines) {
-      await cancelMedicine(medicine.id);
       await _scheduleIosMedicine(medicine);
     }
   }
+
+  Future<void> scheduleRefillReminder(Medicine medicine) async {
+    if (kIsWeb) return;
+    final now = tz.TZDateTime.now(tz.local);
+    var reminder = tz.TZDateTime(tz.local, now.year, now.month, now.day + 1, 9);
+    if (!reminder.isAfter(now)) {
+      reminder = tz.TZDateTime(tz.local, now.year, now.month, now.day + 2, 9);
+    }
+    await _plugin.zonedSchedule(
+      _refillNotificationId(medicine.id),
+      'Refill ${medicine.name}',
+      'Your supply is running low. Add stock to keep reminders active.',
+      reminder,
+      const NotificationDetails(
+        android: AndroidNotificationDetails(
+          'medicine_refills',
+          'Medicine refills',
+          channelDescription: 'Reminders when medicine stock is low.',
+          importance: Importance.defaultImportance,
+          priority: Priority.defaultPriority,
+        ),
+        iOS: DarwinNotificationDetails(),
+      ),
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+    );
+  }
+
+  Future<void> cancelRefillReminder(String medicineId) async {
+    if (kIsWeb) return;
+    await _plugin.cancel(_refillNotificationId(medicineId));
+  }
+
+  int _refillNotificationId(String medicineId) =>
+      _notificationId('refill-$medicineId', 0);
 
   Future<void> cancelMedicine(String medicineId) async {
     if (kIsWeb) return;
@@ -188,93 +229,83 @@ class NotificationService {
       return;
     }
 
-    for (var index = 0; index < 12; index++) {
-      await _plugin.cancel(_notificationId(medicineId, index));
+    final pending = await _plugin.pendingNotificationRequests();
+    for (final request in pending) {
+      if (request.payload == '$_doseNotificationPayloadPrefix$medicineId') {
+        await _plugin.cancel(request.id);
+      }
     }
   }
 
   Future<void> _reconcileAndroidAlarms(List<Medicine> medicines) async {
-    final doses = <({Medicine medicine, int index, String time})>[];
-    for (final medicine in medicines) {
-      for (var index = 0; index < medicine.times.length; index++) {
-        if (MedicineTime.onDate(medicine.times[index], DateTime.now()) !=
-            null) {
-          doses.add((
-            medicine: medicine,
-            index: index,
-            time: medicine.times[index],
-          ));
-        }
-      }
-    }
-    if (doses.length > _maxPendingAlarms) {
-      throw StateError(
-        'There are too many daily reminder times to schedule safely. '
-        'Reduce the number of reminder times and try again.',
-      );
-    }
-
-    final horizonDays = doses.isEmpty
-        ? 0
-        : math.min(_maxHorizonDays, _maxPendingAlarms ~/ doses.length);
     final now = DateTime.now();
-    final expected = <int, AlarmSettings>{};
-
-    for (var dayOffset = 0; dayOffset < horizonDays; dayOffset++) {
-      final date = DateTime(now.year, now.month, now.day + dayOffset);
-      for (final dose in doses) {
-        final dateTime = MedicineTime.onDate(dose.time, date);
-        if (dateTime == null || !dateTime.isAfter(now)) continue;
-
-        final dateKey =
-            '${date.year.toString().padLeft(4, '0')}-'
-            '${date.month.toString().padLeft(2, '0')}-'
-            '${date.day.toString().padLeft(2, '0')}';
-        final payload =
-            '$_alarmPayloadPrefix'
-            '${jsonEncode({'medicineId': dose.medicine.id, 'medicineName': dose.medicine.name, 'dosage': dose.medicine.dosage, 'scheduledAt': dateTime.toIso8601String(), 'date': dateKey, 'sound': _alarmSoundSettings.fingerprint})}';
-        final id = _alarmId(payload);
-        if (expected.containsKey(id)) {
-          throw StateError(
-            'A reminder identifier collision occurred. Change the medicine '
-            'times and save again.',
-          );
-        }
-
-        expected[id] = AlarmSettings(
-          id: id,
-          dateTime: dateTime,
-          assetAudioPath: _alarmSoundSettings.assetPath,
-          loopAudio: true,
-          vibrate: _alarmSoundSettings.vibration,
-          warningNotificationOnKill: false,
-          androidFullScreenIntent: true,
-          androidStopAlarmOnTermination: false,
-          allowSameSecondScheduling: true,
-          androidSnoozeDuration: const Duration(minutes: 10),
-          payload: payload,
-          volumeSettings: _alarmSoundSettings.fadeIn
-              ? VolumeSettings.fade(
-                  volume: _alarmSoundSettings.volume,
-                  volumeEnforced: true,
-                  fadeDuration: const Duration(seconds: 3),
-                )
-              : VolumeSettings.fixed(
-                  volume: _alarmSoundSettings.volume,
-                  volumeEnforced: true,
-                  showSystemUI: false,
-                ),
-          notificationSettings: NotificationSettings(
-            title: 'Time for ${dose.medicine.name}',
-            body:
-                '${dose.medicine.dosage}'
-                '${dose.medicine.notes.isEmpty ? '' : ' · ${dose.medicine.notes}'}',
-            stopButton: 'Taken',
-            androidSnoozeButton: 'Snooze 10 min',
-            androidStopAlarmOnDismiss: false,
-          ),
-        );
+    final horizonEnd = DateTime(
+      now.year,
+      now.month,
+      now.day + _maxHorizonDays,
+      23,
+      59,
+    );
+    final doses = <({Medicine medicine, DateTime scheduledAt})>[];
+    for (final medicine in medicines) {
+      for (final scheduledAt in const DoseSchedule().dosesBetween(
+        medicine,
+        now,
+        horizonEnd,
+      )) {
+        doses.add((medicine: medicine, scheduledAt: scheduledAt));
       }
+    }
+    doses.sort((left, right) => left.scheduledAt.compareTo(right.scheduledAt));
+    final expected = <int, AlarmSettings>{};
+    for (final dose in doses.take(_maxPendingAlarms)) {
+      final dateTime = dose.scheduledAt;
+      final date = DateTime(dateTime.year, dateTime.month, dateTime.day);
+      final dateKey =
+          '${date.year.toString().padLeft(4, '0')}-'
+          '${date.month.toString().padLeft(2, '0')}-'
+          '${date.day.toString().padLeft(2, '0')}';
+      final payload =
+          '$_alarmPayloadPrefix'
+          '${jsonEncode({'medicineId': dose.medicine.id, 'medicineName': dose.medicine.name, 'dosage': dose.medicine.dosage, 'scheduledAt': dateTime.toIso8601String(), 'date': dateKey, 'sound': _alarmSoundSettings.fingerprint})}';
+      final id = _alarmId(payload);
+      if (expected.containsKey(id)) {
+        throw StateError('A reminder identifier collision occurred.');
+      }
+
+      expected[id] = AlarmSettings(
+        id: id,
+        dateTime: dateTime,
+        assetAudioPath: _alarmSoundSettings.assetPath,
+        loopAudio: true,
+        vibrate: _alarmSoundSettings.vibration,
+        warningNotificationOnKill: false,
+        androidFullScreenIntent: true,
+        androidStopAlarmOnTermination: false,
+        allowSameSecondScheduling: true,
+        androidSnoozeDuration: const Duration(minutes: 10),
+        payload: payload,
+        volumeSettings: _alarmSoundSettings.fadeIn
+            ? VolumeSettings.fade(
+                volume: _alarmSoundSettings.volume,
+                volumeEnforced: true,
+                fadeDuration: const Duration(seconds: 3),
+              )
+            : VolumeSettings.fixed(
+                volume: _alarmSoundSettings.volume,
+                volumeEnforced: true,
+                showSystemUI: false,
+              ),
+        notificationSettings: NotificationSettings(
+          title: 'Time for ${dose.medicine.name}',
+          body:
+              '${dose.medicine.dosage}'
+              '${dose.medicine.notes.isEmpty ? '' : ' · ${dose.medicine.notes}'}',
+          stopButton: 'Taken',
+          androidSnoozeButton: 'Snooze 10 min',
+          androidStopAlarmOnDismiss: false,
+        ),
+      );
     }
 
     final ringingIds = Alarm.ringing.value.alarms
@@ -397,13 +428,14 @@ class NotificationService {
   }
 
   Future<void> _scheduleIosMedicine(Medicine medicine) async {
-    for (var index = 0; index < medicine.times.length; index++) {
-      final time = medicine.times[index];
-      final scheduled = MedicineTime.onDate(time, DateTime.now());
-      if (scheduled == null) continue;
-
-      final now = tz.TZDateTime.now(tz.local);
-      var next = tz.TZDateTime(
+    final now = tz.TZDateTime.now(tz.local);
+    final doses = const DoseSchedule().dosesBetween(
+      medicine,
+      now,
+      now.add(const Duration(days: _maxHorizonDays)),
+    );
+    for (final scheduled in doses) {
+      final next = tz.TZDateTime(
         tz.local,
         scheduled.year,
         scheduled.month,
@@ -411,18 +443,17 @@ class NotificationService {
         scheduled.hour,
         scheduled.minute,
       );
-      if (!next.isAfter(now)) {
-        next = next.add(const Duration(days: 1));
-      }
-
       await _plugin.zonedSchedule(
-        _notificationId(medicine.id, index),
+        _notificationId(
+          '${medicine.id}-${scheduled.millisecondsSinceEpoch}',
+          0,
+        ),
         'Time to take ${medicine.name}',
         '${medicine.dosage}${medicine.notes.isEmpty ? '' : ' · ${medicine.notes}'}',
         next,
         const NotificationDetails(iOS: DarwinNotificationDetails()),
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-        matchDateTimeComponents: DateTimeComponents.time,
+        payload: '$_doseNotificationPayloadPrefix${medicine.id}',
       );
     }
   }
@@ -451,5 +482,5 @@ class DoseAlarmCompletion {
   final String dosage;
   final DateTime scheduledAt;
 
-  String get recordId => '$alarmId-${scheduledAt.millisecondsSinceEpoch}';
+  String get recordId => doseRecordId(medicineId, scheduledAt);
 }

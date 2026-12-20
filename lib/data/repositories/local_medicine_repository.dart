@@ -1,74 +1,65 @@
-import 'dart:convert';
-
 import 'package:flutter/foundation.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../domain/entities/medicine.dart';
 import '../../domain/repositories/medicine_repository.dart';
+import 'local_data_store.dart';
 
 class LocalMedicineRepository implements MedicineRepository {
-  static const _storageKey = 'medireminder_medicines_v1';
   static const _sampleIds = {'1', '2', '3'};
-  final SharedPreferencesAsync _preferences = SharedPreferencesAsync();
-  List<Medicine>? _items;
+  final LocalDataStore _store = LocalDataStore();
 
-  Future<List<Medicine>> _load() async {
-    if (_items != null) return _items!;
-    final json = await _preferences.getString(_storageKey);
-    if (json == null) {
-      _items = [];
-      await _save();
-    } else {
-      final values = jsonDecode(json) as List<dynamic>;
-      _items = [];
-      for (final value in values) {
-        if (value is! Map<String, dynamic>) {
-          debugPrint('Skipping invalid medicine record with an unsupported shape.');
-          continue;
-        }
-        try {
-          final medicine = Medicine.fromMap(value);
-          if (!_sampleIds.contains(medicine.id)) _items!.add(medicine);
-        } on FormatException catch (error) {
-          debugPrint('Skipping invalid medicine record: $error');
-        }
+  List<Medicine> _decode(Object? value) {
+    if (value is! List) return [];
+    final medicines = <Medicine>[];
+    for (final entry in value) {
+      if (entry is! Map<String, dynamic>) {
+        debugPrint(
+          'Skipping invalid medicine record with an unsupported shape.',
+        );
+        continue;
       }
-      if (_items!.length != values.length) await _save();
+      try {
+        final medicine = Medicine.fromMap(entry);
+        if (!_sampleIds.contains(medicine.id)) medicines.add(medicine);
+      } on FormatException catch (error) {
+        debugPrint('Skipping invalid medicine record: $error');
+      }
     }
-    return _items!;
-  }
-
-  Future<void> _save() async {
-    await _preferences.setString(
-      _storageKey,
-      jsonEncode(_items!.map((medicine) => medicine.toMap()).toList()),
-    );
+    return medicines;
   }
 
   @override
-  Future<List<Medicine>> getMedicines() async =>
-      List.unmodifiable(await _load());
+  Future<List<Medicine>> getMedicines() => _store.transaction((data) {
+    final medicines = _decode(data['medicines']);
+    data['medicines'] = medicines.map((medicine) => medicine.toMap()).toList();
+    return List.unmodifiable(medicines);
+  });
 
   @override
   Future<void> addMedicine(Medicine medicine) async {
-    (await _load()).add(medicine);
-    await _save();
+    await _store.transaction((data) {
+      final medicines = _decode(data['medicines']);
+      medicines.add(medicine);
+      data['medicines'] = medicines.map((item) => item.toMap()).toList();
+    });
   }
 
   @override
   Future<void> updateMedicine(Medicine medicine) async {
-    final items = await _load();
-    final index = items.indexWhere((item) => item.id == medicine.id);
-    if (index >= 0) {
-      items[index] = medicine;
-      await _save();
-    }
+    await _store.transaction((data) {
+      final medicines = _decode(data['medicines']);
+      final index = medicines.indexWhere((item) => item.id == medicine.id);
+      if (index >= 0) medicines[index] = medicine;
+      data['medicines'] = medicines.map((item) => item.toMap()).toList();
+    });
   }
 
   @override
   Future<void> deleteMedicine(String id) async {
-    final items = await _load();
-    items.removeWhere((item) => item.id == id);
-    await _save();
+    await _store.transaction((data) {
+      final medicines = _decode(data['medicines']);
+      medicines.removeWhere((item) => item.id == id);
+      data['medicines'] = medicines.map((item) => item.toMap()).toList();
+    });
   }
 }

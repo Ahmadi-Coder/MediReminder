@@ -39,10 +39,12 @@ void main() {
 
     expect(medicines.map((medicine) => medicine.id), ['user-medicine']);
     final stored = await SharedPreferencesAsyncPlatform.instance!.getString(
-      'medireminder_medicines_v1',
+      'medireminder_local_data_v2',
       const SharedPreferencesOptions(),
     );
-    final storedMedicines = jsonDecode(stored!) as List<dynamic>;
+    final storedMedicines =
+        (jsonDecode(stored!) as Map<String, dynamic>)['medicines']
+            as List<dynamic>;
     expect(storedMedicines.map((medicine) => medicine['id']), [
       'user-medicine',
     ]);
@@ -75,33 +77,32 @@ void main() {
     },
   );
 
-  test('skips and removes broken records without scheduling a default time', () async {
-    SharedPreferencesAsyncPlatform.instance =
-        InMemorySharedPreferencesAsync.withData({
-          'medireminder_medicines_v1': jsonEncode([
-            {
-              'id': 'no-times',
-              'name': 'Broken medicine',
-              'dosage': '1 tablet',
-            },
-            {
-              'id': '',
-              'name': 'Broken medicine',
-              'dosage': '1 tablet',
-              'times': ['08:00 AM'],
-            },
-            {
-              'id': 'valid',
-              'name': 'Existing medicine',
-              'dosage': '1 tablet',
-              'times': ['08:30 AM'],
-            },
-          ]),
-        });
+  test(
+    'skips and removes broken records without scheduling a default time',
+    () async {
+      SharedPreferencesAsyncPlatform
+          .instance = InMemorySharedPreferencesAsync.withData({
+        'medireminder_medicines_v1': jsonEncode([
+          {'id': 'no-times', 'name': 'Broken medicine', 'dosage': '1 tablet'},
+          {
+            'id': '',
+            'name': 'Broken medicine',
+            'dosage': '1 tablet',
+            'times': ['08:00 AM'],
+          },
+          {
+            'id': 'valid',
+            'name': 'Existing medicine',
+            'dosage': '1 tablet',
+            'times': ['08:30 AM'],
+          },
+        ]),
+      });
 
-    final medicines = await LocalMedicineRepository().getMedicines();
+      final medicines = await LocalMedicineRepository().getMedicines();
 
-    expect(medicines.map((medicine) => medicine.id), ['valid']);
-    expect(medicines.single.times, ['08:30 AM']);
-  });
+      expect(medicines.map((medicine) => medicine.id), ['valid']);
+      expect(medicines.single.times, ['08:30 AM']);
+    },
+  );
 }
