@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'core/theme/app_theme.dart';
+import 'core/app_strings.dart';
 import 'domain/entities/medicine.dart';
 import 'presentation/providers/settings_provider.dart';
 import 'presentation/routes.dart';
@@ -19,7 +20,7 @@ class MediReminderApp extends StatelessWidget {
     final isDarkMode = context.watch<SettingsProvider>().isDarkMode;
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'MediReminder',
+      title: AppStrings.appName,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,

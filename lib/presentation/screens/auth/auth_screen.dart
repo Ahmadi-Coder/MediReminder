@@ -124,7 +124,7 @@ class _AuthScreenState extends State<AuthScreen> {
       if (error != null && mounted) setState(() => serviceError = error);
     } catch (error) {
       if (mounted) {
-        setState(() => serviceError = '${AppStrings.requestFailed} $error');
+        setState(() => serviceError = AppStrings.authRequestFailed(error));
       }
     } finally {
       if (mounted) setState(() => isSubmitting = false);
@@ -138,7 +138,7 @@ class _AuthScreenState extends State<AuthScreen> {
       if (error != null && mounted) setState(() => serviceError = error);
     } catch (error) {
       if (mounted) {
-        setState(() => serviceError = '${AppStrings.googleFailed} $error');
+        setState(() => serviceError = AppStrings.googleSignInFailed(error));
       }
     } finally {
       if (mounted) setState(() => isSubmitting = false);

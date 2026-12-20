@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../core/app_strings.dart';
 import '../../core/services/notification_service.dart';
 import '../../data/repositories/firestore_medicine_repository.dart';
 import '../../data/repositories/local_medicine_repository.dart';
@@ -68,7 +69,7 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
       try {
         await NotificationService.instance.scheduleMedicines(medicines);
       } catch (error) {
-        alarmSetupError = 'Could not restore medicine alarms: $error';
+        alarmSetupError = AppStrings.restoreAlarmsFailed(error);
       }
     }
     notifyListeners();
@@ -90,7 +91,7 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
         alarmSetupError = null;
       }
     } catch (error) {
-      alarmSetupError = 'Could not refresh medicine alarms: $error';
+      alarmSetupError = AppStrings.refreshAlarmsFailed(error);
     }
     notifyListeners();
   }
@@ -103,7 +104,7 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
       try {
         await NotificationService.instance.scheduleMedicines(medicines);
       } catch (error) {
-        alarmSetupError = 'Could not schedule medicine alarms: $error';
+        alarmSetupError = AppStrings.scheduleAlarmsFailed(error);
         notifyListeners();
         rethrow;
       }
@@ -121,14 +122,14 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
     alarmPermissionsGranted = false;
     notifyListeners();
     throw StateError(
-      'Allow notifications and exact alarms to schedule medicine alarms.',
+      AppStrings.alarmPermissionDenied,
     );
   }
 
   Future<String?> addMedicine(Medicine medicine) async {
     await _requireAlarmPermissions();
     final repository = _repository;
-    if (repository == null) throw StateError('Sign in to manage medicines.');
+    if (repository == null) throw StateError(AppStrings.signInToManageMedicines);
     await repository.addMedicine(medicine);
     medicines = await repository.getMedicines();
     String? warning;
@@ -136,7 +137,7 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
       await NotificationService.instance.scheduleMedicines(medicines);
       alarmSetupError = null;
     } catch (error) {
-      warning = 'Medicine saved, but its alarm could not be scheduled: $error';
+      warning = AppStrings.saveMedicineAlarmFailed(error);
       alarmSetupError = warning;
     }
     notifyListeners();
@@ -146,7 +147,7 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
   Future<String?> updateMedicine(Medicine medicine) async {
     await _requireAlarmPermissions();
     final repository = _repository;
-    if (repository == null) throw StateError('Sign in to manage medicines.');
+    if (repository == null) throw StateError(AppStrings.signInToManageMedicines);
     await repository.updateMedicine(medicine);
     medicines = await repository.getMedicines();
     String? warning;
@@ -154,7 +155,7 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
       await NotificationService.instance.scheduleMedicines(medicines);
       alarmSetupError = null;
     } catch (error) {
-      warning = 'Medicine updated, but its alarm could not be scheduled: $error';
+      warning = AppStrings.updateMedicineAlarmFailed(error);
       alarmSetupError = warning;
     }
     notifyListeners();
@@ -163,7 +164,7 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> deleteMedicine(String id) async {
     final repository = _repository;
-    if (repository == null) throw StateError('Sign in to manage medicines.');
+    if (repository == null) throw StateError(AppStrings.signInToManageMedicines);
     await repository.deleteMedicine(id);
     medicines = await repository.getMedicines();
     notifyListeners();
@@ -172,8 +173,7 @@ class MedicineProvider extends ChangeNotifier with WidgetsBindingObserver {
       await NotificationService.instance.scheduleMedicines(medicines);
       alarmSetupError = null;
     } catch (error) {
-      alarmSetupError =
-          'Medicine deleted, but other medicine alarms could not be refreshed: $error';
+      alarmSetupError = AppStrings.deleteMedicineAlarmFailed(error);
     }
     notifyListeners();
   }

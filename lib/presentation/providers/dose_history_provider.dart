@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../core/app_strings.dart';
 import '../../core/services/notification_service.dart';
 import '../../data/repositories/firestore_dose_history_repository.dart';
 import '../../data/repositories/local_dose_history_repository.dart';
@@ -55,7 +56,7 @@ class DoseHistoryProvider extends ChangeNotifier {
   Future<void> _recordAlarmCompletion(DoseAlarmCompletion completion) async {
     final repository = _repository;
     if (repository == null) {
-      alarmSetupError = 'Sign in again to save this dose to history.';
+      alarmSetupError = AppStrings.signInAgainForHistory;
       notifyListeners();
       return;
     }
@@ -65,14 +66,14 @@ class DoseHistoryProvider extends ChangeNotifier {
       medicineName: completion.medicineName,
       dosage: completion.dosage,
       scheduledAt: completion.scheduledAt,
-      status: 'Taken',
+      status: AppStrings.taken,
     );
     try {
       await repository.recordTaken(record);
       records = await repository.getRecords();
       alarmSetupError = null;
     } catch (error) {
-      alarmSetupError = 'Could not save the taken dose to history: $error';
+      alarmSetupError = AppStrings.saveDoseFailed(error);
     }
     notifyListeners();
   }

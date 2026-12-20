@@ -2,7 +2,7 @@
 part of '../screens/auth/auth_screen.dart';
 
 extension _AuthFormContent on _AuthScreenState {
-  Widget _buildAuthForm(AppProvider provider) => Column(
+  Widget _buildAuthForm(AuthProvider provider) => Column(
     key: ValueKey((createAccount, forgotPassword, resetSent)),
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [

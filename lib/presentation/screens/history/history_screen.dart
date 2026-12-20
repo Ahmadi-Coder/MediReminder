@@ -12,7 +12,7 @@ class HistoryScreen extends StatelessWidget {
     final records = [...provider.records]
       ..sort((left, right) => right.scheduledAt.compareTo(left.scheduledAt));
     return Scaffold(
-      appBar: AppBar(title: const Text('History')),
+      appBar: AppBar(title: const Text(AppStrings.history)),
       body: records.isEmpty
           ? Center(
               child: Padding(
@@ -27,7 +27,7 @@ class HistoryScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     const Text(
-                      'No dose history yet',
+                      AppStrings.noDoseHistory,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
@@ -35,8 +35,7 @@ class HistoryScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'When you take a dose, tap Taken on its alarm and it '
-                      'will be saved here.',
+                      AppStrings.doseHistoryHint,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.onSurfaceVariant,

@@ -4,9 +4,7 @@ class AppStrings {
   static const addMedicine = 'Add medicine';
   static const editMedicine = 'Edit medicine';
   static const medicineName = 'Medicine name';
-  static const reminderTimes = 'Reminder times';
   static const darkMode = 'Dark mode';
-  static const signOut = 'Sign out';
   static const alarmSound = 'Alarm sound';
   static const testAlarm = 'Test alarm';
   static const welcomeBack = 'Welcome Back';
@@ -57,4 +55,129 @@ class AppStrings {
   static const noAccount = "Don't have an account? Create account";
   static const requestFailed = 'Could not complete the request.';
   static const googleFailed = 'Google sign-in failed.';
+  static const setupTitle = 'MediReminder setup';
+  static const firebaseSetupTitle = 'Connect Firebase to use the real Chrome app';
+  static const firebaseSetupInstructions =
+      'Add a Firebase Web app and place its web configuration in '
+      'assets/firebase/firebase_web_config.json. Then restart Chrome.';
+  static const home = 'Home';
+  static const medicines = 'Medicines';
+  static const history = 'History';
+  static const myMedicines = 'My medicines';
+  static const searchMedicine = 'Search medicine...';
+  static const dailyReminders = 'Daily reminders';
+  static const nextDose = 'Next dose';
+  static const noUpcomingDose = 'No upcoming dose';
+  static const yourSchedule = 'Your schedule';
+  static const upcomingReminders = 'Upcoming reminders';
+  static const noMedicinesAdded = 'No medicines added yet';
+  static const noUpcomingReminders = 'No upcoming reminders';
+  static const addMedicineReminderHint =
+      'Add a medicine and set its reminder time to see it here.';
+  static const today = 'Today';
+  static const tomorrow = 'Tomorrow';
+  static const goodMorning = 'Good morning';
+  static const goodAfternoon = 'Good afternoon';
+  static const goodEvening = 'Good evening';
+  static const goodNight = 'Good night';
+  static const dashboardSubtitle = 'Here is your medicine plan for today.';
+  static const noDoseHistory = 'No dose history yet';
+  static const doseHistoryHint =
+      'When you take a dose, tap Taken on its alarm and it will be saved here.';
+  static const type = 'Type';
+  static const dosage = 'Dosage';
+  static const stock = 'Stock';
+  static const notes = 'Notes';
+  static const frequency = 'Frequency';
+  static const notesOptional = 'Notes (optional)';
+  static const addTime = 'Add time';
+  static const saveMedicine = 'Save medicine';
+  static const updateMedicine = 'Update medicine';
+  static const enterMedicineNameError = 'Enter a medicine name.';
+  static const medicineDetails = 'Medicine details';
+  static const reminderTimes = 'Reminder times';
+  static const stockRemaining = 'remaining';
+  static const none = 'None';
+  static const deleteMedicineQuestion = 'Delete medicine?';
+  static const cancel = 'Cancel';
+  static const delete = 'Delete';
+  static const deleteMedicine = 'Delete medicine';
+  static const medicineDeleteConfirmationTail =
+      'and all its reminders will be removed.';
+  static const darkAppearance = 'Dark appearance';
+  static const lightAppearance = 'Light appearance';
+  static const tone = 'Tone';
+  static const loudBeep = 'Loud beep';
+  static const classicAlarm = 'Classic alarm';
+  static const gentleChime = 'Gentle chime';
+  static const volume = 'Volume';
+  static const fadeIn = 'Fade-in';
+  static const fadeInDescription = 'Increase volume over 3 seconds';
+  static const vibration = 'Vibration';
+  static const alarmTestScheduled = 'Alarm test scheduled for 1 second.';
+  static const alarmPermissionNeeded = 'Alarm permission needed';
+  static const alarmPermissionDescription =
+      'Allow notifications and exact alarms for dose reminders.';
+  static const alarmSetupIssue = 'Alarm setup issue';
+  static const enable = 'Enable';
+  static const medicineAlarmsEnabled = 'Medicine alarms are enabled.';
+  static const alarmPermissionsNotGranted =
+      'Alarm permissions were not granted.';
+  static const signOut = 'Sign out';
+  static const taken = 'Taken';
+  static const tablet = 'Tablet';
+  static const capsule = 'Capsule';
+  static const syrup = 'Syrup';
+  static const injection = 'Injection';
+  static const onceDaily = 'Once daily';
+  static const twiceDaily = 'Twice daily';
+  static const threeTimesDaily = 'Three times daily';
+  static const morning = 'Morning';
+  static const night = 'Night';
+  static const asPrescribed = 'As prescribed';
+  static const alarmPermissionDenied =
+      'Allow notifications and exact alarms to schedule medicine alarms.';
+  static const signInToManageMedicines = 'Sign in to manage medicines.';
+  static const signInAgainForHistory = 'Sign in again to save this dose to history.';
+  static const invalidMedicineRecord = 'Medicine record is missing required fields.';
+  static const authInvalidCredentials = 'Email or password is incorrect.';
+  static const authEmailInUse = 'An account already exists for this email.';
+  static const authWeakPassword =
+      'Choose a stronger password (at least 6 characters).';
+  static const networkError = 'Network error. Check your internet connection.';
+  static const googleSignInCancelled = 'Google sign-in was cancelled.';
+  static const signInUnavailable =
+      'This sign-in option is not currently available.';
+  static const firebaseNotConfigured =
+      'This feature is available after Firebase is configured.';
+  static const authenticationFailed =
+      'Authentication failed. Please try again.';
+
+  static String medicinesRemaining(int count) => '$count left';
+  static String stockCount(int count) => '$count remaining';
+  static String volumePercent(int percent) => '$percent%';
+  static String saveMedicineFailed(Object error) => 'Could not save medicine: $error';
+  static String saveMedicineAlarmFailed(Object error) =>
+      'Medicine saved, but its alarm could not be scheduled: $error';
+  static String updateMedicineAlarmFailed(Object error) =>
+      'Medicine updated, but its alarm could not be scheduled: $error';
+  static String deleteMedicineAlarmFailed(Object error) =>
+      'Medicine deleted, but other medicine alarms could not be refreshed: $error';
+  static String restoreAlarmsFailed(Object error) =>
+      'Could not restore medicine alarms: $error';
+  static String refreshAlarmsFailed(Object error) =>
+      'Could not refresh medicine alarms: $error';
+  static String scheduleAlarmsFailed(Object error) =>
+      'Could not schedule medicine alarms: $error';
+  static String saveDoseFailed(Object error) =>
+      'Could not save the taken dose to history: $error';
+  static String authRequestFailed(Object error) => '$requestFailed $error';
+  static String googleSignInFailed(Object error) => '$googleFailed $error';
+  static String saveThemeFailed(Object error) => 'Could not save theme: $error';
+  static String playAlarmTestFailed(Object error) =>
+      'Could not play alarm test: $error';
+  static String enableAlarmsFailed(Object error) =>
+      'Could not enable alarms: $error';
+  static String deleteMedicineConfirmation(String name) =>
+      '$name $medicineDeleteConfirmationTail';
 }

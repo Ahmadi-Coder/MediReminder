@@ -9,7 +9,7 @@ class FirebaseSetupScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('MediReminder setup')),
+      appBar: AppBar(title: const Text(AppStrings.setupTitle)),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -19,7 +19,7 @@ class FirebaseSetupScreen extends StatelessWidget {
               const Icon(Icons.cloud_off_outlined, size: 48),
               const SizedBox(height: 16),
               const Text(
-                'Connect Firebase to use the real Chrome app',
+                AppStrings.firebaseSetupTitle,
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
               ),
@@ -33,8 +33,7 @@ class FirebaseSetupScreen extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               const Text(
-                'Add a Firebase Web app and place its web configuration in '
-                'assets/firebase/firebase_web_config.json. Then restart Chrome.',
+                AppStrings.firebaseSetupInstructions,
                 textAlign: TextAlign.center,
               ),
             ],

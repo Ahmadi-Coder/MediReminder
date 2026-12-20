@@ -1,3 +1,5 @@
+import '../app_strings.dart';
+
 String greetingKeyFor(DateTime now) {
   final hour = now.hour;
   if (hour >= 5 && hour < 12) return 'morning';
@@ -7,8 +9,9 @@ String greetingKeyFor(DateTime now) {
 }
 
 String greetingLabelFor(DateTime now) => switch (greetingKeyFor(now)) {
-  'morning' => 'Good morning',
-  'afternoon' => 'Good afternoon',
-  'evening' => 'Good evening',
-  _ => 'Good night',
+  'morning' => AppStrings.goodMorning,
+  'afternoon' => AppStrings.goodAfternoon,
+  'evening' => AppStrings.goodEvening,
+  _ => AppStrings.goodNight,
 };
+

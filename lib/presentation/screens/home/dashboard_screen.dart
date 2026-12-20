@@ -28,7 +28,7 @@ class DashboardScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('MediReminder'),
+        title: const Text(AppStrings.appName),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16),
@@ -49,7 +49,7 @@ class DashboardScreen extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            'Here is your medicine plan for today.',
+            AppStrings.dashboardSubtitle,
             style: TextStyle(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
@@ -59,7 +59,7 @@ class DashboardScreen extends StatelessWidget {
             children: [
               Expanded(
                 child: HomeStatCard(
-                  label: 'Medicines',
+                  label: AppStrings.medicines,
                   value: '${provider.medicines.length}',
                   icon: Icons.medication_outlined,
                 ),
@@ -67,7 +67,7 @@ class DashboardScreen extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: HomeStatCard(
-                  label: 'Daily reminders',
+                  label: AppStrings.dailyReminders,
                   value: '$dailyDoseCount',
                   icon: Icons.alarm_outlined,
                 ),
@@ -85,7 +85,7 @@ class DashboardScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Next dose',
+                  AppStrings.nextDose,
                   style: TextStyle(color: Colors.white70),
                 ),
                 const SizedBox(height: 8),
@@ -98,7 +98,7 @@ class DashboardScreen extends StatelessWidget {
                   ),
                   child: nextDose == null
                       ? const Text(
-                          'No upcoming dose',
+                          AppStrings.noUpcomingDose,
                           style: TextStyle(
                             color: AppTheme.navy,
                             fontWeight: FontWeight.w700,
@@ -130,7 +130,7 @@ class DashboardScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           Text(
-            upcoming.isEmpty ? 'Your schedule' : 'Upcoming reminders',
+            upcoming.isEmpty ? AppStrings.yourSchedule : AppStrings.upcomingReminders,
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 10),
@@ -148,13 +148,13 @@ class DashboardScreen extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       provider.medicines.isEmpty
-                          ? 'No medicines added yet'
-                          : 'No upcoming reminders',
+                          ? AppStrings.noMedicinesAdded
+                          : AppStrings.noUpcomingReminders,
                       style: const TextStyle(fontWeight: FontWeight.w500),
                     ),
                     const SizedBox(height: 4),
                     const Text(
-                      'Add a medicine and set its reminder time to see it here.',
+                      AppStrings.addMedicineReminderHint,
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 10),
@@ -163,7 +163,7 @@ class DashboardScreen extends StatelessWidget {
                           Navigator.of(context)
                               .pushNamed(AppRoutes.addMedicine),
                       icon: const Icon(Icons.add),
-                      label: const Text('Add medicine'),
+                      label: const Text(AppStrings.addMedicine),
                     ),
                   ],
                 ),
@@ -218,7 +218,7 @@ List<_UpcomingDose> _upcomingDoses(List<Medicine> medicines, DateTime now) {
 
 String _doseDateLabel(DateTime dose, DateTime now) {
   if (dose.year == now.year && dose.month == now.month && dose.day == now.day) {
-    return 'Today';
+    return AppStrings.today;
   }
-  return 'Tomorrow';
+  return AppStrings.tomorrow;
 }

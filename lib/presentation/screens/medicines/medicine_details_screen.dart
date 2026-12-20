@@ -15,7 +15,7 @@ class MedicineDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Medicine details')),
+      appBar: AppBar(title: const Text(AppStrings.medicineDetails)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -50,9 +50,9 @@ class MedicineDetailsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          DetailTile(label: 'Frequency', value: medicine.frequency),
+          DetailTile(label: AppStrings.frequency, value: medicine.frequency),
           DetailTile(
-            label: 'Reminder times',
+            label: AppStrings.reminderTimes,
             value: medicine.times
                 .map((time) {
                   final parsed = DoseTime.fromStorageString(time);
@@ -64,10 +64,10 @@ class MedicineDetailsScreen extends StatelessWidget {
                 })
                 .join(', '),
           ),
-          DetailTile(label: 'Stock', value: '${medicine.stock} remaining'),
+          DetailTile(label: AppStrings.stock, value: AppStrings.stockCount(medicine.stock)),
           DetailTile(
-            label: 'Notes',
-            value: medicine.notes.isEmpty ? 'None' : medicine.notes,
+            label: AppStrings.notes,
+            value: medicine.notes.isEmpty ? AppStrings.none : medicine.notes,
           ),
           const SizedBox(height: 16),
           ElevatedButton.icon(
@@ -75,7 +75,7 @@ class MedicineDetailsScreen extends StatelessWidget {
                 Navigator.of(context)
                     .pushNamed(AppRoutes.editMedicine, arguments: medicine),
             icon: const Icon(Icons.edit),
-            label: const Text('Edit medicine'),
+            label: const Text(AppStrings.editMedicine),
           ),
           const SizedBox(height: 10),
           OutlinedButton.icon(
@@ -87,18 +87,18 @@ class MedicineDetailsScreen extends StatelessWidget {
               final confirmed = await showDialog<bool>(
                 context: context,
                 builder: (dialogContext) => AlertDialog(
-                  title: const Text('Delete medicine?'),
+                  title: const Text(AppStrings.deleteMedicineQuestion),
                   content: Text(
-                    '${medicine.name} and all its reminders will be removed.',
+                    AppStrings.deleteMedicineConfirmation(medicine.name),
                   ),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(dialogContext, false),
-                      child: const Text('Cancel'),
+                      child: const Text(AppStrings.cancel),
                     ),
                     TextButton(
                       onPressed: () => Navigator.pop(dialogContext, true),
-                      child: const Text('Delete'),
+                      child: const Text(AppStrings.delete),
                     ),
                   ],
                 ),
@@ -109,7 +109,7 @@ class MedicineDetailsScreen extends StatelessWidget {
               }
             },
             icon: const Icon(Icons.delete_outline),
-            label: const Text('Delete medicine'),
+            label: const Text(AppStrings.deleteMedicine),
           ),
         ],
       ),

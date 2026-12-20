@@ -19,8 +19,8 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
   late final TextEditingController dosage;
   late final TextEditingController stock;
   late final TextEditingController notes;
-  String type = 'Tablet';
-  String frequency = 'Once daily';
+  String type = AppStrings.tablet;
+  String frequency = AppStrings.onceDaily;
   final times = <String>[const DoseTime(hour: 8, minute: 0).toStorageString()];
 
   @override
@@ -48,19 +48,26 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
   Widget build(BuildContext context) {
     final isEdit = widget.medicine != null;
     return Scaffold(
-      appBar: AppBar(title: Text(isEdit ? 'Edit medicine' : 'Add medicine')),
+      appBar: AppBar(
+        title: Text(isEdit ? AppStrings.editMedicine : AppStrings.addMedicine),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           TextField(
             controller: name,
-            decoration: const InputDecoration(labelText: 'Medicine name'),
+            decoration: const InputDecoration(labelText: AppStrings.medicineName),
           ),
           const SizedBox(height: 14),
           DropdownButtonFormField<String>(
             initialValue: type,
-            decoration: const InputDecoration(labelText: 'Type'),
-            items: ['Tablet', 'Capsule', 'Syrup', 'Injection']
+            decoration: const InputDecoration(labelText: AppStrings.type),
+            items: [
+                  AppStrings.tablet,
+                  AppStrings.capsule,
+                  AppStrings.syrup,
+                  AppStrings.injection,
+                ]
                 .map(
                   (value) => DropdownMenuItem(value: value, child: Text(value)),
                 )
@@ -73,7 +80,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
               Expanded(
                 child: TextField(
                   controller: dosage,
-                  decoration: const InputDecoration(labelText: 'Dosage'),
+                  decoration: const InputDecoration(labelText: AppStrings.dosage),
                 ),
               ),
               const SizedBox(width: 12),
@@ -81,7 +88,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
                 child: TextField(
                   controller: stock,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(labelText: 'Stock'),
+                  decoration: const InputDecoration(labelText: AppStrings.stock),
                 ),
               ),
             ],
@@ -89,14 +96,14 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
           const SizedBox(height: 14),
           DropdownButtonFormField<String>(
             initialValue: frequency,
-            decoration: const InputDecoration(labelText: 'Frequency'),
+            decoration: const InputDecoration(labelText: AppStrings.frequency),
             items:
                 [
-                      'Once daily',
-                      'Twice daily',
-                      'Three times daily',
-                      'Morning',
-                      'Night',
+                      AppStrings.onceDaily,
+                      AppStrings.twiceDaily,
+                      AppStrings.threeTimesDaily,
+                      AppStrings.morning,
+                      AppStrings.night,
                     ]
                     .map(
                       (value) =>
@@ -110,7 +117,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
             children: [
               const Expanded(
                 child: Text(
-                  'Reminder times',
+                  AppStrings.reminderTimes,
                   style: TextStyle(fontWeight: FontWeight.w500),
                 ),
               ),
@@ -131,7 +138,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
                   }
                 },
                 icon: const Icon(Icons.add, size: 18),
-                label: const Text('Add time'),
+                label: const Text(AppStrings.addTime),
               ),
             ],
           ),
@@ -156,7 +163,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
           const SizedBox(height: 14),
           TextField(
             controller: notes,
-            decoration: const InputDecoration(labelText: 'Notes (optional)'),
+            decoration: const InputDecoration(labelText: AppStrings.notesOptional),
             maxLines: 2,
           ),
           const SizedBox(height: 20),
@@ -166,7 +173,9 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
                 : () async {
                     if (name.text.trim().isEmpty) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Enter a medicine name.')),
+                        const SnackBar(
+                          content: Text(AppStrings.enterMedicineNameError),
+                        ),
                       );
                       return;
                     }
@@ -177,7 +186,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
                           DateTime.now().millisecondsSinceEpoch.toString(),
                       name: name.text.trim(),
                       dosage: dosage.text.trim().isEmpty
-                          ? 'As prescribed'
+                          ? AppStrings.asPrescribed
                           : dosage.text.trim(),
                       type: type,
                       frequency: frequency,
@@ -204,8 +213,9 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text(
-                              'Could not save medicine: '
-                              '${error.toString().replaceFirst('Bad state: ', '')}',
+                              AppStrings.saveMedicineFailed(
+                                error.toString().replaceFirst('Bad state: ', ''),
+                              ),
                             ),
                           ),
                         );
@@ -220,7 +230,9 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
                     height: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : Text(isEdit ? 'Update medicine' : 'Save medicine'),
+                : Text(
+                    isEdit ? AppStrings.updateMedicine : AppStrings.saveMedicine,
+                  ),
           ),
         ],
       ),

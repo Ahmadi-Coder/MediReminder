@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../core/app_strings.dart';
 import '../../data/auth/demo_auth_delegate.dart';
 import '../../data/auth/firebase_auth_delegate.dart';
 import '../../domain/auth/auth_delegate.dart';
@@ -93,18 +94,16 @@ class AuthProvider extends ChangeNotifier {
   }
 
   String _authError(AuthFailure error) => switch (error) {
-    AuthFailure.invalidEmail => 'Enter a valid email address.',
-    AuthFailure.invalidCredentials => 'Email or password is incorrect.',
-    AuthFailure.emailAlreadyInUse =>
-      'An account already exists for this email.',
-    AuthFailure.weakPassword =>
-      'Choose a stronger password (at least 6 characters).',
-    AuthFailure.network => 'Network error. Check your internet connection.',
-    AuthFailure.cancelled => 'Google sign-in was cancelled.',
+    AuthFailure.invalidEmail => AppStrings.invalidEmail,
+    AuthFailure.invalidCredentials => AppStrings.authInvalidCredentials,
+    AuthFailure.emailAlreadyInUse => AppStrings.authEmailInUse,
+    AuthFailure.weakPassword => AppStrings.authWeakPassword,
+    AuthFailure.network => AppStrings.networkError,
+    AuthFailure.cancelled => AppStrings.googleSignInCancelled,
     AuthFailure.unavailable => firebaseAvailable
-        ? 'This sign-in option is not currently available.'
-        : 'This feature is available after Firebase is configured.',
-    AuthFailure.unknown => 'Authentication failed. Please try again.',
+        ? AppStrings.signInUnavailable
+        : AppStrings.firebaseNotConfigured,
+    AuthFailure.unknown => AppStrings.authenticationFailed,
   };
 
   Future<void> signOut() async {

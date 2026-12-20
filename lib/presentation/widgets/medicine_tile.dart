@@ -29,7 +29,7 @@ class MedicineTile extends StatelessWidget {
         ),
         subtitle: Text('${medicine.dosage} · ${medicine.frequency}'),
         trailing: Text(
-          '${medicine.stock} left',
+          AppStrings.medicinesRemaining(medicine.stock),
           style: const TextStyle(color: AppTheme.muted, fontSize: 12),
         ),
       ),

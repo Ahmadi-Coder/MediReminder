@@ -13,7 +13,7 @@ class MedicinesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<MedicineProvider>();
     return Scaffold(
-      appBar: AppBar(title: const Text('My medicines')),
+      appBar: AppBar(title: const Text(AppStrings.myMedicines)),
       floatingActionButton: FloatingActionButton(
         backgroundColor: AppTheme.lime,
         foregroundColor: AppTheme.navy,
@@ -25,7 +25,7 @@ class MedicinesScreen extends StatelessWidget {
         children: [
           TextField(
             decoration: InputDecoration(
-              hintText: 'Search medicine...',
+              hintText: AppStrings.searchMedicine,
               prefixIcon: const Icon(Icons.search),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
@@ -72,7 +72,7 @@ class MedicineTile extends StatelessWidget {
         ),
         subtitle: Text('${medicine.dosage} · ${medicine.frequency}'),
         trailing: Text(
-          '${medicine.stock} left',
+          AppStrings.medicinesRemaining(medicine.stock),
           style: const TextStyle(color: AppTheme.muted, fontSize: 12),
         ),
       ),
