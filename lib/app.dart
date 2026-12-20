@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 
 import 'core/theme/app_theme.dart';
 import 'domain/entities/medicine.dart';
-import 'presentation/providers/app_providers.dart';
+import 'presentation/providers/settings_provider.dart';
 import 'presentation/routes.dart';
 import 'presentation/screens/startup/startup_flow.dart';
 import 'presentation/screens/medicines/add_medicine_screen.dart';
@@ -16,7 +16,7 @@ class MediReminderApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = context.watch<AppProvider>().isDarkMode;
+    final isDarkMode = context.watch<SettingsProvider>().isDarkMode;
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'MediReminder',

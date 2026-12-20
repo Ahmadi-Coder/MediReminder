@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/app_strings.dart';
-import '../../providers/app_providers.dart';
+import '../../providers/dose_history_provider.dart';
 
 class HistoryScreen extends StatelessWidget {
   const HistoryScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<AppProvider>();
-    final records = [...provider.doseHistory]
+    final provider = context.watch<DoseHistoryProvider>();
+    final records = [...provider.records]
       ..sort((left, right) => right.scheduledAt.compareTo(left.scheduledAt));
     return Scaffold(
       appBar: AppBar(title: const Text('History')),

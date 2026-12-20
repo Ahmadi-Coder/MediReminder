@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../core/utils/dose_time.dart';
 import '../../../core/app_strings.dart';
 import '../../../domain/entities/medicine.dart';
-import '../../providers/app_providers.dart';
+import '../../providers/medicine_provider.dart';
 
 class AddMedicineScreen extends StatefulWidget {
   const AddMedicineScreen({super.key, this.medicine});
@@ -185,7 +185,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
                       times: times,
                       notes: notes.text.trim(),
                     );
-                    final provider = context.read<AppProvider>();
+                    final provider = context.read<MedicineProvider>();
                     final messenger = ScaffoldMessenger.of(context);
                     try {
                       final warning = isEdit

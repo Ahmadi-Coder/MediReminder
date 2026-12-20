@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import '../../providers/app_providers.dart';
+import '../../providers/auth_provider.dart';
 import '../auth/auth_screen.dart';
 import '../home/main_shell.dart';
 import 'firebase_setup_screen.dart';
@@ -19,7 +19,7 @@ class _StartupFlowState extends State<StartupFlow> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<AppProvider>();
+    final provider = context.watch<AuthProvider>();
     if (provider.isLoading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }

@@ -4,7 +4,9 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import '../../../core/services/notification_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/app_strings.dart';
-import '../../providers/app_providers.dart';
+import '../../providers/auth_provider.dart';
+import '../../providers/medicine_provider.dart';
+import '../../providers/settings_provider.dart';
 import '../../widgets/profile_avatar.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -12,7 +14,9 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<AppProvider>();
+    final auth = context.watch<AuthProvider>();
+    final medicine = context.watch<MedicineProvider>();
+    final settings = context.watch<SettingsProvider>();
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
       body: ListView(
@@ -20,21 +24,21 @@ class ProfileScreen extends StatelessWidget {
         children: [
           Center(
             child: ProfileAvatar(
-              name: provider.name,
-              photoUrl: provider.photoUrl,
+              name: auth.name,
+              photoUrl: auth.photoUrl,
               radius: 42,
             ),
           ),
           const SizedBox(height: 10),
           Center(
             child: Text(
-              provider.name,
+              auth.name,
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
           ),
           Center(
             child: Text(
-              provider.email,
+              auth.email,
               style: const TextStyle(color: AppTheme.muted),
             ),
           ),
@@ -44,12 +48,12 @@ class ProfileScreen extends StatelessWidget {
               secondary: const Icon(Icons.dark_mode_outlined),
               title: const Text('Dark mode'),
               subtitle: Text(
-                provider.isDarkMode ? 'Dark appearance' : 'Light appearance',
+                settings.isDarkMode ? 'Dark appearance' : 'Light appearance',
               ),
-              value: provider.isDarkMode,
+              value: settings.isDarkMode,
               onChanged: (enabled) async {
                 try {
-                  await provider.setDarkMode(enabled);
+                  await settings.setDarkMode(enabled);
                 } catch (error) {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -74,7 +78,7 @@ class ProfileScreen extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: DropdownButtonFormField<String>(
-                        initialValue: provider.alarmSoundSettings.toneId,
+                        initialValue: settings.alarmSoundSettings.toneId,
                         decoration: const InputDecoration(labelText: 'Tone'),
                         items: const [
                           DropdownMenuItem(
@@ -92,8 +96,8 @@ class ProfileScreen extends StatelessWidget {
                         ],
                         onChanged: (toneId) async {
                           if (toneId == null) return;
-                          await provider.setAlarmSoundSettings(
-                            provider.alarmSoundSettings.copyWith(
+                          await settings.setAlarmSoundSettings(
+                            settings.alarmSoundSettings.copyWith(
                               toneId: toneId,
                             ),
                           );
@@ -107,15 +111,15 @@ class ProfileScreen extends StatelessWidget {
                           const Text('Volume'),
                           Expanded(
                             child: Slider(
-                              value: provider.alarmSoundSettings.volume,
+                              value: settings.alarmSoundSettings.volume,
                               min: 0.5,
                               max: 1,
                               divisions: 10,
                               label:
-                                  '${(provider.alarmSoundSettings.volume * 100).round()}%',
+                                  '${(settings.alarmSoundSettings.volume * 100).round()}%',
                               onChanged: (volume) {
-                                provider.setAlarmSoundSettings(
-                                  provider.alarmSoundSettings.copyWith(
+                                settings.setAlarmSoundSettings(
+                                  settings.alarmSoundSettings.copyWith(
                                     volume: volume,
                                   ),
                                 );
@@ -123,7 +127,7 @@ class ProfileScreen extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            '${(provider.alarmSoundSettings.volume * 100).round()}%',
+                            '${(settings.alarmSoundSettings.volume * 100).round()}%',
                           ),
                         ],
                       ),
@@ -131,16 +135,16 @@ class ProfileScreen extends StatelessWidget {
                     SwitchListTile(
                       title: const Text('Fade-in'),
                       subtitle: const Text('Increase volume over 3 seconds'),
-                      value: provider.alarmSoundSettings.fadeIn,
-                      onChanged: (enabled) => provider.setAlarmSoundSettings(
-                        provider.alarmSoundSettings.copyWith(fadeIn: enabled),
+                      value: settings.alarmSoundSettings.fadeIn,
+                      onChanged: (enabled) => settings.setAlarmSoundSettings(
+                        settings.alarmSoundSettings.copyWith(fadeIn: enabled),
                       ),
                     ),
                     SwitchListTile(
                       title: const Text('Vibration'),
-                      value: provider.alarmSoundSettings.vibration,
-                      onChanged: (enabled) => provider.setAlarmSoundSettings(
-                        provider.alarmSoundSettings.copyWith(
+                      value: settings.alarmSoundSettings.vibration,
+                      onChanged: (enabled) => settings.setAlarmSoundSettings(
+                        settings.alarmSoundSettings.copyWith(
                           vibration: enabled,
                         ),
                       ),
@@ -180,7 +184,7 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
             ),
-          if (!kIsWeb && !provider.alarmPermissionsGranted)
+          if (!kIsWeb && !medicine.alarmPermissionsGranted)
             Card(
               child: ListTile(
                 leading: const Icon(Icons.alarm),
@@ -191,7 +195,7 @@ class ProfileScreen extends StatelessWidget {
                 trailing: TextButton(
                   onPressed: () async {
                     try {
-                      final enabled = await provider.enableAlarms();
+                      final enabled = await medicine.enableAlarms();
                       if (!context.mounted) return;
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
@@ -216,12 +220,12 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
             ),
-          if (provider.alarmSetupError != null)
+          if (medicine.alarmSetupError != null)
             Card(
               child: ListTile(
                 leading: const Icon(Icons.error_outline, color: Colors.red),
                 title: const Text('Alarm setup issue'),
-                subtitle: Text(provider.alarmSetupError!),
+                subtitle: Text(medicine.alarmSetupError!),
               ),
             ),
           const SizedBox(height: 12),
@@ -230,7 +234,7 @@ class ProfileScreen extends StatelessWidget {
               foregroundColor: const Color(0xFFD63939),
               minimumSize: const Size.fromHeight(48),
             ),
-            onPressed: () => provider.signOut(),
+            onPressed: () => auth.signOut(),
             icon: const Icon(Icons.logout),
             label: const Text('Sign out'),
           ),

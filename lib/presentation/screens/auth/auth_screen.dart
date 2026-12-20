@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import '../../../core/app_strings.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
-import '../../providers/app_providers.dart';
+import '../../providers/auth_provider.dart';
 import '../../widgets/app_logo.dart';
 import '../../widgets/auth_widgets.dart';
 import '../../widgets/wave_header.dart';
@@ -55,7 +55,7 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 
   Future<void> _submit() async {
-    final provider = context.read<AppProvider>();
+    final provider = context.read<AuthProvider>();
     final enteredEmail = email.text.trim();
     fieldErrors.clear();
     serviceError = null;
@@ -134,7 +134,7 @@ class _AuthScreenState extends State<AuthScreen> {
   Future<void> _googleSubmit() async {
     setState(() => isSubmitting = true);
     try {
-      final error = await context.read<AppProvider>().signInWithGoogle();
+      final error = await context.read<AuthProvider>().signInWithGoogle();
       if (error != null && mounted) setState(() => serviceError = error);
     } catch (error) {
       if (mounted) {
@@ -172,7 +172,7 @@ class _AuthScreenState extends State<AuthScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.read<AppProvider>();
+    final provider = context.read<AuthProvider>();
     final size = MediaQuery.sizeOf(context);
     final headerHeight = (size.height * 0.43).clamp(265.0, 340.0);
     final disableMotion = MediaQuery.disableAnimationsOf(context);

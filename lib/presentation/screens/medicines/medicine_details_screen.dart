@@ -4,7 +4,7 @@ import '../../../core/utils/dose_time.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/app_strings.dart';
 import '../../../domain/entities/medicine.dart';
-import '../../providers/app_providers.dart';
+import '../../providers/medicine_provider.dart';
 import '../../routes.dart';
 import '../../widgets/detail_tile.dart';
 
@@ -104,7 +104,7 @@ class MedicineDetailsScreen extends StatelessWidget {
                 ),
               );
               if (confirmed == true && context.mounted) {
-                await context.read<AppProvider>().deleteMedicine(medicine.id);
+                await context.read<MedicineProvider>().deleteMedicine(medicine.id);
                 if (context.mounted) Navigator.of(context).pop();
               }
             },

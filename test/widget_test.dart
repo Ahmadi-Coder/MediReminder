@@ -15,7 +15,10 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 
 import 'package:medi_reminder/app.dart';
 import 'package:medi_reminder/domain/auth/auth_delegate.dart';
-import 'package:medi_reminder/presentation/providers/app_providers.dart';
+import 'package:medi_reminder/presentation/providers/auth_provider.dart';
+import 'package:medi_reminder/presentation/providers/dose_history_provider.dart';
+import 'package:medi_reminder/presentation/providers/medicine_provider.dart';
+import 'package:medi_reminder/presentation/providers/settings_provider.dart';
 
 void main() {
   testWidgets('app transitions from splash through onboarding', (tester) async {
@@ -23,16 +26,30 @@ void main() {
         InMemorySharedPreferencesAsync.empty();
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     addTearDown(() => debugDefaultTargetPlatformOverride = null);
-    final provider = AppProvider(
+    final provider = AuthProvider(
       firebaseAvailable: false,
       authDelegate: _SuccessfulResetAuthDelegate(),
     );
     addTearDown(provider.dispose);
     await provider.initialize();
 
+    final medicineProvider = MedicineProvider(firebaseAvailable: false)
+      ..connect(provider);
+    final historyProvider = DoseHistoryProvider(firebaseAvailable: false)
+      ..connect(provider);
+    final settingsProvider = SettingsProvider()..connect(medicineProvider);
+    addTearDown(medicineProvider.dispose);
+    addTearDown(historyProvider.dispose);
+    addTearDown(settingsProvider.dispose);
+    await settingsProvider.initialize();
     await tester.pumpWidget(
-      ChangeNotifierProvider.value(
-        value: provider,
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: provider),
+          ChangeNotifierProvider.value(value: medicineProvider),
+          ChangeNotifierProvider.value(value: historyProvider),
+          ChangeNotifierProvider.value(value: settingsProvider),
+        ],
         child: const MediReminderApp(),
       ),
     );

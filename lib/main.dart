@@ -8,7 +8,10 @@ import 'package:flutter/services.dart' show rootBundle;
 
 import 'app.dart';
 import 'core/services/notification_service.dart';
-import 'presentation/providers/app_providers.dart';
+import 'presentation/providers/auth_provider.dart';
+import 'presentation/providers/dose_history_provider.dart';
+import 'presentation/providers/medicine_provider.dart';
+import 'presentation/providers/settings_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -61,11 +64,29 @@ Future<void> main() async {
   await NotificationService.instance.initialize();
 
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => AppProvider(
-        firebaseAvailable: firebaseAvailable,
-        firebaseSetupError: firebaseSetupError,
-      )..initialize(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => AuthProvider(
+            firebaseAvailable: firebaseAvailable,
+            firebaseSetupError: firebaseSetupError,
+          )..initialize(),
+        ),
+        ChangeNotifierProxyProvider<AuthProvider, MedicineProvider>(
+          create: (_) => MedicineProvider(firebaseAvailable: firebaseAvailable),
+          update: (_, auth, medicine) => medicine!..connect(auth),
+        ),
+        ChangeNotifierProxyProvider<AuthProvider, DoseHistoryProvider>(
+          create: (_) => DoseHistoryProvider(
+            firebaseAvailable: firebaseAvailable,
+          ),
+          update: (_, auth, history) => history!..connect(auth),
+        ),
+        ChangeNotifierProxyProvider<MedicineProvider, SettingsProvider>(
+          create: (_) => SettingsProvider()..initialize(),
+          update: (_, medicine, settings) => settings!..connect(medicine),
+        ),
+      ],
       child: const MediReminderApp(),
     ),
   );

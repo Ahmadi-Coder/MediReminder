@@ -5,7 +5,8 @@ import '../../../core/utils/greeting.dart';
 import '../../../core/utils/medicine_time.dart';
 import '../../../domain/entities/medicine.dart';
 import '../../../core/app_strings.dart';
-import '../../providers/app_providers.dart';
+import '../../providers/auth_provider.dart';
+import '../../providers/medicine_provider.dart';
 import '../../routes.dart';
 import '../../widgets/profile_avatar.dart';
 import '../../widgets/home_stat_card.dart';
@@ -15,7 +16,8 @@ class DashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<AppProvider>();
+    final provider = context.watch<MedicineProvider>();
+    final auth = context.watch<AuthProvider>();
     final now = DateTime.now();
     final upcoming = _upcomingDoses(provider.medicines, now);
     final nextDose = upcoming.isEmpty ? null : upcoming.first;
@@ -31,8 +33,8 @@ class DashboardScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: ProfileAvatar(
-              name: provider.name,
-              photoUrl: provider.photoUrl,
+              name: auth.name,
+              photoUrl: auth.photoUrl,
               radius: 20,
             ),
           ),
@@ -42,7 +44,7 @@ class DashboardScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            '${greetingLabelFor(DateTime.now())}${provider.name.trim().isEmpty ? '' : ', ${provider.name.trim().split(' ').first}'}.',
+            '${greetingLabelFor(DateTime.now())}${auth.name.trim().isEmpty ? '' : ', ${auth.name.trim().split(' ').first}'}.',
             style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 6),

@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/app_strings.dart';
 import '../../../domain/entities/medicine.dart';
-import '../../providers/app_providers.dart';
+import '../../providers/medicine_provider.dart';
 import '../../routes.dart';
 
 class MedicinesScreen extends StatelessWidget {
@@ -11,7 +11,7 @@ class MedicinesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<AppProvider>();
+    final provider = context.watch<MedicineProvider>();
     return Scaffold(
       appBar: AppBar(title: const Text('My medicines')),
       floatingActionButton: FloatingActionButton(
