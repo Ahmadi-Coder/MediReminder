@@ -300,6 +300,18 @@ class AppLocalizationsHi extends AppLocalizations {
   String get refillThresholdDays => 'कम स्टॉक सीमा (दिन)';
 
   @override
+  String get scheduleDateHelp =>
+      'रिमाइंडर शुरू होने की तारीख से शुरू होंगे। समाप्ति की तारीख वैकल्पिक है; लगातार रिमाइंडर के लिए इसे खाली छोड़ें।';
+
+  @override
+  String get unitsPerDoseHelp =>
+      'हर खुराक में दवा की कितनी इकाइयाँ उपयोग होती हैं, जैसे एक खुराक में गोलियों की संख्या।';
+
+  @override
+  String get refillThresholdDaysHelp =>
+      'अनुमानित स्टॉक में इतने दिनों की दवा बचने पर कम स्टॉक की चेतावनी दिखाएँ।';
+
+  @override
   String get mondayShort => 'सोम';
 
   @override

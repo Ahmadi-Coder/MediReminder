@@ -304,6 +304,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get refillThresholdDays => 'Seuil de stock bas (jours)';
 
   @override
+  String get scheduleDateHelp =>
+      'Les rappels commencent à la date de début. La date de fin est facultative ; laissez-la vide pour continuer les rappels.';
+
+  @override
+  String get unitsPerDoseHelp =>
+      'Nombre d’unités de médicament utilisées à chaque prise, par exemple les comprimés par dose.';
+
+  @override
+  String get refillThresholdDaysHelp =>
+      'Afficher une alerte de stock faible lorsqu’il reste environ ce nombre de jours de traitement.';
+
+  @override
   String get mondayShort => 'lundi';
 
   @override

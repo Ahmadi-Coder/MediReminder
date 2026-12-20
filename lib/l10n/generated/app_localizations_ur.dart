@@ -299,6 +299,18 @@ class AppLocalizationsUr extends AppLocalizations {
   String get refillThresholdDays => 'کم اسٹاک کی حد (دن)';
 
   @override
+  String get scheduleDateHelp =>
+      'یاددہانیاں شروع کرنے کی تاریخ سے چلیں گی۔ اختتامی تاریخ اختیاری ہے؛ مسلسل یاددہانیوں کے لیے اسے خالی چھوڑ دیں۔';
+
+  @override
+  String get unitsPerDoseHelp =>
+      'ہر خوراک میں دوا کی کتنی یونٹس استعمال ہوتی ہیں (مثلاً ایک خوراک میں گولیوں کی تعداد)۔ دوا لینے پر اتنا اسٹاک کم ہوگا۔';
+
+  @override
+  String get refillThresholdDaysHelp =>
+      'جب اندازے کے مطابق اتنے دنوں کا اسٹاک باقی ہو تو کم اسٹاک کی تنبیہ دکھائیں۔';
+
+  @override
   String get mondayShort => 'پیر';
 
   @override

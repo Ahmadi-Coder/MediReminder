@@ -156,6 +156,15 @@ class AppStrings {
   static String get unitsPerDose => _l10n?.unitsPerDose ?? "Units per dose";
   static String get refillThresholdDays =>
       _l10n?.refillThresholdDays ?? "Low stock threshold (days)";
+  static String get scheduleDateHelp =>
+      _l10n?.scheduleDateHelp ??
+      "Reminders start on the start date. End date is optional; leave it unset for ongoing reminders.";
+  static String get unitsPerDoseHelp =>
+      _l10n?.unitsPerDoseHelp ??
+      "How many stock units are used each time you take this medicine (for example, tablets per dose).";
+  static String get refillThresholdDaysHelp =>
+      _l10n?.refillThresholdDaysHelp ??
+      "Show a low-stock warning when the estimated supply reaches this many days.";
   static String get mondayShort => _l10n?.mondayShort ?? "Mon";
   static String get tuesdayShort => _l10n?.tuesdayShort ?? "Tue";
   static String get wednesdayShort => _l10n?.wednesdayShort ?? "Wed";

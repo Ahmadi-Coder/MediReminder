@@ -664,6 +664,24 @@ abstract class AppLocalizations {
   /// **'Low stock threshold (days)'**
   String get refillThresholdDays;
 
+  /// No description provided for @scheduleDateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders start on the start date. End date is optional; leave it unset for ongoing reminders.'**
+  String get scheduleDateHelp;
+
+  /// No description provided for @unitsPerDoseHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How many stock units are used each time you take this medicine (for example, tablets per dose).'**
+  String get unitsPerDoseHelp;
+
+  /// No description provided for @refillThresholdDaysHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a low-stock warning when the estimated supply reaches this many days.'**
+  String get refillThresholdDaysHelp;
+
   /// No description provided for @mondayShort.
   ///
   /// In en, this message translates to:

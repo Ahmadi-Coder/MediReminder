@@ -301,6 +301,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get refillThresholdDays => 'عتبة المخزون المنخفض (أيام)';
 
   @override
+  String get scheduleDateHelp =>
+      'تبدأ التذكيرات من تاريخ البدء. تاريخ الانتهاء اختياري؛ اتركه فارغًا لاستمرار التذكيرات.';
+
+  @override
+  String get unitsPerDoseHelp =>
+      'عدد وحدات الدواء المستخدمة في كل جرعة، مثل عدد الأقراص في الجرعة الواحدة.';
+
+  @override
+  String get refillThresholdDaysHelp =>
+      'أظهر تنبيه انخفاض المخزون عندما تكفي الكمية المقدرة لهذا العدد من الأيام.';
+
+  @override
   String get mondayShort => 'الاثنين';
 
   @override

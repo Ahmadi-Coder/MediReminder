@@ -304,6 +304,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get refillThresholdDays => 'Umbral de stock bajo (días)';
 
   @override
+  String get scheduleDateHelp =>
+      'Los recordatorios empiezan en la fecha de inicio. La fecha de finalización es opcional; déjela vacía para mantenerlos activos.';
+
+  @override
+  String get unitsPerDoseHelp =>
+      'Cuántas unidades del medicamento se usan en cada toma, por ejemplo, comprimidos por dosis.';
+
+  @override
+  String get refillThresholdDaysHelp =>
+      'Mostrar una alerta de stock bajo cuando queden aproximadamente estos días de tratamiento.';
+
+  @override
   String get mondayShort => 'lun';
 
   @override

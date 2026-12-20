@@ -109,7 +109,8 @@ class MedicineScheduleEditor extends StatelessWidget {
           '${AppStrings.startDate}: ${MaterialLocalizations.of(context).formatMediumDate(startDate)}',
         ),
       ),
-      if (scheduleType != ScheduleType.course)
+      if (scheduleType != ScheduleType.course) ...[
+        const SizedBox(height: 8),
         OutlinedButton.icon(
           onPressed: () async {
             final picked = await showDatePicker(
@@ -127,16 +128,30 @@ class MedicineScheduleEditor extends StatelessWidget {
                 : '${AppStrings.endDate}: ${MaterialLocalizations.of(context).formatMediumDate(endDate!)}',
           ),
         ),
+      ],
+      const SizedBox(height: 6),
+      Text(
+        AppStrings.scheduleDateHelp,
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+      const SizedBox(height: 14),
       TextField(
         controller: unitsPerDose,
         keyboardType: TextInputType.number,
-        decoration: InputDecoration(labelText: AppStrings.unitsPerDose),
+        decoration: InputDecoration(
+          labelText: AppStrings.unitsPerDose,
+          helperText: AppStrings.unitsPerDoseHelp,
+          helperMaxLines: 2,
+        ),
       ),
+      const SizedBox(height: 12),
       TextField(
         controller: refillDays,
         keyboardType: TextInputType.number,
         decoration: InputDecoration(
           labelText: AppStrings.refillThresholdDays,
+          helperText: AppStrings.refillThresholdDaysHelp,
+          helperMaxLines: 2,
         ),
       ),
     ],

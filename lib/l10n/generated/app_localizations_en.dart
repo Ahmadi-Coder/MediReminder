@@ -299,6 +299,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refillThresholdDays => 'Low stock threshold (days)';
 
   @override
+  String get scheduleDateHelp =>
+      'Reminders start on the start date. End date is optional; leave it unset for ongoing reminders.';
+
+  @override
+  String get unitsPerDoseHelp =>
+      'How many stock units are used each time you take this medicine (for example, tablets per dose).';
+
+  @override
+  String get refillThresholdDaysHelp =>
+      'Show a low-stock warning when the estimated supply reaches this many days.';
+
+  @override
   String get mondayShort => 'Mon';
 
   @override
