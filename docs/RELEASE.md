@@ -12,3 +12,11 @@ The current Android minimum SDK is 24, inherited from Flutter 3.50's Gradle exte
 Build artifacts with `flutter build apk --release --split-per-abi`, `flutter build apk --release`, and optionally `flutter build appbundle --release`. Inspect the APKs, install on a physical device, and complete `MANUAL_TESTS.md` before publishing. Publish APKs with SHA-256 checksums and update the download link in the README.
 
 Never commit the keystore or `android/key.properties`. Record the Flutter version, build name/number, artifact sizes, and checksums with each release.
+
+## Install an APK on Android
+
+Download the APK that matches the phone. For most current Android phones, choose `MediReminder-1.1.0-arm64-v8a.apk`; use the universal APK if the device architecture is unknown. In Android Settings, allow the browser or file manager to install unknown apps, open the downloaded APK, and accept Android's installation prompts. Install a newer build over the existing app only when it is signed with the same release keystore.
+
+## Signing and version updates
+
+Keep `D:\MediReminder-signing\medireminder-release.jks` and `android/key.properties` on the build machine. Back up the keystore and both passwords in a separate secure location. Never copy either into Git or a public release. Before each release, increase the build number after the `+` in `pubspec.yaml`; increment the version name when preparing a user-facing version. Build and verify the signed APKs using the commands above, then record their sizes and SHA-256 checksums in the GitHub Release notes.

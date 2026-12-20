@@ -51,6 +51,7 @@ app.*.map.json
 /MediReminder-debug.apk
 /android/key.properties
 /android/build/
+**/.kotlin/
 *.jks
 *.keystore
 service-account-*.json

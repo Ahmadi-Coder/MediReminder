@@ -536,6 +536,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get alarmPermissionNeeded => 'Autorisation d\'alarme nécessaire';
 
   @override
+  String get batteryHelp => 'Fiabiliser les rappels';
+
+  @override
+  String get batteryHelpIntro =>
+      'Certains téléphones limitent les applications en arrière-plan pour économiser la batterie. Si les rappels sont retardés, ajustez les paramètres de batterie de MediReminder.';
+
+  @override
+  String get batteryHelpStepOne =>
+      'Ouvrez Paramètres, Applications, MediReminder, puis Batterie.';
+
+  @override
+  String get batteryHelpStepTwo =>
+      'Autorisez l’activité en arrière-plan ou choisissez Sans restriction. Le libellé varie selon le téléphone.';
+
+  @override
+  String get batteryHelpStepThree =>
+      'Si l’option existe, désactivez l’optimisation de la batterie pour MediReminder. Aucune autorisation spéciale de batterie n’est nécessaire.';
+
+  @override
   String get alarmPermissionDescription =>
       'Autorisez les notifications et les alarmes exactes pour les rappels de dose.';
 

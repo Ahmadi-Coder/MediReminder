@@ -46,10 +46,9 @@ flutter run
 
 ## APK download
 
-The Android debug APK is available from the
-[MediReminder v1.0.0 GitHub release](https://github.com/Ahmadi-Coder/MediReminder/releases/tag/v1.0.0).
-It is attached as a release asset rather than committed to Git because it
-exceeds GitHub's 100 MB per-file limit.
+The Android release APKs are available from the
+[MediReminder v1.1.0 GitHub release](https://github.com/Ahmadi-Coder/MediReminder/releases/tag/v1.1.0).
+APK files are attached as release assets rather than committed to Git.
 
 The next Android release is version `1.1.0+2`. See [docs/RELEASE.md](docs/RELEASE.md)
 for the signing and artifact process, and [docs/MANUAL_TESTS.md](docs/MANUAL_TESTS.md)
@@ -135,6 +134,8 @@ phones.
   header, reveals the wave and form in sequence, and transitions the same wave
   header between login, account creation, and password reset. Reduced-motion
   settings complete the intro immediately; debug builds include a replay button.
+- The Profile screen includes battery restriction guidance for phones that delay
+  background reminders. The app does not request special battery permissions.
 
 ## Validation
 

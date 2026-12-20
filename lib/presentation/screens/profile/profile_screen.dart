@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
+
 import '../../../core/services/notification_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/app_strings.dart';
+import '../../routes.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/medicine_provider.dart';
 import '../../providers/settings_provider.dart';
@@ -52,13 +54,34 @@ class ProfileScreen extends StatelessWidget {
                 isExpanded: true,
                 underline: const SizedBox.shrink(),
                 items: [
-                  DropdownMenuItem(value: null, child: Text(AppStrings.systemDefault)),
-                  DropdownMenuItem(value: 'en', child: Text(AppStrings.languageEnglish)),
-                  DropdownMenuItem(value: 'ur', child: Text(AppStrings.languageUrdu)),
-                  DropdownMenuItem(value: 'ar', child: Text(AppStrings.languageArabic)),
-                  DropdownMenuItem(value: 'hi', child: Text(AppStrings.languageHindi)),
-                  DropdownMenuItem(value: 'es', child: Text(AppStrings.languageSpanish)),
-                  DropdownMenuItem(value: 'fr', child: Text(AppStrings.languageFrench)),
+                  DropdownMenuItem(
+                    value: null,
+                    child: Text(AppStrings.systemDefault),
+                  ),
+                  DropdownMenuItem(
+                    value: 'en',
+                    child: Text(AppStrings.languageEnglish),
+                  ),
+                  DropdownMenuItem(
+                    value: 'ur',
+                    child: Text(AppStrings.languageUrdu),
+                  ),
+                  DropdownMenuItem(
+                    value: 'ar',
+                    child: Text(AppStrings.languageArabic),
+                  ),
+                  DropdownMenuItem(
+                    value: 'hi',
+                    child: Text(AppStrings.languageHindi),
+                  ),
+                  DropdownMenuItem(
+                    value: 'es',
+                    child: Text(AppStrings.languageSpanish),
+                  ),
+                  DropdownMenuItem(
+                    value: 'fr',
+                    child: Text(AppStrings.languageFrench),
+                  ),
                 ],
                 onChanged: settings.setLocale,
               ),
@@ -80,7 +103,9 @@ class ProfileScreen extends StatelessWidget {
                 } catch (error) {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(AppStrings.saveThemeFailed(error))),
+                      SnackBar(
+                        content: Text(AppStrings.saveThemeFailed(error)),
+                      ),
                     );
                   }
                 }
@@ -102,9 +127,7 @@ class ProfileScreen extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: DropdownButtonFormField<String>(
                         initialValue: settings.alarmSoundSettings.toneId,
-                        decoration: InputDecoration(
-                          labelText: AppStrings.tone,
-                        ),
+                        decoration: InputDecoration(labelText: AppStrings.tone),
                         items: [
                           DropdownMenuItem(
                             value: 'beep',
@@ -140,10 +163,10 @@ class ProfileScreen extends StatelessWidget {
                               min: 0.5,
                               max: 1,
                               divisions: 10,
-                                label: AppStrings.volumePercent(
-                                  (settings.alarmSoundSettings.volume * 100)
-                                      .round(),
-                                ),
+                              label: AppStrings.volumePercent(
+                                (settings.alarmSoundSettings.volume * 100)
+                                    .round(),
+                              ),
                               onChanged: (volume) {
                                 settings.setAlarmSoundSettings(
                                   settings.alarmSoundSettings.copyWith(
@@ -155,7 +178,8 @@ class ProfileScreen extends StatelessWidget {
                           ),
                           Text(
                             AppStrings.volumePercent(
-                              (settings.alarmSoundSettings.volume * 100).round(),
+                              (settings.alarmSoundSettings.volume * 100)
+                                  .round(),
                             ),
                           ),
                         ],
@@ -187,9 +211,7 @@ class ProfileScreen extends StatelessWidget {
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text(
-                                    AppStrings.alarmTestScheduled,
-                                  ),
+                                  content: Text(AppStrings.alarmTestScheduled),
                                 ),
                               );
                             }
@@ -255,6 +277,17 @@ class ProfileScreen extends StatelessWidget {
                 subtitle: Text(medicine.alarmSetupError!),
               ),
             ),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.battery_saver_outlined),
+              title: Text(AppStrings.batteryHelp),
+              subtitle: Text(AppStrings.batteryHelpIntro),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () =>
+                  Navigator.of(context).pushNamed(AppRoutes.batteryHelp),
+            ),
+          ),
           const SizedBox(height: 12),
           OutlinedButton.icon(
             style: OutlinedButton.styleFrom(

@@ -532,6 +532,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get alarmPermissionNeeded => 'إذن التنبيه مطلوب';
 
   @override
+  String get batteryHelp => 'حافظ على موثوقية التذكيرات';
+
+  @override
+  String get batteryHelpIntro =>
+      'تقيّد بعض الهواتف التطبيقات التي تعمل في الخلفية لتوفير البطارية. إذا تأخرت التذكيرات، فغيّر إعدادات بطارية MediReminder.';
+
+  @override
+  String get batteryHelpStepOne =>
+      'افتح الإعدادات، ثم التطبيقات، ثم MediReminder، ثم البطارية.';
+
+  @override
+  String get batteryHelpStepTwo =>
+      'اسمح بالنشاط في الخلفية أو اختر بلا قيود. قد تختلف التسمية حسب الهاتف.';
+
+  @override
+  String get batteryHelpStepThree =>
+      'إذا كان الخيار متاحاً، فأوقف تحسين البطارية لـ MediReminder. لا يلزم إذن خاص للبطارية.';
+
+  @override
   String get alarmPermissionDescription =>
       'السماح بالإشعارات والإنذارات الدقيقة لتذكير الجرعة.';
 

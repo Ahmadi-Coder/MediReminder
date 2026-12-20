@@ -532,6 +532,25 @@ class AppLocalizationsHi extends AppLocalizations {
   String get alarmPermissionNeeded => 'अलार्म अनुमति की आवश्यकता है';
 
   @override
+  String get batteryHelp => 'रिमाइंडर भरोसेमंद रखें';
+
+  @override
+  String get batteryHelpIntro =>
+      'बैटरी बचाने के लिए कुछ फ़ोन बैकग्राउंड ऐप्स को सीमित करते हैं। रिमाइंडर देर से आएँ तो MediReminder की बैटरी सेटिंग बदलें।';
+
+  @override
+  String get batteryHelpStepOne =>
+      'सेटिंग्स खोलें, फिर ऐप्स, MediReminder और बैटरी चुनें।';
+
+  @override
+  String get batteryHelpStepTwo =>
+      'बैकग्राउंड गतिविधि की अनुमति दें या अनियंत्रित चुनें। विकल्प का नाम फ़ोन के अनुसार बदल सकता है।';
+
+  @override
+  String get batteryHelpStepThree =>
+      'यदि विकल्प हो, तो MediReminder के लिए बैटरी ऑप्टिमाइज़ेशन बंद करें। किसी विशेष बैटरी अनुमति की ज़रूरत नहीं है।';
+
+  @override
   String get alarmPermissionDescription =>
       'खुराक अनुस्मारक के लिए सूचनाओं और सटीक अलार्म की अनुमति दें।';
 

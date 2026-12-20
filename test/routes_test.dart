@@ -17,6 +17,7 @@ void main() {
       AppRoutes.addMedicine,
       AppRoutes.history,
       AppRoutes.profile,
+      AppRoutes.batteryHelp,
       AppRoutes.statistics,
     ];
     for (final name in routes) {

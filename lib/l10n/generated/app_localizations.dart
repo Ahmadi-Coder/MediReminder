@@ -1,12 +1,9 @@
 import 'dart:async';
 
-import 'package:cupertino_ui/cupertino_ui.dart' as cupertino;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart'
-    show GlobalWidgetsLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:material_ui/material_ui.dart' as mui;
 
 import 'app_localizations_ar.dart';
 import 'app_localizations_en.dart';
@@ -94,8 +91,8 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        mui.GlobalMaterialLocalizations.delegate,
-        cupertino.GlobalCupertinoLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
       ];
 
@@ -1116,6 +1113,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Alarm permission needed'**
   String get alarmPermissionNeeded;
+
+  /// No description provided for @batteryHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep reminders reliable'**
+  String get batteryHelp;
+
+  /// No description provided for @batteryHelpIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Some phones limit background apps to save battery. If reminders are delayed, adjust MediReminder battery settings.'**
+  String get batteryHelpIntro;
+
+  /// No description provided for @batteryHelpStepOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings, then Apps, then MediReminder, then Battery.'**
+  String get batteryHelpStepOne;
+
+  /// No description provided for @batteryHelpStepTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow background activity or choose Unrestricted. Wording varies by phone.'**
+  String get batteryHelpStepTwo;
+
+  /// No description provided for @batteryHelpStepThree.
+  ///
+  /// In en, this message translates to:
+  /// **'If available, turn off battery optimization for MediReminder. No special battery permission is needed.'**
+  String get batteryHelpStepThree;
 
   /// No description provided for @alarmPermissionDescription.
   ///

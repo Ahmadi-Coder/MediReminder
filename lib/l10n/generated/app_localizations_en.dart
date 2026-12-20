@@ -527,6 +527,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get alarmPermissionNeeded => 'Alarm permission needed';
 
   @override
+  String get batteryHelp => 'Keep reminders reliable';
+
+  @override
+  String get batteryHelpIntro =>
+      'Some phones limit background apps to save battery. If reminders are delayed, adjust MediReminder battery settings.';
+
+  @override
+  String get batteryHelpStepOne =>
+      'Open Settings, then Apps, then MediReminder, then Battery.';
+
+  @override
+  String get batteryHelpStepTwo =>
+      'Allow background activity or choose Unrestricted. Wording varies by phone.';
+
+  @override
+  String get batteryHelpStepThree =>
+      'If available, turn off battery optimization for MediReminder. No special battery permission is needed.';
+
+  @override
   String get alarmPermissionDescription =>
       'Allow notifications and exact alarms for dose reminders.';
 

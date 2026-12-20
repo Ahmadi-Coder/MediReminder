@@ -529,6 +529,25 @@ class AppLocalizationsUr extends AppLocalizations {
   String get alarmPermissionNeeded => 'الارم کی اجازت درکار ہے۔';
 
   @override
+  String get batteryHelp => 'یاد دہانیوں کو قابلِ اعتماد رکھیں';
+
+  @override
+  String get batteryHelpIntro =>
+      'بیٹری بچانے کے لیے کچھ فون پس منظر میں چلنے والی ایپس کو محدود کرتے ہیں۔ اگر یاد دہانیاں دیر سے آئیں تو MediReminder کی بیٹری سیٹنگز تبدیل کریں۔';
+
+  @override
+  String get batteryHelpStepOne =>
+      'Settings کھولیں، پھر Apps، MediReminder اور Battery پر جائیں۔';
+
+  @override
+  String get batteryHelpStepTwo =>
+      'پس منظر کی سرگرمی کی اجازت دیں یا Unrestricted منتخب کریں۔ نام فون کے لحاظ سے مختلف ہو سکتا ہے۔';
+
+  @override
+  String get batteryHelpStepThree =>
+      'اگر یہ اختیار موجود ہو تو MediReminder کے لیے بیٹری آپٹیمائزیشن بند کریں۔ کسی خاص بیٹری اجازت کی ضرورت نہیں۔';
+
+  @override
   String get alarmPermissionDescription =>
       'خوراک کی یاد دہانیوں کے لیے اطلاعات اور عین الارم کی اجازت دیں۔';
 
