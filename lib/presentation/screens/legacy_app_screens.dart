@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -10,6 +12,12 @@ import '../../core/services/notification_service.dart';
 import '../../domain/entities/medicine.dart';
 import '../providers/app_providers.dart';
 import '../routes.dart';
+import '../../core/app_strings.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_spacing.dart';
+import '../widgets/app_logo.dart';
+import '../widgets/auth_widgets.dart';
+import '../widgets/wave_header.dart';
 
 class StartupFlow extends StatefulWidget {
   const StartupFlow({super.key});
@@ -87,118 +95,259 @@ class _FirebaseSetupScreen extends StatelessWidget {
   }
 }
 
-class _SplashScreen extends StatelessWidget {
+class _SplashScreen extends StatefulWidget {
   const _SplashScreen({required this.onNext});
   final VoidCallback onNext;
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppTheme.navy,
-      body: Center(
-        child: FutureBuilder(
-          future: Future<void>.delayed(const Duration(milliseconds: 800)),
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.done) {
-              WidgetsBinding.instance.addPostFrameCallback((_) => onNext());
-            }
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 96,
-                  height: 96,
-                  decoration: BoxDecoration(
-                    color: AppTheme.lime,
-                    borderRadius: BorderRadius.circular(28),
-                  ),
-                  child: const Icon(
-                    Icons.medication_rounded,
-                    size: 52,
-                    color: AppTheme.navy,
-                  ),
-                ),
-                const SizedBox(height: 18),
-                const Text(
-                  'MediReminder',
+  State<_SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<_SplashScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _logoScale;
+  late final Animation<double> _logoOpacity;
+  late final Animation<Offset> _nameOffset;
+  late final Animation<double> _nameOpacity;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1500),
+    );
+    _logoScale = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0, 0.42, curve: Curves.easeOutCubic),
+    ).drive(Tween<double>(begin: 0.65, end: 1));
+    _logoOpacity = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0, 0.38, curve: Curves.easeOut),
+    );
+    _nameOffset = Tween<Offset>(begin: const Offset(0, 0.18), end: Offset.zero)
+        .animate(
+          CurvedAnimation(
+            parent: _controller,
+            curve: const Interval(0.35, 0.7, curve: Curves.easeOutCubic),
+          ),
+        );
+    _nameOpacity = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.35, 0.7, curve: Curves.easeOut),
+    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final reducedMotion = MediaQuery.disableAnimationsOf(context);
+      if (reducedMotion) {
+        _controller.value = 1;
+        Future<void>.delayed(const Duration(milliseconds: 250), () {
+          if (mounted) widget.onNext();
+        });
+      } else {
+        _controller.forward().whenComplete(() {
+          if (mounted) widget.onNext();
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: AppColors.royalBlue,
+    body: Center(
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, _) => Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            FadeTransition(
+              opacity: _logoOpacity,
+              child: ScaleTransition(
+                scale: _logoScale,
+                child: const AppLogo(size: 90),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            FadeTransition(
+              opacity: _nameOpacity,
+              child: SlideTransition(
+                position: _nameOffset,
+                child: const Text(
+                  AppStrings.appName,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 28,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-                const SizedBox(height: 8),
-                const Text(
-                  'Never miss a dose again',
-                  style: TextStyle(color: Colors.white70),
-                ),
-              ],
-            );
-          },
+              ),
+            ),
+          ],
         ),
       ),
-    );
-  }
+    ),
+  );
 }
 
-class _OnboardingScreen extends StatelessWidget {
+class _OnboardingScreen extends StatefulWidget {
   const _OnboardingScreen({required this.onNext});
   final VoidCallback onNext;
 
   @override
+  State<_OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends State<_OnboardingScreen> {
+  final PageController _pageController = PageController();
+  int _pageIndex = 0;
+
+  static const _pages = [
+    (
+      Icons.notifications_active_rounded,
+      AppStrings.onboardingReminderTitle,
+      AppStrings.onboardingReminderBody,
+    ),
+    (
+      Icons.check_circle_outline_rounded,
+      AppStrings.onboardingTrackingTitle,
+      AppStrings.onboardingTrackingBody,
+    ),
+    (
+      Icons.health_and_safety_outlined,
+      AppStrings.onboardingSafeTitle,
+      AppStrings.onboardingSafeBody,
+    ),
+  ];
+
+  void _advance() {
+    if (_pageIndex == _pages.length - 1) {
+      widget.onNext();
+      return;
+    }
+    _pageController.nextPage(
+      duration: const Duration(milliseconds: 260),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final illustrationSize = MediaQuery.sizeOf(context).height < 700
-        ? 180.0
-        : 220.0;
+        ? 164.0
+        : 210.0;
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(AppSpacing.lg),
           child: Column(
             children: [
-              const Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'MediReminder',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const AppLogo(size: 38),
+                  TextButton(
+                    onPressed: widget.onNext,
+                    child: const Text(AppStrings.skip),
+                  ),
+                ],
+              ),
+              Expanded(
+                child: PageView.builder(
+                  controller: _pageController,
+                  itemCount: _pages.length,
+                  onPageChanged: (index) => setState(() => _pageIndex = index),
+                  itemBuilder: (context, index) {
+                    final page = _pages[index];
+                    return LayoutBuilder(
+                      builder: (context, constraints) {
+                        final pageIllustrationSize = constraints.maxHeight < 400
+                            ? 136.0
+                            : illustrationSize;
+                        return Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: pageIllustrationSize,
+                              height: pageIllustrationSize,
+                              decoration: BoxDecoration(
+                                color: AppColors.royalBlue.withValues(
+                                  alpha: 0.1,
+                                ),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                page.$1,
+                                size: pageIllustrationSize * 0.46,
+                                color: AppColors.indigo,
+                              ),
+                            ),
+                            const SizedBox(height: AppSpacing.md),
+                            Text(
+                              page.$2,
+                              style: Theme.of(context).textTheme.headlineSmall,
+                              textAlign: TextAlign.center,
+                            ),
+                            const SizedBox(height: AppSpacing.sm),
+                            Text(
+                              page.$3,
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.bodyLarge
+                                  ?.copyWith(color: AppColors.muted),
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
                 ),
               ),
-              const Spacer(),
-              Container(
-                width: illustrationSize,
-                height: illustrationSize,
-                decoration: const BoxDecoration(
-                  color: Color(0xFFEAF0FF),
-                  shape: BoxShape.circle,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List.generate(
+                  _pages.length,
+                  (index) => AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    margin: const EdgeInsets.symmetric(horizontal: 4),
+                    width: index == _pageIndex ? 22 : 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: index == _pageIndex
+                          ? AppColors.indigo
+                          : AppColors.muted.withValues(alpha: 0.35),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
                 ),
-                child: const Icon(
-                  Icons.notifications_active_rounded,
-                  size: 100,
-                  color: AppTheme.navy,
-                ),
               ),
-              const SizedBox(height: 32),
-              const Text(
-                'Smart medicine reminders',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 10),
-              const Text(
-                'Set your medicine schedule once and get notified on time, every day.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: AppTheme.muted),
-              ),
-              const Spacer(),
-              ElevatedButton(
-                onPressed: onNext,
-                child: const Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text('Get started'),
-                    SizedBox(width: 8),
-                    Icon(Icons.arrow_forward),
-                  ],
+              const SizedBox(height: AppSpacing.lg),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: _advance,
+                  icon: Icon(
+                    _pageIndex == _pages.length - 1
+                        ? Icons.check_rounded
+                        : Icons.arrow_forward_rounded,
+                  ),
+                  label: Text(
+                    _pageIndex == _pages.length - 1
+                        ? AppStrings.getStarted
+                        : AppStrings.next,
+                  ),
                 ),
               ),
             ],
@@ -221,16 +370,65 @@ class _AuthScreenState extends State<_AuthScreen> {
   bool createAccount = false;
   bool forgotPassword = false;
   bool isSubmitting = false;
+  bool showPassword = false;
+  bool showConfirmPassword = false;
+  bool resetSent = false;
+  int cooldownSeconds = 0;
+  String? serviceError;
+  final Map<String, String?> fieldErrors = {};
   final name = TextEditingController();
   final email = TextEditingController();
   final password = TextEditingController();
   final confirmPassword = TextEditingController();
+  final nameFocus = FocusNode();
+  final emailFocus = FocusNode();
+  final passwordFocus = FocusNode();
+  final confirmFocus = FocusNode();
+  Timer? cooldownTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    emailFocus.addListener(_validateEmailOnBlur);
+  }
+
+  void _validateEmailOnBlur() {
+    if (emailFocus.hasFocus) return;
+    final value = email.text.trim();
+    if (RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value)) {
+      return;
+    }
+    setState(() => fieldErrors['email'] = AppStrings.invalidEmail);
+  }
 
   Future<void> _submit() async {
     final provider = context.read<AppProvider>();
     final enteredEmail = email.text.trim();
-    if (enteredEmail.isEmpty || !enteredEmail.contains('@')) {
-      _showMessage('Enter a valid email address.');
+    fieldErrors.clear();
+    serviceError = null;
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(enteredEmail)) {
+      fieldErrors['email'] = AppStrings.invalidEmail;
+      emailFocus.requestFocus();
+      setState(() {});
+      return;
+    }
+
+    if (createAccount && name.text.trim().isEmpty) {
+      fieldErrors['name'] = AppStrings.nameRequired;
+      nameFocus.requestFocus();
+      setState(() {});
+      return;
+    }
+    if (!forgotPassword && password.text.length < 6) {
+      fieldErrors['password'] = AppStrings.passwordTooShort;
+      passwordFocus.requestFocus();
+      setState(() {});
+      return;
+    }
+    if (createAccount && password.text != confirmPassword.text) {
+      fieldErrors['confirmPassword'] = AppStrings.passwordsDoNotMatch;
+      confirmFocus.requestFocus();
+      setState(() {});
       return;
     }
 
@@ -240,36 +438,41 @@ class _AuthScreenState extends State<_AuthScreen> {
       if (forgotPassword) {
         error = await provider.sendPasswordReset(enteredEmail);
         if (error == null && mounted) {
-          setState(() => forgotPassword = false);
-          _showMessage('Password reset link sent to $enteredEmail.');
+          setState(() {
+            resetSent = true;
+            cooldownSeconds = 30;
+          });
+          cooldownTimer?.cancel();
+          cooldownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+            if (!mounted) {
+              timer.cancel();
+              return;
+            }
+            if (cooldownSeconds <= 1) {
+              timer.cancel();
+              setState(() => cooldownSeconds = 0);
+            } else {
+              setState(() => cooldownSeconds--);
+            }
+          });
         }
       } else if (createAccount) {
-        if (name.text.trim().isEmpty) {
-          error = 'Enter your name.';
-        } else if (password.text.length < 6) {
-          error = 'Password must be at least 6 characters.';
-        } else if (password.text != confirmPassword.text) {
-          error = 'Passwords do not match.';
-        } else {
-          error = await provider.createAccount(
-            name: name.text,
-            email: enteredEmail,
-            password: password.text,
-          );
-        }
+        error = await provider.createAccount(
+          name: name.text,
+          email: enteredEmail,
+          password: password.text,
+        );
       } else {
-        if (password.text.isEmpty) {
-          error = 'Enter your password.';
-        } else {
-          error = await provider.signIn(
-            email: enteredEmail,
-            password: password.text,
-          );
-        }
+        error = await provider.signIn(
+          email: enteredEmail,
+          password: password.text,
+        );
       }
-      if (error != null && mounted) _showMessage(error);
+      if (error != null && mounted) setState(() => serviceError = error);
     } catch (error) {
-      if (mounted) _showMessage('Could not complete the request: $error');
+      if (mounted) {
+        setState(() => serviceError = '${AppStrings.requestFailed} $error');
+      }
     } finally {
       if (mounted) setState(() => isSubmitting = false);
     }
@@ -279,180 +482,375 @@ class _AuthScreenState extends State<_AuthScreen> {
     setState(() => isSubmitting = true);
     try {
       final error = await context.read<AppProvider>().signInWithGoogle();
-      if (error != null && mounted) _showMessage(error);
+      if (error != null && mounted) setState(() => serviceError = error);
     } catch (error) {
-      if (mounted) _showMessage('Google sign-in failed: $error');
+      if (mounted) {
+        setState(() => serviceError = '${AppStrings.googleFailed} $error');
+      }
     } finally {
       if (mounted) setState(() => isSubmitting = false);
     }
   }
 
-  void _showMessage(String message) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
+  void _toggleCreateAccount() {
+    setState(() {
+      createAccount = !createAccount;
+      forgotPassword = false;
+      resetSent = false;
+      serviceError = null;
+      fieldErrors.clear();
+    });
+  }
+
+  @override
+  void dispose() {
+    emailFocus.removeListener(_validateEmailOnBlur);
+    cooldownTimer?.cancel();
+    name.dispose();
+    email.dispose();
+    password.dispose();
+    confirmPassword.dispose();
+    nameFocus.dispose();
+    emailFocus.dispose();
+    passwordFocus.dispose();
+    confirmFocus.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final provider = context.read<AppProvider>();
+    final size = MediaQuery.sizeOf(context);
+    final headerHeight = (size.height * 0.43).clamp(265.0, 340.0);
+    final disableMotion = MediaQuery.disableAnimationsOf(context);
+    final animationDuration = disableMotion
+        ? Duration.zero
+        : const Duration(milliseconds: 380);
     return Scaffold(
-      appBar: AppBar(
-        leading: forgotPassword
-            ? IconButton(
-                icon: const Icon(Icons.arrow_back),
-                onPressed: () => setState(() => forgotPassword = false),
-              )
-            : null,
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
+      body: LayoutBuilder(
+        builder: (context, constraints) => SingleChildScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'MediReminder',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 32),
-              Text(
-                forgotPassword
-                    ? 'Forgot password?'
-                    : createAccount
-                    ? 'Create account'
-                    : 'Welcome back',
-                style: const TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                forgotPassword
-                    ? 'Enter your email to receive a password reset link.'
-                    : 'Sign in to manage your medicines and reminders.',
-                style: const TextStyle(color: AppTheme.muted),
-              ),
-              if (createAccount) ...[
-                const SizedBox(height: 24),
-                TextField(
-                  controller: name,
-                  textCapitalization: TextCapitalization.words,
-                  decoration: const InputDecoration(labelText: 'Full name'),
-                ),
-              ],
-              const SizedBox(height: 20),
-              TextField(
-                controller: email,
-                decoration: const InputDecoration(
-                  labelText: 'Email',
-                  prefixIcon: Icon(Icons.email_outlined),
-                ),
-              ),
-              if (!forgotPassword) ...[
-                const SizedBox(height: 14),
-                TextField(
-                  controller: password,
-                  obscureText: true,
-                  autofillHints: const [AutofillHints.password],
-                  decoration: const InputDecoration(
-                    labelText: 'Password',
-                    prefixIcon: Icon(Icons.lock_outline),
-                  ),
-                ),
-                if (createAccount) ...[
-                  const SizedBox(height: 14),
-                  TextField(
-                    controller: confirmPassword,
-                    obscureText: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Confirm password',
-                      prefixIcon: Icon(Icons.lock_outline),
+              WaveHeader(
+                height: headerHeight,
+                variant: createAccount ? 1 : (forgotPassword ? 2 : 0),
+                child: SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      AppSpacing.lg,
+                      AppSpacing.md,
+                      AppSpacing.lg,
+                      0,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            if (createAccount || forgotPassword)
+                              IconButton(
+                                tooltip: AppStrings.backToLogin,
+                                constraints: const BoxConstraints(
+                                  minWidth: AppSpacing.minimumTapTarget,
+                                  minHeight: AppSpacing.minimumTapTarget,
+                                ),
+                                onPressed: () => setState(() {
+                                  createAccount = false;
+                                  forgotPassword = false;
+                                  resetSent = false;
+                                  fieldErrors.clear();
+                                  serviceError = null;
+                                }),
+                                icon: const Icon(Icons.arrow_back),
+                                color: Colors.white,
+                              )
+                            else
+                              const AppLogo(size: 38),
+                            const SizedBox(width: AppSpacing.sm),
+                            const Text(
+                              AppStrings.appName,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 18,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.lg),
+                        AnimatedSwitcher(
+                          duration: animationDuration,
+                          child: Column(
+                            key: ValueKey((createAccount, forgotPassword)),
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                forgotPassword
+                                    ? AppStrings.resetPassword
+                                    : createAccount
+                                    ? AppStrings.createSomethingNew
+                                    : AppStrings.welcomeBack,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 28,
+                                  fontWeight: FontWeight.w300,
+                                ),
+                              ),
+                              const SizedBox(height: AppSpacing.sm),
+                              Text(
+                                forgotPassword
+                                    ? AppStrings.resetEmailPrompt
+                                    : AppStrings.welcomeSubtitle,
+                                style: TextStyle(
+                                  color: Colors.white.withValues(alpha: 0.86),
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                      ],
                     ),
                   ),
-                ],
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: TextButton(
-                    onPressed: () => setState(() => forgotPassword = true),
-                    child: const Text('Forgot password?'),
-                  ),
                 ),
-              ],
-              const SizedBox(height: 12),
-              ElevatedButton(
-                onPressed: isSubmitting ? null : _submit,
-                child: isSubmitting
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : Text(
-                        forgotPassword
-                            ? 'Send reset link'
-                            : createAccount
-                            ? 'Create account'
-                            : 'Sign in',
+              ),
+              Transform.translate(
+                offset: const Offset(0, -28),
+                child: AuthSheet(
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      AppSpacing.lg,
+                      AppSpacing.lg,
+                      AppSpacing.lg,
+                      AppSpacing.md,
+                    ),
+                    child: AnimatedSwitcher(
+                      duration: animationDuration,
+                      switchInCurve: Curves.easeInOutCubic,
+                      switchOutCurve: Curves.easeInOutCubic,
+                      transitionBuilder: (child, animation) => FadeTransition(
+                        opacity: animation,
+                        child: SlideTransition(
+                          position: Tween<Offset>(
+                            begin: const Offset(0, 0.025),
+                            end: Offset.zero,
+                          ).animate(animation),
+                          child: child,
+                        ),
                       ),
+                      child: resetSent
+                          ? _buildResetSuccess()
+                          : _buildAuthForm(provider),
+                    ),
+                  ),
+                ),
               ),
-              if (!forgotPassword && provider.firebaseAvailable) ...[
-                const SizedBox(height: 16),
-                const Row(
-                  children: [
-                    Expanded(child: Divider()),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 12),
-                      child: Text('or'),
-                    ),
-                    Expanded(child: Divider()),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                OutlinedButton.icon(
-                  onPressed: isSubmitting ? null : _googleSubmit,
-                  icon: const Text(
-                    'G',
-                    style: TextStyle(
-                      color: Color(0xFFDB4437),
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  label: const Text('Continue with Google'),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(48),
-                  ),
-                ),
-              ],
-              if (!forgotPassword) ...[
-                const SizedBox(height: 18),
-                Center(
-                  child: TextButton(
-                    onPressed: () =>
-                        setState(() => createAccount = !createAccount),
-                    child: Text(
-                      createAccount
-                          ? 'Already have an account? Sign in'
-                          : "Don't have an account? Create account",
-                    ),
-                  ),
-                ),
-              ],
-              if (!provider.firebaseAvailable) ...[
-                const SizedBox(height: 16),
-                const Text(
-                  'Demo mode: Firebase configuration is not added yet.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: AppTheme.muted, fontSize: 12),
-                ),
-              ],
             ],
           ),
         ),
       ),
     );
   }
+
+  Widget _buildAuthForm(AppProvider provider) => Column(
+    key: ValueKey((createAccount, forgotPassword, resetSent)),
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      if (serviceError != null) ...[
+        Semantics(
+          liveRegion: true,
+          child: Container(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.errorContainer,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              serviceError!,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.md),
+      ],
+      if (createAccount) ...[
+        AuthTextField(
+          controller: name,
+          focusNode: nameFocus,
+          label: AppStrings.fullName,
+          icon: Icons.person_outline,
+          errorText: fieldErrors['name'],
+          textInputAction: TextInputAction.next,
+          autofillHints: const [AutofillHints.name],
+          onFieldSubmitted: (_) => emailFocus.requestFocus(),
+        ),
+        const SizedBox(height: AppSpacing.md),
+      ],
+      AuthTextField(
+        controller: email,
+        focusNode: emailFocus,
+        label: AppStrings.email,
+        icon: Icons.email_outlined,
+        errorText: fieldErrors['email'],
+        keyboardType: TextInputType.emailAddress,
+        textInputAction: forgotPassword
+            ? TextInputAction.done
+            : TextInputAction.next,
+        autofillHints: const [AutofillHints.email],
+        onFieldSubmitted: (_) {
+          if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+              .hasMatch(email.text.trim())) {
+            setState(() => fieldErrors['email'] = AppStrings.invalidEmail);
+            emailFocus.requestFocus();
+          } else if (!forgotPassword) {
+            passwordFocus.requestFocus();
+          } else if (!isSubmitting) {
+            _submit();
+          }
+        },
+        onChanged: (_) {
+          if (fieldErrors.containsKey('email')) {
+            setState(() => fieldErrors.remove('email'));
+          }
+        },
+      ),
+      if (!forgotPassword) ...[
+        const SizedBox(height: AppSpacing.md),
+        AuthTextField(
+          controller: password,
+          focusNode: passwordFocus,
+          label: AppStrings.password,
+          icon: Icons.lock_outline,
+          errorText: fieldErrors['password'],
+          obscureText: !showPassword,
+          passwordField: true,
+          onToggleVisibility: () =>
+              setState(() => showPassword = !showPassword),
+          textInputAction: createAccount
+              ? TextInputAction.next
+              : TextInputAction.done,
+          autofillHints: const [AutofillHints.password],
+          onFieldSubmitted: (_) {
+            if (createAccount) {
+              confirmFocus.requestFocus();
+            } else if (!isSubmitting) {
+              _submit();
+            }
+          },
+        ),
+        if (createAccount) ...[
+          const SizedBox(height: AppSpacing.md),
+          AuthTextField(
+            controller: confirmPassword,
+            focusNode: confirmFocus,
+            label: AppStrings.confirmPassword,
+            icon: Icons.lock_outline,
+            errorText: fieldErrors['confirmPassword'],
+            obscureText: !showConfirmPassword,
+            passwordField: true,
+            onToggleVisibility: () =>
+                setState(() => showConfirmPassword = !showConfirmPassword),
+            textInputAction: TextInputAction.done,
+            onFieldSubmitted: (_) {
+              if (!isSubmitting) _submit();
+            },
+          ),
+        ],
+        if (!createAccount)
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton(
+              onPressed: () => setState(() {
+                forgotPassword = true;
+                resetSent = false;
+                serviceError = null;
+              }),
+              child: const Text(AppStrings.forgotPassword),
+            ),
+          ),
+      ],
+      const SizedBox(height: AppSpacing.sm),
+      PrimaryButton(
+        label: forgotPassword
+            ? AppStrings.sendResetLink
+            : createAccount
+            ? AppStrings.createAccount
+            : AppStrings.logIn,
+        loading: isSubmitting,
+        onPressed: _submit,
+      ),
+      if (!forgotPassword && provider.firebaseAvailable) ...[
+        const SizedBox(height: AppSpacing.lg),
+        const OrDivider(),
+        const SizedBox(height: AppSpacing.md),
+        SocialButtonRow(
+          providers: [
+            SocialProviderOption(
+              name: AppStrings.google,
+              icon: Icons.g_mobiledata,
+              iconColor: const Color(0xFF4285F4),
+              onPressed: isSubmitting ? null : _googleSubmit,
+            ),
+          ],
+        ),
+      ],
+      if (!forgotPassword) ...[
+        const SizedBox(height: AppSpacing.md),
+        Center(
+          child: TextButton(
+            onPressed: _toggleCreateAccount,
+            child: Text(
+              createAccount
+                  ? AppStrings.alreadyHaveAccountLogIn
+                  : AppStrings.noAccount,
+            ),
+          ),
+        ),
+      ],
+      if (!provider.firebaseAvailable && !forgotPassword) ...[
+        const SizedBox(height: AppSpacing.sm),
+        const Text(
+          AppStrings.demoModeMessage,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: AppColors.muted, fontSize: 12),
+        ),
+      ],
+    ],
+  );
+
+  Widget _buildResetSuccess() => Column(
+    key: const ValueKey('reset-success'),
+    children: [
+      const Icon(
+        Icons.mark_email_read_outlined,
+        size: 52,
+        color: AppColors.royalBlue,
+      ),
+      const SizedBox(height: AppSpacing.md),
+      const Text(AppStrings.forgotPasswordSuccess, textAlign: TextAlign.center),
+      const SizedBox(height: AppSpacing.md),
+      PrimaryButton(
+        label: AppStrings.backToLogin,
+        onPressed: () => setState(() {
+          forgotPassword = false;
+          resetSent = false;
+          serviceError = null;
+        }),
+      ),
+      const SizedBox(height: AppSpacing.sm),
+      TextButton(
+        onPressed: cooldownSeconds > 0 || isSubmitting ? null : _submit,
+        child: Text(
+          cooldownSeconds > 0
+              ? '${AppStrings.resend} ($cooldownSeconds)'
+              : AppStrings.resend,
+        ),
+      ),
+    ],
+  );
 }
 
 class MainShell extends StatefulWidget {

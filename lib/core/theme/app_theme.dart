@@ -1,11 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../presentation/theme/app_colors.dart';
+import '../../presentation/theme/app_spacing.dart';
+import '../../presentation/theme/app_typography.dart';
+
 class AppTheme {
-  static const navy = Color(0xFF1E2A4A);
-  static const lime = Color(0xFFB8F26A);
-  static const blue = Color(0xFF3D6DF2);
-  static const muted = Color(0xFF7B86A0);
-  static const surface = Color(0xFFF7F9FD);
+  static const navy = AppColors.deepNavy;
+  static const lime = AppColors.lime;
+  static const blue = AppColors.royalBlue;
+  static const muted = AppColors.muted;
+  static const surface = AppColors.lightBackground;
 
   static ThemeData get lightTheme => _buildTheme(Brightness.light);
   static ThemeData get darkTheme => _buildTheme(Brightness.dark);
@@ -14,33 +18,34 @@ class AppTheme {
     final isDark = brightness == Brightness.dark;
     final background = isDark ? const Color(0xFF111827) : surface;
     final scheme = ColorScheme.fromSeed(
-      seedColor: blue,
+      seedColor: AppColors.indigo,
       brightness: brightness,
-      primary: isDark ? lime : blue,
-      onPrimary: isDark ? navy : Colors.white,
-      surface: isDark ? const Color(0xFF1B2434) : Colors.white,
+      primary: isDark ? AppColors.skyBlue : AppColors.indigo,
+      onPrimary: Colors.white,
+      surface: isDark ? AppColors.darkSurface : AppColors.lightSurface,
     );
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      fontFamily: 'Poppins',
+      fontFamily: 'Outfit',
+      fontFamilyFallback: const ['Poppins', 'sans-serif'],
       textTheme: const TextTheme(
-        bodyLarge: TextStyle(fontWeight: FontWeight.w400),
-        bodyMedium: TextStyle(fontWeight: FontWeight.w400),
-        bodySmall: TextStyle(fontWeight: FontWeight.w400),
-        titleMedium: TextStyle(fontWeight: FontWeight.w500),
-        titleLarge: TextStyle(fontWeight: FontWeight.w600),
-        headlineSmall: TextStyle(fontWeight: FontWeight.w600),
-        headlineMedium: TextStyle(fontWeight: FontWeight.w600),
+        bodyLarge: AppTypography.body,
+        bodyMedium: AppTypography.body,
+        bodySmall: TextStyle(fontSize: 13),
+        titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+        titleLarge: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+        headlineSmall: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+        headlineMedium: TextStyle(fontSize: 28, fontWeight: FontWeight.w600),
       ),
       scaffoldBackgroundColor: background,
       appBarTheme: AppBarTheme(
-        backgroundColor: isDark ? const Color(0xFF1B2434) : Colors.white,
+        backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
         foregroundColor: isDark ? Colors.white : navy,
         elevation: 0,
         centerTitle: true,
         titleTextStyle: TextStyle(
-          fontFamily: 'Poppins',
+          fontFamily: 'Outfit',
           fontSize: 20,
           fontWeight: FontWeight.w600,
           color: isDark ? Colors.white : navy,
@@ -48,15 +53,15 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: isDark ? const Color(0xFF1B2434) : Colors.white,
+        fillColor: isDark ? AppColors.darkSurface : Colors.white,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
           borderSide: BorderSide(
             color: isDark ? const Color(0xFF39445A) : const Color(0xFFE5E9F2),
           ),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
           borderSide: BorderSide(
             color: isDark ? const Color(0xFF39445A) : const Color(0xFFE5E9F2),
           ),
@@ -64,13 +69,13 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: lime,
-          foregroundColor: navy,
+          backgroundColor: AppColors.indigo,
+          foregroundColor: Colors.white,
           minimumSize: const Size.fromHeight(48),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
           ),
-          textStyle: const TextStyle(fontWeight: FontWeight.w600),
+          textStyle: AppTypography.button,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(

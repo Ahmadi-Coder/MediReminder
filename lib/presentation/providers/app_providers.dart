@@ -1,14 +1,14 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/widgets.dart'
     show AppLifecycleState, WidgetsBinding, WidgetsBindingObserver;
 
 import '../../core/services/notification_service.dart';
+import '../../data/auth/demo_auth_delegate.dart';
+import '../../data/auth/firebase_auth_delegate.dart';
 import '../../data/repositories/firestore_medicine_repository.dart';
 import '../../data/repositories/firestore_dose_history_repository.dart';
 import '../../data/repositories/local_dose_history_repository.dart';
@@ -16,6 +16,7 @@ import '../../data/repositories/local_medicine_repository.dart';
 import '../../domain/entities/dose_record.dart';
 import '../../domain/entities/medicine.dart';
 import '../../domain/entities/alarm_sound_settings.dart';
+import '../../domain/auth/auth_delegate.dart';
 import '../../domain/repositories/dose_history_repository.dart';
 import '../../domain/repositories/medicine_repository.dart';
 
@@ -24,7 +25,13 @@ class AppProvider extends ChangeNotifier with WidgetsBindingObserver {
   static const _alarmSoundSettingsStorageKey =
       'medireminder_alarm_sound_settings_v1';
 
-  AppProvider({required this.firebaseAvailable, this.firebaseSetupError}) {
+  AppProvider({
+    required this.firebaseAvailable,
+    this.firebaseSetupError,
+    AuthDelegate? authDelegate,
+  }) : _authDelegate =
+           authDelegate ??
+           (firebaseAvailable ? FirebaseAuthDelegate() : DemoAuthDelegate()) {
     _repository = firebaseAvailable ? null : LocalMedicineRepository();
     _doseHistoryRepository = firebaseAvailable
         ? null
@@ -33,6 +40,7 @@ class AppProvider extends ChangeNotifier with WidgetsBindingObserver {
 
   final bool firebaseAvailable;
   final String? firebaseSetupError;
+  final AuthDelegate _authDelegate;
   final SharedPreferencesAsync _preferences = SharedPreferencesAsync();
   MedicineRepository? _repository;
   DoseHistoryRepository? _doseHistoryRepository;
@@ -43,7 +51,6 @@ class AppProvider extends ChangeNotifier with WidgetsBindingObserver {
   bool isDarkMode = false;
   bool alarmPermissionsGranted = false;
   bool _lifecycleObserverRegistered = false;
-  bool _googleSignInInitialized = false;
   AlarmSoundSettings alarmSoundSettings = const AlarmSoundSettings();
   String name = '';
   String email = '';
@@ -63,16 +70,16 @@ class AppProvider extends ChangeNotifier with WidgetsBindingObserver {
     );
     NotificationService.instance.setAlarmSoundSettings(alarmSoundSettings);
     if (firebaseAvailable) {
-      final user = FirebaseAuth.instance.currentUser;
+      final user = _authDelegate.currentUser;
       if (user != null) {
         _setUser(user);
         _repository = FirestoreMedicineRepository(
           firestore: FirebaseFirestore.instance,
-          userId: user.uid,
+          userId: user.id,
         );
         _doseHistoryRepository = FirestoreDoseHistoryRepository(
           firestore: FirebaseFirestore.instance,
-          userId: user.uid,
+          userId: user.id,
         );
         isSignedIn = true;
       }
@@ -164,21 +171,11 @@ class AppProvider extends ChangeNotifier with WidgetsBindingObserver {
     required String email,
     required String password,
   }) async {
-    if (firebaseAvailable) {
-      try {
-        final credential = await FirebaseAuth.instance
-            .signInWithEmailAndPassword(
-              email: email.trim(),
-              password: password,
-            );
-        await _onAuthenticated(credential.user!);
-        return null;
-      } on FirebaseAuthException catch (error) {
-        return _authError(error);
-      }
-    }
-    _setDemoUser(email.trim());
-    await _onAuthenticated(null);
+    final result = await _authDelegate.signIn(email: email, password: password);
+    if (result.failure != null) return _authError(result.failure!);
+    final user = result.user;
+    if (user == null) return _authError(AuthFailure.unknown);
+    await _onAuthenticated(user);
     return null;
   }
 
@@ -187,98 +184,42 @@ class AppProvider extends ChangeNotifier with WidgetsBindingObserver {
     required String email,
     required String password,
   }) async {
-    if (firebaseAvailable) {
-      try {
-        final credential = await FirebaseAuth.instance
-            .createUserWithEmailAndPassword(
-              email: email.trim(),
-              password: password,
-            );
-        await credential.user?.updateDisplayName(name.trim());
-        await _onAuthenticated(credential.user);
-        return null;
-      } on FirebaseAuthException catch (error) {
-        return _authError(error);
-      }
-    }
-    this.name = name.trim();
-    _setDemoUser(email.trim());
-    await _onAuthenticated(null);
+    final result = await _authDelegate.createAccount(
+      name: name,
+      email: email,
+      password: password,
+    );
+    if (result.failure != null) return _authError(result.failure!);
+    final user = result.user;
+    if (user == null) return _authError(AuthFailure.unknown);
+    await _onAuthenticated(user);
     return null;
   }
 
   Future<String?> sendPasswordReset(String email) async {
-    if (!firebaseAvailable) {
-      return 'Password reset is available after Firebase is configured.';
-    }
-    try {
-      await FirebaseAuth.instance.sendPasswordResetEmail(email: email.trim());
-      return null;
-    } on FirebaseAuthException catch (error) {
-      return _authError(error);
-    }
+    final failure = await _authDelegate.sendPasswordReset(email);
+    return failure == null ? null : _authError(failure);
   }
 
   Future<String?> signInWithGoogle() async {
-    if (!firebaseAvailable) {
-      return 'Google sign-in is unavailable in demo mode.';
-    }
-
-    try {
-      if (kIsWeb) {
-        final credential = await FirebaseAuth.instance.signInWithPopup(
-          GoogleAuthProvider(),
-        );
-        final user = credential.user;
-        if (user == null) {
-          return 'Google sign-in completed without a Firebase user.';
-        }
-        await _onAuthenticated(user);
-        return null;
-      }
-
-      final googleSignIn = GoogleSignIn.instance;
-      if (!_googleSignInInitialized) {
-        await googleSignIn.initialize();
-        _googleSignInInitialized = true;
-      }
-
-      final account = await googleSignIn.authenticate();
-      final idToken = account.authentication.idToken;
-      if (idToken == null || idToken.isEmpty) {
-        return 'Google did not provide an ID token. Check Firebase configuration.';
-      }
-
-      final credential = GoogleAuthProvider.credential(idToken: idToken);
-      final result = await FirebaseAuth.instance.signInWithCredential(
-        credential,
-      );
-      final user = result.user;
-      if (user == null) {
-        return 'Google sign-in completed without a Firebase user.';
-      }
-      await _onAuthenticated(user);
-      return null;
-    } on GoogleSignInException catch (error) {
-      if (error.code == GoogleSignInExceptionCode.canceled) {
-        return 'Google sign-in was cancelled.';
-      }
-      return error.description ?? 'Google sign-in failed.';
-    } on FirebaseAuthException catch (error) {
-      return _authError(error);
-    }
+    final result = await _authDelegate.signInWithGoogle();
+    if (result.failure != null) return _authError(result.failure!);
+    final user = result.user;
+    if (user == null) return _authError(AuthFailure.unknown);
+    await _onAuthenticated(user);
+    return null;
   }
 
-  Future<void> _onAuthenticated(User? user) async {
-    if (user != null) {
-      _setUser(user);
+  Future<void> _onAuthenticated(AuthUser? user) async {
+    if (user != null) _setUser(user);
+    if (firebaseAvailable && user != null) {
       _repository = FirestoreMedicineRepository(
         firestore: FirebaseFirestore.instance,
-        userId: user.uid,
+        userId: user.id,
       );
       _doseHistoryRepository = FirestoreDoseHistoryRepository(
         firestore: FirebaseFirestore.instance,
-        userId: user.uid,
+        userId: user.id,
       );
     } else {
       _repository ??= LocalMedicineRepository();
@@ -297,21 +238,10 @@ class AppProvider extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
-  void _setUser(User user) {
-    name = user.displayName?.trim().isNotEmpty == true
-        ? user.displayName!
-        : user.email?.split('@').first ?? 'MediReminder User';
-    email = user.email ?? '';
-    photoUrl = user.photoURL;
-  }
-
-  void _setDemoUser(String email) {
-    this.email = email;
-    name = email.split('@').first;
-    photoUrl = null;
-    isSignedIn = true;
-    _repository ??= LocalMedicineRepository();
-    _doseHistoryRepository ??= LocalDoseHistoryRepository();
+  void _setUser(AuthUser user) {
+    name = user.displayName;
+    email = user.email;
+    photoUrl = user.photoUrl;
   }
 
   Future<void> _recordAlarmCompletion(DoseAlarmCompletion completion) async {
@@ -341,17 +271,21 @@ class AppProvider extends ChangeNotifier with WidgetsBindingObserver {
     }
   }
 
-  String _authError(FirebaseAuthException error) {
-    return switch (error.code) {
-      'invalid-email' => 'Enter a valid email address.',
-      'user-not-found' ||
-      'wrong-password' ||
-      'invalid-credential' => 'Email or password is incorrect.',
-      'email-already-in-use' => 'An account already exists for this email.',
-      'weak-password' => 'Choose a stronger password (at least 6 characters).',
-      'network-request-failed' =>
-        'Network error. Check your internet connection.',
-      _ => error.message ?? 'Authentication failed. Please try again.',
+  String _authError(AuthFailure error) {
+    return switch (error) {
+      AuthFailure.invalidEmail => 'Enter a valid email address.',
+      AuthFailure.invalidCredentials => 'Email or password is incorrect.',
+      AuthFailure.emailAlreadyInUse =>
+        'An account already exists for this email.',
+      AuthFailure.weakPassword =>
+        'Choose a stronger password (at least 6 characters).',
+      AuthFailure.network => 'Network error. Check your internet connection.',
+      AuthFailure.cancelled => 'Google sign-in was cancelled.',
+      AuthFailure.unavailable =>
+        firebaseAvailable
+            ? 'This sign-in option is not currently available.'
+            : 'This feature is available after Firebase is configured.',
+      AuthFailure.unknown => 'Authentication failed. Please try again.',
     };
   }
 
@@ -359,10 +293,7 @@ class AppProvider extends ChangeNotifier with WidgetsBindingObserver {
     for (final medicine in medicines) {
       await NotificationService.instance.cancelMedicine(medicine.id);
     }
-    if (firebaseAvailable) await FirebaseAuth.instance.signOut();
-    if (_googleSignInInitialized) {
-      await GoogleSignIn.instance.signOut();
-    }
+    await _authDelegate.signOut();
     isSignedIn = false;
     photoUrl = null;
     _repository = firebaseAvailable ? null : LocalMedicineRepository();

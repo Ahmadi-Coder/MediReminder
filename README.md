@@ -24,6 +24,12 @@ The Android app can run in demo mode with local data until Firebase is
 configured. Chrome requires Firebase Web configuration and stops on a setup
 screen rather than silently using demo data.
 
+Authentication is accessed through the `AuthDelegate` interface, with Firebase
+and local demo implementations. Firebase supports email/password, Google
+sign-in, and password-reset emails; demo mode does not provide remote Google
+sign-in or password-reset delivery. The authentication screens include inline
+validation, password visibility controls, and a resend cooldown.
+
 ## Run
 
 ```powershell
@@ -82,9 +88,9 @@ them locally on the device. Existing doses dismissed before this update cannot
 be added retroactively.
 
 Deleting a medicine removes its upcoming doses from Home and reconciles its
-scheduled alarms. The app bundles Poppins Regular, Medium, SemiBold, and Bold
-locally so typography is consistent offline; its SIL Open Font License is in
-`assets/fonts/OFL.txt`.
+scheduled alarms. The app bundles the Outfit variable font and Poppins weights
+locally so typography is consistent offline; their SIL Open Font Licenses are
+in `assets/fonts/Outfit-OFL.txt` and `assets/fonts/OFL.txt`.
 
 The Android alarm requires notification and exact-alarm permissions. It rings
 and vibrates, can be snoozed for 10 minutes, and schedules up to 30 days of

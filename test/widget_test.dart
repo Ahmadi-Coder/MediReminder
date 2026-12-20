@@ -8,20 +8,25 @@
 import 'package:flutter/foundation.dart'
     show TargetPlatform, debugDefaultTargetPlatformOverride;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 import 'package:medi_reminder/app.dart';
+import 'package:medi_reminder/domain/auth/auth_delegate.dart';
 import 'package:medi_reminder/presentation/providers/app_providers.dart';
 
 void main() {
-  testWidgets('MediReminder app opens splash screen', (tester) async {
+  testWidgets('app transitions from splash through onboarding', (tester) async {
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     addTearDown(() => debugDefaultTargetPlatformOverride = null);
-    final provider = AppProvider(firebaseAvailable: false);
+    final provider = AppProvider(
+      firebaseAvailable: false,
+      authDelegate: _SuccessfulResetAuthDelegate(),
+    );
     addTearDown(provider.dispose);
     await provider.initialize();
 
@@ -32,9 +37,52 @@ void main() {
       ),
     );
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 900));
+    await tester.pump(const Duration(milliseconds: 1600));
     await tester.pump();
 
-    expect(find.text('MediReminder'), findsOneWidget);
+    expect(find.text('Smart medicine reminders'), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Keep track of every dose'), findsOneWidget);
+    await tester.tap(find.text('Skip'));
+    await tester.pump(const Duration(milliseconds: 450));
+    expect(find.text('Welcome Back'), findsOneWidget);
+    await tester.tap(find.text('Forgot password?'));
+    await tester.pump(const Duration(milliseconds: 450));
+    await tester.enterText(find.byType(TextField).first, 'alex@example.com');
+    await tester.tap(find.text('Send reset link'));
+    await tester.pump(const Duration(milliseconds: 450));
+    expect(find.text('Check your email for the reset link.'), findsOneWidget);
+    await tester.tap(find.text('Back to log in'));
+    await tester.pump(const Duration(milliseconds: 450));
+    expect(find.text('Welcome Back'), findsOneWidget);
   });
+}
+
+class _SuccessfulResetAuthDelegate implements AuthDelegate {
+  @override
+  AuthUser? get currentUser => null;
+
+  @override
+  Future<AuthResult> createAccount({
+    required String name,
+    required String email,
+    required String password,
+  }) async => const AuthResult.failure(AuthFailure.unknown);
+
+  @override
+  Future<AuthResult> signIn({
+    required String email,
+    required String password,
+  }) async => const AuthResult.failure(AuthFailure.unknown);
+
+  @override
+  Future<AuthResult> signInWithGoogle() async =>
+      const AuthResult.failure(AuthFailure.unavailable);
+
+  @override
+  Future<AuthFailure?> sendPasswordReset(String email) async => null;
+
+  @override
+  Future<void> signOut() async {}
 }
