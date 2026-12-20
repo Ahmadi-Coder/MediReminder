@@ -7,7 +7,9 @@ import 'core/theme/app_theme.dart';
 import 'domain/entities/medicine.dart';
 import 'presentation/providers/app_providers.dart';
 import 'presentation/routes.dart';
-import 'presentation/screens/legacy_app_screens.dart';
+import 'presentation/screens/startup/startup_flow.dart';
+import 'presentation/screens/medicines/add_medicine_screen.dart';
+import 'presentation/screens/medicines/medicine_details_screen.dart';
 
 class MediReminderApp extends StatelessWidget {
   const MediReminderApp({super.key});

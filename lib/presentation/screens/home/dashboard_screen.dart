@@ -1,0 +1,222 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/greeting.dart';
+import '../../../core/utils/medicine_time.dart';
+import '../../../domain/entities/medicine.dart';
+import '../../../core/app_strings.dart';
+import '../../providers/app_providers.dart';
+import '../../routes.dart';
+import '../../widgets/profile_avatar.dart';
+import '../../widgets/home_stat_card.dart';
+
+class DashboardScreen extends StatelessWidget {
+  const DashboardScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final provider = context.watch<AppProvider>();
+    final now = DateTime.now();
+    final upcoming = _upcomingDoses(provider.medicines, now);
+    final nextDose = upcoming.isEmpty ? null : upcoming.first;
+    final dailyDoseCount = provider.medicines.fold<int>(
+      0,
+      (total, medicine) => total + medicine.times.length,
+    );
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('MediReminder'),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: ProfileAvatar(
+              name: provider.name,
+              photoUrl: provider.photoUrl,
+              radius: 20,
+            ),
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(
+            '${greetingLabelFor(DateTime.now())}${provider.name.trim().isEmpty ? '' : ', ${provider.name.trim().split(' ').first}'}.',
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Here is your medicine plan for today.',
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 18),
+          Row(
+            children: [
+              Expanded(
+                child: HomeStatCard(
+                  label: 'Medicines',
+                  value: '${provider.medicines.length}',
+                  icon: Icons.medication_outlined,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: HomeStatCard(
+                  label: 'Daily reminders',
+                  value: '$dailyDoseCount',
+                  icon: Icons.alarm_outlined,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              color: AppTheme.navy,
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Next dose',
+                  style: TextStyle(color: Colors.white70),
+                ),
+                const SizedBox(height: 8),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: AppTheme.lime,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: nextDose == null
+                      ? const Text(
+                          'No upcoming dose',
+                          style: TextStyle(
+                            color: AppTheme.navy,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              nextDose.medicine.name,
+                              style: const TextStyle(
+                                color: AppTheme.navy,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              '${nextDose.medicine.dosage} · '
+                              '${_doseDateLabel(nextDose.scheduledAt, now)} '
+                              '${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(nextDose.scheduledAt))}',
+                              style: const TextStyle(color: AppTheme.navy),
+                            ),
+                          ],
+                        ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          Text(
+            upcoming.isEmpty ? 'Your schedule' : 'Upcoming reminders',
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 10),
+          if (upcoming.isEmpty)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  children: [
+                    const Icon(
+                      Icons.medication_outlined,
+                      size: 36,
+                      color: AppTheme.blue,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      provider.medicines.isEmpty
+                          ? 'No medicines added yet'
+                          : 'No upcoming reminders',
+                      style: const TextStyle(fontWeight: FontWeight.w500),
+                    ),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Add a medicine and set its reminder time to see it here.',
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 10),
+                    TextButton.icon(
+                      onPressed: () =>
+                          Navigator.of(context)
+                              .pushNamed(AppRoutes.addMedicine),
+                      icon: const Icon(Icons.add),
+                      label: const Text('Add medicine'),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          else
+            ...upcoming.map(
+              (dose) => Card(
+                margin: const EdgeInsets.only(bottom: 8),
+                child: ListTile(
+                  leading: const CircleAvatar(
+                    backgroundColor: Color(0xFFE6EDFF),
+                    child: Icon(Icons.alarm, color: AppTheme.blue),
+                  ),
+                  title: Text(
+                    dose.medicine.name,
+                    style: const TextStyle(fontWeight: FontWeight.w500),
+                  ),
+                  subtitle: Text(
+                    '${dose.medicine.dosage} · '
+                    '${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(dose.scheduledAt))}',
+                  ),
+                  trailing: Text(_doseDateLabel(dose.scheduledAt, now)),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+
+typedef _UpcomingDose = ({Medicine medicine, DateTime scheduledAt});
+
+List<_UpcomingDose> _upcomingDoses(List<Medicine> medicines, DateTime now) {
+  final doses = <_UpcomingDose>[];
+  for (var dayOffset = 0; dayOffset < 2; dayOffset++) {
+    final date = DateTime(now.year, now.month, now.day + dayOffset);
+    for (final medicine in medicines) {
+      for (final time in medicine.times) {
+        final scheduledAt = MedicineTime.onDate(time, date);
+        if (scheduledAt != null && scheduledAt.isAfter(now)) {
+          doses.add((medicine: medicine, scheduledAt: scheduledAt));
+        }
+      }
+    }
+  }
+  doses.sort((left, right) => left.scheduledAt.compareTo(right.scheduledAt));
+  return doses.take(4).toList();
+}
+
+String _doseDateLabel(DateTime dose, DateTime now) {
+  if (dose.year == now.year && dose.month == now.month && dose.day == now.day) {
+    return 'Today';
+  }
+  return 'Tomorrow';
+}
