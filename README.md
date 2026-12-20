@@ -117,9 +117,21 @@ phones.
 - Dashboard greetings follow the device time of day.
 - Demo mode starts with neutral, empty profile values until the user enters
   credentials.
-- App routes are centralized for add, edit and medicine-detail navigation.
+- `AuthProvider`, `MedicineProvider`, `DoseHistoryProvider`, and
+  `SettingsProvider` separate session, medicine, history, and preference state.
+- `AppRoutes` registers startup, authentication, home, medicine, history, and
+  profile screens. Edit and detail routes require a `Medicine` argument.
+- User-facing interface copy is centralized in `AppStrings`.
+- Invalid stored medicine records without an ID, name, dosage, or valid reminder
+  time are logged and skipped instead of receiving fabricated values.
+- The shared auth shell animates the assembled logo and wordmark into the
+  header, reveals the wave and form in sequence, and transitions the same wave
+  header between login, account creation, and password reset. Reduced-motion
+  settings complete the intro immediately; debug builds include a replay button.
 
 ## Validation
 
 - Web build: `flutter build web --debug`
 - Static analysis: `flutter analyze`
+- Tests: `flutter test`
+- Android debug APK: `flutter build apk --debug`

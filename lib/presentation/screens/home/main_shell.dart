@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
 import '../../../core/app_strings.dart';
 import '../history/history_screen.dart';
 import '../medicines/medicines_screen.dart';

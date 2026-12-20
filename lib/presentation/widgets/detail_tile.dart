@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/theme/app_theme.dart';
 
 class DetailTile extends StatelessWidget {
-  const DetailTile({required this.label, required this.value});
+  const DetailTile({required this.label, required this.value, super.key});
   final String label;
   final String value;
 

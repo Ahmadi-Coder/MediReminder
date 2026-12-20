@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/theme/app_theme.dart';
 
 class HomeStatCard extends StatelessWidget {
@@ -6,6 +7,7 @@ class HomeStatCard extends StatelessWidget {
     required this.label,
     required this.value,
     required this.icon,
+    super.key,
   });
 
   final String label;

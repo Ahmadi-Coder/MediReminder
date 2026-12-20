@@ -1,11 +1,12 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../../core/app_strings.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../widgets/app_logo.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({required this.onNext});
+  const SplashScreen({required this.onNext, super.key});
   final VoidCallback onNext;
 
   @override

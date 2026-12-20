@@ -56,7 +56,8 @@ class AppStrings {
   static const requestFailed = 'Could not complete the request.';
   static const googleFailed = 'Google sign-in failed.';
   static const setupTitle = 'MediReminder setup';
-  static const firebaseSetupTitle = 'Connect Firebase to use the real Chrome app';
+  static const firebaseSetupTitle =
+      'Connect Firebase to use the real Chrome app';
   static const firebaseSetupInstructions =
       'Add a Firebase Web app and place its web configuration in '
       'assets/firebase/firebase_web_config.json. Then restart Chrome.';
@@ -124,6 +125,7 @@ class AppStrings {
   static const alarmPermissionsNotGranted =
       'Alarm permissions were not granted.';
   static const signOut = 'Sign out';
+  static const replayIntro = 'Replay intro';
   static const taken = 'Taken';
   static const tablet = 'Tablet';
   static const capsule = 'Capsule';
@@ -138,8 +140,10 @@ class AppStrings {
   static const alarmPermissionDenied =
       'Allow notifications and exact alarms to schedule medicine alarms.';
   static const signInToManageMedicines = 'Sign in to manage medicines.';
-  static const signInAgainForHistory = 'Sign in again to save this dose to history.';
-  static const invalidMedicineRecord = 'Medicine record is missing required fields.';
+  static const signInAgainForHistory =
+      'Sign in again to save this dose to history.';
+  static const invalidMedicineRecord =
+      'Medicine record is missing required fields.';
   static const authInvalidCredentials = 'Email or password is incorrect.';
   static const authEmailInUse = 'An account already exists for this email.';
   static const authWeakPassword =
@@ -156,7 +160,8 @@ class AppStrings {
   static String medicinesRemaining(int count) => '$count left';
   static String stockCount(int count) => '$count remaining';
   static String volumePercent(int percent) => '$percent%';
-  static String saveMedicineFailed(Object error) => 'Could not save medicine: $error';
+  static String saveMedicineFailed(Object error) =>
+      'Could not save medicine: $error';
   static String saveMedicineAlarmFailed(Object error) =>
       'Medicine saved, but its alarm could not be scheduled: $error';
   static String updateMedicineAlarmFailed(Object error) =>

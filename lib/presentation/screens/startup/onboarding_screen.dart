@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../../core/app_strings.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../widgets/app_logo.dart';
 
 class OnboardingScreen extends StatefulWidget {
-  const OnboardingScreen({required this.onNext});
+  const OnboardingScreen({required this.onNext, super.key});
   final VoidCallback onNext;
 
   @override

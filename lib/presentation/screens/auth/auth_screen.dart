@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../../../core/app_strings.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
@@ -10,16 +12,19 @@ import '../../widgets/app_logo.dart';
 import '../../widgets/auth_widgets.dart';
 import '../../widgets/wave_header.dart';
 part '../../widgets/auth_form_parts.dart';
+part '../../widgets/auth_shell_layout.dart';
 
-class AuthScreen extends StatefulWidget {
-  const AuthScreen({required this.onNext});
-  final VoidCallback onNext;
+class AuthShell extends StatefulWidget {
+  const AuthShell({super.key});
 
   @override
-  State<AuthScreen> createState() => _AuthScreenState();
+  State<AuthShell> createState() => _AuthShellState();
 }
 
-class _AuthScreenState extends State<AuthScreen> {
+class _AuthShellState extends State<AuthShell>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _introController;
+  bool _introStarted = false;
   bool createAccount = false;
   bool forgotPassword = false;
   bool isSubmitting = false;
@@ -42,7 +47,40 @@ class _AuthScreenState extends State<AuthScreen> {
   @override
   void initState() {
     super.initState();
+    _introController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 5500),
+    );
     emailFocus.addListener(_validateEmailOnBlur);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _introController.value = 1;
+      _introStarted = true;
+      return;
+    }
+    if (_introStarted) return;
+    _introStarted = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (MediaQuery.disableAnimationsOf(context)) {
+        _introController.value = 1;
+      } else {
+        _introController.forward();
+      }
+    });
+  }
+
+  void _replayIntro() {
+    if (!kDebugMode) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _introController.value = 1;
+      return;
+    }
+    _introController.forward(from: 0);
   }
 
   void _validateEmailOnBlur() {
@@ -167,144 +205,10 @@ class _AuthScreenState extends State<AuthScreen> {
     emailFocus.dispose();
     passwordFocus.dispose();
     confirmFocus.dispose();
+    _introController.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) {
-    final provider = context.read<AuthProvider>();
-    final size = MediaQuery.sizeOf(context);
-    final headerHeight = (size.height * 0.43).clamp(265.0, 340.0);
-    final disableMotion = MediaQuery.disableAnimationsOf(context);
-    final animationDuration = disableMotion
-        ? Duration.zero
-        : const Duration(milliseconds: 380);
-    return Scaffold(
-      body: LayoutBuilder(
-        builder: (context, constraints) => SingleChildScrollView(
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          child: Column(
-            children: [
-              WaveHeader(
-                height: headerHeight,
-                variant: createAccount ? 1 : (forgotPassword ? 2 : 0),
-                child: SafeArea(
-                  bottom: false,
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                      AppSpacing.lg,
-                      AppSpacing.md,
-                      AppSpacing.lg,
-                      0,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            if (createAccount || forgotPassword)
-                              IconButton(
-                                tooltip: AppStrings.backToLogin,
-                                constraints: const BoxConstraints(
-                                  minWidth: AppSpacing.minimumTapTarget,
-                                  minHeight: AppSpacing.minimumTapTarget,
-                                ),
-                                onPressed: () => setState(() {
-                                  createAccount = false;
-                                  forgotPassword = false;
-                                  resetSent = false;
-                                  fieldErrors.clear();
-                                  serviceError = null;
-                                }),
-                                icon: const Icon(Icons.arrow_back),
-                                color: Colors.white,
-                              )
-                            else
-                              const AppLogo(size: 38),
-                            const SizedBox(width: AppSpacing.sm),
-                            const Text(
-                              AppStrings.appName,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 18,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: AppSpacing.lg),
-                        AnimatedSwitcher(
-                          duration: animationDuration,
-                          child: Column(
-                            key: ValueKey((createAccount, forgotPassword)),
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                forgotPassword
-                                    ? AppStrings.resetPassword
-                                    : createAccount
-                                    ? AppStrings.createSomethingNew
-                                    : AppStrings.welcomeBack,
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 28,
-                                  fontWeight: FontWeight.w300,
-                                ),
-                              ),
-                              const SizedBox(height: AppSpacing.sm),
-                              Text(
-                                forgotPassword
-                                    ? AppStrings.resetEmailPrompt
-                                    : AppStrings.welcomeSubtitle,
-                                style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.86),
-                                  fontSize: 14,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.sm),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              Transform.translate(
-                offset: const Offset(0, -28),
-                child: AuthSheet(
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                      AppSpacing.lg,
-                      AppSpacing.lg,
-                      AppSpacing.lg,
-                      AppSpacing.md,
-                    ),
-                    child: AnimatedSwitcher(
-                      duration: animationDuration,
-                      switchInCurve: Curves.easeInOutCubic,
-                      switchOutCurve: Curves.easeInOutCubic,
-                      transitionBuilder: (child, animation) => FadeTransition(
-                        opacity: animation,
-                        child: SlideTransition(
-                          position: Tween<Offset>(
-                            begin: const Offset(0, 0.025),
-                            end: Offset.zero,
-                          ).animate(animation),
-                          child: child,
-                        ),
-                      ),
-                      child: resetSent
-                          ? _buildResetSuccess()
-                          : _buildAuthForm(provider),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => _buildShell(context);
 }

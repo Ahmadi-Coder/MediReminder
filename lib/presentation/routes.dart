@@ -41,7 +41,8 @@ class AppRoutes {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (context) => SplashScreen(
-            onNext: () => Navigator.of(context).pushReplacementNamed(onboarding),
+            onNext: () =>
+                Navigator.of(context).pushReplacementNamed(onboarding),
           ),
         );
       case onboarding:
@@ -64,9 +65,7 @@ class AppRoutes {
       case auth:
         return MaterialPageRoute<void>(
           settings: settings,
-          builder: (context) => AuthScreen(
-            onNext: () => Navigator.of(context).pushReplacementNamed(home),
-          ),
+          builder: (_) => const AuthShell(),
         );
       case home:
         return MaterialPageRoute<void>(

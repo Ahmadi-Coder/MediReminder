@@ -8,6 +8,7 @@ class WaveHeader extends StatefulWidget {
     required this.height,
     required this.child,
     this.variant = 0,
+    this.reveal = 1,
     this.animate = true,
     super.key,
   });
@@ -15,15 +16,18 @@ class WaveHeader extends StatefulWidget {
   final double height;
   final Widget child;
   final int variant;
+  final double reveal;
   final bool animate;
 
   @override
   State<WaveHeader> createState() => _WaveHeaderState();
 }
 
-class _WaveHeaderState extends State<WaveHeader>
-    with SingleTickerProviderStateMixin {
+class _WaveHeaderState extends State<WaveHeader> with TickerProviderStateMixin {
   late final AnimationController _controller;
+  late final AnimationController _variantController;
+  late double _variantStart;
+  late double _variantTarget;
 
   @override
   void initState() {
@@ -31,6 +35,12 @@ class _WaveHeaderState extends State<WaveHeader>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 10),
+    );
+    _variantStart = widget.variant.toDouble();
+    _variantTarget = _variantStart;
+    _variantController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 560),
     );
   }
 
@@ -44,6 +54,21 @@ class _WaveHeaderState extends State<WaveHeader>
   void didUpdateWidget(covariant WaveHeader oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.animate != widget.animate) _syncAnimation();
+    if (oldWidget.variant != widget.variant) {
+      final progress = Curves.easeInOutCubic.transform(
+        _variantController.value,
+      );
+      _variantStart =
+          _variantStart + (_variantTarget - _variantStart) * progress;
+      _variantTarget = widget.variant.toDouble();
+      final disabled = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+      if (disabled) {
+        _variantStart = _variantTarget;
+        _variantController.value = 1;
+      } else {
+        _variantController.forward(from: 0);
+      }
+    }
   }
 
   void _syncAnimation() {
@@ -59,6 +84,7 @@ class _WaveHeaderState extends State<WaveHeader>
   @override
   void dispose() {
     _controller.dispose();
+    _variantController.dispose();
     super.dispose();
   }
 
@@ -72,15 +98,24 @@ class _WaveHeaderState extends State<WaveHeader>
       height: widget.height,
       child: RepaintBoundary(
         child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, _) => CustomPaint(
-            painter: _WavePainter(
-              colors: colors,
-              phase: _controller.value,
-              variant: widget.variant,
-            ),
-            child: widget.child,
-          ),
+          animation: Listenable.merge([_controller, _variantController]),
+          builder: (context, _) {
+            final variantProgress = Curves.easeInOutCubic.transform(
+              _variantController.value,
+            );
+            final variant =
+                _variantStart +
+                (_variantTarget - _variantStart) * variantProgress;
+            return CustomPaint(
+              painter: _WavePainter(
+                colors: colors,
+                phase: _controller.value,
+                variant: variant,
+                reveal: widget.reveal,
+              ),
+              child: widget.child,
+            );
+          },
         ),
       ),
     );
@@ -92,11 +127,13 @@ class _WavePainter extends CustomPainter {
     required this.colors,
     required this.phase,
     required this.variant,
+    required this.reveal,
   });
 
   final List<Color> colors;
   final double phase;
-  final int variant;
+  final double variant;
+  final double reveal;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -114,15 +151,17 @@ class _WavePainter extends CustomPainter {
       const Color(0xFFD58BE8).withValues(alpha: 0.32),
     ];
     for (var index = 0; index < waveColors.length; index++) {
-      final path = Path()..moveTo(0, size.height * 0.72);
+      final rise = (1 - reveal) * size.height * 0.55;
+      final path = Path()..moveTo(0, size.height * 0.72 + rise);
       final shift = phase * size.width + variant * 17.0 + index * 36.0;
+      final variantShape = variant * 0.025;
       path.cubicTo(
         size.width * 0.24 + shift * 0.12,
-        size.height * (0.50 + index * 0.035),
+        size.height * (0.50 + index * 0.035 - variantShape) + rise,
         size.width * 0.62 - shift * 0.08,
-        size.height * (0.95 - index * 0.04),
+        size.height * (0.95 - index * 0.04 + variantShape) + rise,
         size.width,
-        size.height * (0.66 + index * 0.04),
+        size.height * (0.66 + index * 0.04) + rise,
       );
       path
         ..lineTo(size.width, size.height)
@@ -136,5 +175,6 @@ class _WavePainter extends CustomPainter {
   bool shouldRepaint(_WavePainter oldDelegate) =>
       oldDelegate.phase != phase ||
       oldDelegate.variant != variant ||
+      oldDelegate.reveal != reveal ||
       !listEquals(oldDelegate.colors, colors);
 }

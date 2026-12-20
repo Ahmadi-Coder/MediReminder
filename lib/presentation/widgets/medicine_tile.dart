@@ -4,7 +4,7 @@ import '../../domain/entities/medicine.dart';
 import '../../core/app_strings.dart';
 
 class MedicineTile extends StatelessWidget {
-  const MedicineTile({required this.medicine, this.onTap});
+  const MedicineTile({required this.medicine, this.onTap, super.key});
   final Medicine medicine;
   final VoidCallback? onTap;
 

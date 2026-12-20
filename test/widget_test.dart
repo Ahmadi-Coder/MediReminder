@@ -15,6 +15,7 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 
 import 'package:medi_reminder/app.dart';
 import 'package:medi_reminder/domain/auth/auth_delegate.dart';
+import 'package:medi_reminder/presentation/screens/auth/auth_screen.dart';
 import 'package:medi_reminder/presentation/providers/auth_provider.dart';
 import 'package:medi_reminder/presentation/providers/dose_history_provider.dart';
 import 'package:medi_reminder/presentation/providers/medicine_provider.dart';
@@ -54,16 +55,11 @@ void main() {
       ),
     );
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 1600));
+    await tester.pump(const Duration(seconds: 6));
     await tester.pump();
 
-    expect(find.text('Smart medicine reminders'), findsOneWidget);
-    await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
-    expect(find.text('Keep track of every dose'), findsOneWidget);
-    await tester.tap(find.text('Skip'));
-    await tester.pump(const Duration(milliseconds: 450));
     expect(find.text('Welcome Back'), findsOneWidget);
+    expect(find.byTooltip('Replay intro'), findsOneWidget);
     await tester.tap(find.text('Forgot password?'));
     await tester.pump(const Duration(milliseconds: 450));
     await tester.enterText(find.byType(TextField).first, 'alex@example.com');
@@ -72,6 +68,29 @@ void main() {
     expect(find.text('Check your email for the reset link.'), findsOneWidget);
     await tester.tap(find.text('Back to log in'));
     await tester.pump(const Duration(milliseconds: 450));
+    expect(find.text('Welcome Back'), findsOneWidget);
+  });
+
+  testWidgets('auth intro completes immediately when animations are disabled', (
+    tester,
+  ) async {
+    final provider = AuthProvider(firebaseAvailable: false);
+    await provider.initialize();
+    addTearDown(provider.dispose);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(disableAnimations: true),
+          child: ChangeNotifierProvider.value(
+            value: provider,
+            child: const AuthShell(),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
     expect(find.text('Welcome Back'), findsOneWidget);
   });
 }

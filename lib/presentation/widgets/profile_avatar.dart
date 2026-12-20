@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/theme/app_theme.dart';
 
 class ProfileAvatar extends StatefulWidget {
@@ -6,6 +7,7 @@ class ProfileAvatar extends StatefulWidget {
     required this.name,
     required this.photoUrl,
     required this.radius,
+    super.key,
   });
 
   final String name;

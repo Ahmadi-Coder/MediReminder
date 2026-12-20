@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../../core/app_strings.dart';
 
 class FirebaseSetupScreen extends StatelessWidget {
-  const FirebaseSetupScreen({required this.message});
+  const FirebaseSetupScreen({required this.message, super.key});
 
   final String message;
 
